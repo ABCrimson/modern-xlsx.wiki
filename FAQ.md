@@ -10,9 +10,9 @@ modern-xlsx works in any environment with WASM support:
 - **Deno** (full support)
 - **Browsers** (Chrome, Firefox, Safari, Edge — all modern versions)
 
-### Why Node.js 25+?
+### Why Node.js 24+?
 
-The TypeScript source uses modern features available in Node.js 25+. If you need older Node.js support, you can try building from source with appropriate transpilation, but this is not officially supported.
+The TypeScript source uses modern features available in Node.js 24+. If you need older Node.js support, you can try building from source with appropriate transpilation, but this is not officially supported.
 
 ### Does it support `.xls` files?
 
@@ -20,7 +20,7 @@ No. modern-xlsx only supports the OOXML `.xlsx` format (Office 2007+). The legac
 
 ### Is it production-ready?
 
-v0.1.0 is a fully functional initial release with 340+ tests covering reading, writing, styling, and round-trip fidelity. It handles real-world Excel files correctly, but as with any 0.x release, APIs may evolve.
+v0.1.9 is a hardened release with 419 tests covering reading, writing, styling, and round-trip fidelity. It handles real-world Excel files correctly, but as with any 0.x release, APIs may evolve.
 
 ## Reading Files
 

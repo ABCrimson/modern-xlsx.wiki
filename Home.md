@@ -1,15 +1,27 @@
 # modern-xlsx Wiki
 
-Welcome to the modern-xlsx wiki! This is the comprehensive knowledge base for the modern-xlsx library.
+Welcome to the modern-xlsx wiki — comprehensive knowledge base for the library.
+
+**Current version:** v0.1.9
 
 ## Quick Links
 
 - [Getting Started](Getting-Started) — Installation, setup, and your first spreadsheet
 - [API Reference](API-Reference) — Complete API documentation
 - [Styling Guide](Styling-Guide) — Fonts, fills, borders, alignment, number formats
+- [Examples](Examples) — Common patterns and recipes
 - [Performance](Performance) — Benchmarks, optimization tips, and architecture
 - [FAQ](FAQ) — Common questions and troubleshooting
+
+## Migration Guides
+
 - [Migration from SheetJS](Migration-from-SheetJS) — Side-by-side API comparison
+- [Migration from ExcelJS](Migration-from-ExcelJS) — ExcelJS → modern-xlsx patterns
+
+## Project
+
+- [Architecture](Architecture) — Rust WASM + TypeScript hybrid design
+- [Changelog](Changelog) — Release history
 
 ## External Links
 

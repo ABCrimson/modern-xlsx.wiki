@@ -10,7 +10,7 @@ pnpm add modern-xlsx
 yarn add modern-xlsx
 ```
 
-> Requires a runtime with WASM support: Node.js 25+, Bun, Deno, or modern browsers.
+> Requires a runtime with WASM support: Node.js 24+, Bun, Deno, or modern browsers.
 
 ## Initialize WASM
 
