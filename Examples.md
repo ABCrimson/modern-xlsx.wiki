@@ -238,3 +238,62 @@ a.download = 'output.xlsx';
 a.click();
 URL.revokeObjectURL(url);
 ```
+
+## Browser & CDN
+
+### Script Tag (IIFE)
+
+```html
+<script src="https://cdn.jsdelivr.net/npm/modern-xlsx@0.2.0/dist/modern-xlsx.min.js"></script>
+<script>
+  (async () => {
+    await ModernXlsx.initWasm();
+    const wb = new ModernXlsx.Workbook();
+    const ws = wb.addSheet('Sheet1');
+    ws.cell('A1').value = 'Hello from CDN!';
+    ws.cell('B1').value = 42;
+    const blob = ModernXlsx.writeBlob(wb);
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'output.xlsx';
+    a.click();
+  })();
+</script>
+```
+
+### Web Worker
+
+```typescript
+import { createXlsxWorker } from 'modern-xlsx';
+
+const worker = createXlsxWorker({
+  workerUrl: '/modern-xlsx.worker.js',
+});
+
+// Read a file in the worker
+const data = await worker.readBuffer(xlsxBytes);
+console.log(data.sheets[0].name);
+
+// Write in the worker
+const output = await worker.writeBuffer(data);
+worker.terminate();
+```
+
+## Framework Integration
+
+Framework-specific examples are available in the [`examples/`](https://github.com/ABCrimson/modern-xlsx/tree/master/examples) directory:
+
+| Framework | Files | Pattern |
+|-----------|-------|---------|
+| **React** | `useXlsx.ts`, `ExcelExport.tsx` | Hook + Component |
+| **Vue 3** | `useXlsx.ts`, `ExcelExport.vue` | Composable + SFC |
+| **Svelte 5** | `xlsx.svelte.ts`, `ExcelExport.svelte` | Rune + Component |
+| **Angular** | `xlsx.service.ts`, `excel-export.component.ts` | Service + Component |
+
+## Edge Runtimes
+
+| Runtime | Example | Directory |
+|---------|---------|-----------|
+| **Cloudflare Workers** | WASM import, JSON→XLSX API | `examples/cloudflare-worker/` |
+| **Deno Deploy** | npm specifier, Deno.serve | `examples/deno-deploy/` |
+| **Service Worker** | Intercept fetch, generate XLSX | `examples/service-worker/` |

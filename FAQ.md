@@ -123,3 +123,41 @@ Writing performance scales with cell count. For very large files (500K+ cells), 
 - Using `aoaToSheet` for batch cell creation
 - Splitting data across multiple sheets
 - Reducing the number of unique styles (each unique combination creates a new style entry)
+
+## Browser & CDN
+
+### How do I use modern-xlsx in the browser without a bundler?
+
+Use the IIFE bundle from jsDelivr or unpkg:
+
+```html
+<script src="https://cdn.jsdelivr.net/npm/modern-xlsx@0.2.0/dist/modern-xlsx.min.js"></script>
+```
+
+The full API is available on `window.ModernXlsx`. The WASM binary is auto-fetched from the same CDN.
+
+### Can I specify a custom WASM URL?
+
+Yes — pass a URL to `initWasm()`:
+
+```typescript
+await ModernXlsx.initWasm('https://my-cdn.com/modern-xlsx.wasm');
+```
+
+### How do Web Workers help with performance?
+
+Web Workers run XLSX parsing/writing in a separate thread, keeping the main thread responsive for UI interactions. Use `createXlsxWorker()` to set this up:
+
+```typescript
+const worker = createXlsxWorker({ workerUrl: '/modern-xlsx.worker.js' });
+const data = await worker.readBuffer(xlsxBytes);
+worker.terminate();
+```
+
+### Does modern-xlsx work in Cloudflare Workers / Deno Deploy?
+
+Yes. See the examples in `examples/cloudflare-worker/` and `examples/deno-deploy/`. Both support WASM modules natively.
+
+### What's the browser bundle size?
+
+The IIFE bundle is 29 KB (10 KB gzipped) plus the 939 KB WASM binary. The WASM binary is fetched lazily on `initWasm()`.

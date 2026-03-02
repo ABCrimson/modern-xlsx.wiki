@@ -104,3 +104,28 @@ Data crosses the WASM boundary as JSON strings, not via `serde_wasm_bindgen`. Be
 | WASM binary | ~870 KB |
 | JS wrapper | ~25 KB |
 | **Total** | **~895 KB** |
+
+## Browser Build Pipeline
+
+The TypeScript package produces three build outputs via tsdown (rolldown):
+
+```
+src/index.ts        → dist/index.mjs           (ESM, 55 KB)
+src/browser-entry.ts → dist/modern-xlsx.min.js  (IIFE, 29 KB, minified)
+src/worker.ts       → dist/modern-xlsx.worker.js (ESM, 6 KB, minified)
+```
+
+### IIFE Bundle
+
+The IIFE bundle exposes the full API on `window.ModernXlsx`. It inlines all TypeScript source but keeps the WASM binary external. The `detectWasmUrl()` function auto-resolves the WASM path from `document.currentScript.src`.
+
+### Web Worker
+
+The worker entry point runs in a `DedicatedWorkerGlobalScope`. It:
+1. Receives messages with `{type: 'read'|'write', data?, json?}`
+2. Auto-initializes WASM on first use
+3. Returns results with transferable `ArrayBuffer`s (zero-copy)
+
+### Source Maps
+
+All outputs include source maps (`.js.map`) for debugging in browser DevTools.
