@@ -263,12 +263,87 @@ const pngBytes = renderBarcodePNG(matrix, { scale: 4, margin: 2 });
 
 Supported formats: Code 39, Code 128, EAN-13, UPC-A, ITF-14, GS1-128, QR Code, Data Matrix, PDF417.
 
+## Table Layout Engine
+
+Generate styled tables without manual cell coordinate math.
+
+### Basic Table
+
+```typescript
+import { initWasm, Workbook, drawTable } from 'modern-xlsx';
+
+await initWasm();
+
+const wb = new Workbook();
+const ws = wb.addSheet('Sales');
+
+drawTable(wb, ws, {
+  headers: ['Product', 'Region', 'Q1', 'Q2', 'Total'],
+  rows: [
+    ['Widget', 'North', 45000, 52000, 97000],
+    ['Widget', 'South', 38000, 41000, 79000],
+    ['Gadget', 'North', 62000, 68000, 130000],
+    ['Gadget', 'South', 55000, 59000, 114000],
+  ],
+  headerColor: '2F5496',
+  alternateRowColor: 'D6E4F0',
+  freezeHeader: true,
+  autoFilter: true,
+  columns: [
+    { align: 'left', width: 14 },
+    { align: 'center', width: 12 },
+    { align: 'right', numberFormat: '$#,##0', width: 12 },
+    { align: 'right', numberFormat: '$#,##0', width: 12 },
+    { align: 'right', numberFormat: '$#,##0', width: 14 },
+  ],
+});
+
+await wb.toFile('sales-report.xlsx');
+```
+
+### JSON Data to Table
+
+```typescript
+import { drawTableFromData } from 'modern-xlsx';
+
+const employees = [
+  { name: 'Alice', department: 'Engineering', salary: 95000 },
+  { name: 'Bob', department: 'Marketing', salary: 72000 },
+  { name: 'Carol', department: 'Design', salary: 88000 },
+];
+
+drawTableFromData(wb, ws, employees, {
+  headerMap: { name: 'Employee', department: 'Dept', salary: 'Salary' },
+  autoWidth: true,
+  alternateRowColor: 'F5F5F5',
+});
+```
+
+### Stacked Tables
+
+```typescript
+const q1 = drawTable(wb, ws, {
+  headers: ['Q1 Revenue'],
+  rows: [['North: $120K'], ['South: $95K']],
+  origin: 'A1',
+});
+
+const nextRow = q1.lastDataRow + 2;
+drawTable(wb, ws, {
+  headers: ['Q2 Revenue'],
+  rows: [['North: $135K'], ['South: $102K']],
+  origin: `A${nextRow + 1}`,
+});
+```
+
+See the full **[Table Layout Engine](Table-Layout-Engine)** guide for merge cells, per-cell overrides, side-by-side composition, and more.
+
 ## Browser & CDN
 
 ### Script Tag (IIFE)
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/modern-xlsx@0.3.0/dist/modern-xlsx.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/modern-xlsx@0.4.0/dist/modern-xlsx.min.js"></script>
 <script>
   (async () => {
     await ModernXlsx.initWasm();

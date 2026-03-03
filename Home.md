@@ -2,7 +2,7 @@
 
 Welcome to the modern-xlsx wiki — comprehensive knowledge base for the library.
 
-**Current version:** v0.3.0
+**Current version:** v0.4.0
 
 ## Quick Links
 
@@ -32,8 +32,10 @@ Welcome to the modern-xlsx wiki — comprehensive knowledge base for the library
 - [Interactive Playground](https://abcrimson.github.io/modern-xlsx/playground.html)
 - [Issue Tracker](https://github.com/ABCrimson/modern-xlsx/issues)
 
-## New in v0.3.0
+## New in v0.4.0
 
-- **[Barcode & QR Generation](API-Reference#barcode--qr-generation)** — 9 formats, PNG render, XLSX embed
-- **[Image Embedding](API-Reference#image-embedding)** — Multi-image accumulation per sheet
-- **[Critical Bug Fixes](Changelog#v030--barcode--qr-code-generation-2026-03-02)** — Unicode safety, SST performance, image data integrity
+- **[Table Layout Engine](Table-Layout-Engine)** — declarative `drawTable()` and `drawTableFromData()` API for styled XLSX tables
+  - Header styling, zebra striping, auto-width with CJK support
+  - Per-cell overrides, merge cells, column number formats
+  - Freeze header, auto-filter, nested and side-by-side composition
+- **[Bug Fixes](Changelog#v040--table-layout-engine-2026-03-02)** — `jsonToSheet` startCol, `initWasmSync` race condition, writer performance

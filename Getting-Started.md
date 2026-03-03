@@ -90,7 +90,7 @@ modern-xlsx ships a self-contained IIFE browser bundle (`modern-xlsx.min.js`, ~2
 ### jsDelivr
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/modern-xlsx@0.3.0/dist/modern-xlsx.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/modern-xlsx@0.4.0/dist/modern-xlsx.min.js"></script>
 <script>
   (async () => {
     await ModernXlsx.initWasm();
@@ -113,7 +113,7 @@ modern-xlsx ships a self-contained IIFE browser bundle (`modern-xlsx.min.js`, ~2
 ### unpkg
 
 ```html
-<script src="https://unpkg.com/modern-xlsx@0.3.0/dist/modern-xlsx.min.js"></script>
+<script src="https://unpkg.com/modern-xlsx@0.4.0/dist/modern-xlsx.min.js"></script>
 ```
 
 ### WASM Auto-Detection
@@ -152,10 +152,10 @@ await ModernXlsx.ensureReady();
 For large files, offload XLSX processing to a Web Worker to keep the UI responsive:
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/modern-xlsx@0.3.0/dist/modern-xlsx.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/modern-xlsx@0.4.0/dist/modern-xlsx.min.js"></script>
 <script type="module">
   const worker = ModernXlsx.createXlsxWorker({
-    workerUrl: 'https://cdn.jsdelivr.net/npm/modern-xlsx@0.3.0/dist/modern-xlsx.worker.js',
+    workerUrl: 'https://cdn.jsdelivr.net/npm/modern-xlsx@0.4.0/dist/modern-xlsx.worker.js',
   });
 
   // Read file in worker thread
@@ -178,6 +178,7 @@ The worker script (`modern-xlsx.worker.js`) initializes WASM internally on first
 
 ## Next Steps
 
+- [Table Layout Engine](Table-Layout-Engine) — Generate styled tables from declarative options
 - [Styling Guide](Styling-Guide) — Full styling reference
 - [API Reference](API-Reference) — Complete API docs
 - [Examples](Examples) — Browser, Web Worker, and framework examples
@@ -188,7 +189,7 @@ The worker script (`modern-xlsx.worker.js`) initializes WASM internally on first
 Use modern-xlsx directly in the browser with a single script tag — no bundler required:
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/modern-xlsx@0.3.0/dist/modern-xlsx.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/modern-xlsx@0.4.0/dist/modern-xlsx.min.js"></script>
 <script>
   (async () => {
     await ModernXlsx.initWasm();
@@ -200,7 +201,7 @@ Use modern-xlsx directly in the browser with a single script tag — no bundler 
 </script>
 ```
 
-Also available via unpkg: `https://unpkg.com/modern-xlsx@0.3.0/dist/modern-xlsx.min.js`
+Also available via unpkg: `https://unpkg.com/modern-xlsx@0.4.0/dist/modern-xlsx.min.js`
 
 The IIFE bundle (29 KB gzipped: 10 KB) exposes the full API on `window.ModernXlsx`. The WASM binary is automatically fetched from the same CDN path.
 

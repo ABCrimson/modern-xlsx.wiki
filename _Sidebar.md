@@ -1,4 +1,4 @@
-**modern-xlsx** v0.3.0
+**modern-xlsx** v0.4.0
 
 ---
 
@@ -6,6 +6,9 @@
 - [Home](Home)
 - [Getting Started](Getting-Started)
 - [Examples](Examples)
+
+**Guides**
+- [Table Layout Engine](Table-Layout-Engine)
 
 **Reference**
 - [API Reference](API-Reference)

@@ -1,5 +1,43 @@
 # Changelog
 
+## v0.4.0 — Table Layout Engine (2026-03-02)
+
+Declarative table generation API with styled headers, zebra striping, auto-width, merge cells, and multi-table composition. Critical bug fixes across WASM init, writer performance, and sheet conversion utilities.
+
+### Table Layout Engine
+
+- **`drawTable(wb, ws, opts)`** — generate styled XLSX tables from declarative options, no manual cell coordinate math
+- **`drawTableFromData(wb, ws, data, opts?)`** — create tables from JSON arrays with auto-extracted headers and `headerMap` display names
+- **Header styling** — customizable font, background color, and alignment with sensible defaults (bold white on `#4472C4`)
+- **Body styling** — zebra striping via `alternateRowColor`, configurable borders, font, and alignment
+- **Auto-width** — content-aware column width calculation with CJK double-width character support
+- **Per-cell style overrides** — `cellStyles` map with `"row,col"` keys for targeted formatting on top of base styles
+- **Merge cells** — row and column spanning via `merges` array (0-based, relative to data area)
+- **Column definitions** — `TableColumn` with per-column width, alignment, and number format (e.g. `'$#,##0.00'`)
+- **Freeze header** — `freezeHeader: true` freezes the header row for scrolling
+- **Auto-filter** — `autoFilter: true` adds filter dropdown arrows to header cells
+- **Nested composition** — use `TableResult.lastDataRow` to stack tables vertically with gap rows
+- **Side-by-side composition** — use `origin` column offsets to place tables horizontally
+
+### Bug Fixes
+
+- **`jsonToSheet` startCol** — `writeDataRow` now respects the `startCol` parameter instead of ignoring it
+- **`resolveNumFmtId` sort assumption** — no longer assumes the `numFmt` array is sorted, uses correct lookup
+- **`initWasmSync` race condition** — concurrent `initWasm` calls no longer conflict with synchronous initialization
+- **`frozenPane` field names** — table engine uses correct `rows`/`cols` field names for frozen pane data
+- **WASM reader HashSet rebuild** — eliminated unnecessary `HashSet` reconstruction on every read operation
+- **Comments clone** — removed avoidable `.clone()` in comments path handling
+- **Writer insert shift** — replaced `Vec::insert(0, ...)` O(n) shift with efficient prepend pattern
+
+### Documentation Fixes
+
+- **`columnToLetter` / `letterToColumn`** — corrected examples that used wrong indices
+- **`serialToDate`** — fixed example showing wrong return type
+- **`addValidation`** — corrected example using wrong field name
+- **Rich text** — fixed example that accessed private fields
+
+---
+
 ## v0.3.0 — Barcode & QR Code Generation (2026-03-02)
 
 Pure TypeScript barcode/QR generation with 9 formats, PNG renderer, and XLSX embedding. Full codebase audit with critical bug fixes. 437 tests (157 Rust + 280 TypeScript).

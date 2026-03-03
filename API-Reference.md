@@ -165,6 +165,67 @@ const idx = wb.createStyle()
 | `formatCell(value, format)` | Format value with Excel format code |
 | `getBuiltinFormat(id)` | Get built-in format string by ID |
 
+## Table Layout Engine
+
+### `drawTable(wb, ws, opts): TableResult`
+
+Draw a styled table on a worksheet from declarative options.
+
+```typescript
+import { drawTable, Workbook } from 'modern-xlsx';
+
+const wb = new Workbook();
+const ws = wb.addSheet('Report');
+
+const result = drawTable(wb, ws, {
+  headers: ['Name', 'Department', 'Salary'],
+  rows: [
+    ['Alice', 'Engineering', 95000],
+    ['Bob', 'Marketing', 72000],
+  ],
+  columnWidths: [20, 18, 12],
+  headerColor: '2F5496',
+  alternateRowColor: 'D6E4F0',
+  freezeHeader: true,
+  autoFilter: true,
+  columns: [
+    { align: 'left' },
+    { align: 'center' },
+    { align: 'right', numberFormat: '$#,##0' },
+  ],
+});
+
+console.log(result.range); // "A1:C3"
+```
+
+### `drawTableFromData(wb, ws, data, opts?): TableResult`
+
+Create a table from a JSON array with auto-extracted headers.
+
+```typescript
+import { drawTableFromData } from 'modern-xlsx';
+
+drawTableFromData(wb, ws, [
+  { name: 'Alice', age: 30, city: 'NYC' },
+  { name: 'Bob', age: 25, city: 'LA' },
+], {
+  headerMap: { name: 'Full Name', age: 'Age', city: 'City' },
+  autoWidth: true,
+});
+```
+
+### Table Types
+
+| Type | Description |
+|------|-------------|
+| `DrawTableOptions` | Full options for `drawTable` (headers, rows, styling, merges, cellStyles) |
+| `DrawTableFromDataOptions` | Extends `DrawTableOptions` with `headerMap` and optional `headers` override |
+| `TableResult` | `{ range, rowCount, colCount, firstDataRow, lastDataRow }` |
+| `TableColumn` | `{ header?, width?, align?, numberFormat? }` |
+| `CellStyle` | `{ font?, fill?, border?, alignment?, numberFormat? }` |
+
+See the **[Table Layout Engine](Table-Layout-Engine)** guide for full options reference, recipes, and composition patterns.
+
 ## Barcode & QR Generation
 
 ### Encoding Functions
