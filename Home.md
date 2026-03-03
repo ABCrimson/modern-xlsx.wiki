@@ -2,7 +2,7 @@
 
 Welcome to the modern-xlsx wiki — comprehensive knowledge base for the library.
 
-**Current version:** v0.4.0
+**Current version:** v0.5.0
 
 ## Quick Links
 
@@ -33,10 +33,13 @@ Welcome to the modern-xlsx wiki — comprehensive knowledge base for the library
 - [Interactive Playground](https://abcrimson.github.io/modern-xlsx/playground.html)
 - [Issue Tracker](https://github.com/ABCrimson/modern-xlsx/issues)
 
-## New in v0.4.0
+## New in v0.5.0
 
-- **[Table Layout Engine](Table-Layout-Engine)** — declarative `drawTable()` and `drawTableFromData()` API for styled XLSX tables
-  - Header styling, zebra striping, auto-width with CJK support
-  - Per-cell overrides, merge cells, column number formats
-  - Freeze header, auto-filter, nested and side-by-side composition
-- **[Bug Fixes](Changelog#v040--table-layout-engine-2026-03-02)** — `jsonToSheet` startCol, `initWasmSync` race condition, writer performance
+- **Parity Sprint** — closed 7 categories where SheetJS previously beat or tied modern-xlsx
+  - `encodeRow()`, `decodeRow()`, `splitCellRef()` — full cell reference utility parity
+  - `ws.usedRange`, `ws.tabColor` — worksheet computed range and tab color
+  - `cell.numberFormat`, `cell.dateValue` — cell format resolution and date detection
+  - `formatCellRich()`, `loadFormat()`, conditional sections, color codes — advanced number formatting
+  - `sheetToTxt()`, `sheetToFormulae()` — sheet conversion utilities
+  - `dynamicArray` flag, stub cell type, 6 new document properties
+- **[Full Changelog](Changelog#v050--parity-sprint-2026-03-03)**

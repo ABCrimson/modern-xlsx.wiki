@@ -1,5 +1,64 @@
 # Changelog
 
+## v0.5.0 — Parity Sprint (2026-03-03)
+
+Closed 7 SheetJS advantage categories in a single release. Scorecard: modern-xlsx **25 wins**, SheetJS **5 wins**, **2 ties** (was 20/8/4). 457 tests (196 Rust + 261 TypeScript).
+
+### Cell Reference Utilities
+
+- **`encodeRow()`** — convert 0-based row index to 1-based string
+- **`decodeRow()`** — convert 1-based row string to 0-based index
+- **`splitCellRef()`** — decompose `$A$1` into `{ col, row, absCol, absRow }`
+
+### Document Properties
+
+- **`appVersion`** — roundtrip `<AppVersion>` from app.xml
+- **`hyperlinkBase`** — roundtrip `<HyperlinkBase>` from app.xml
+- **`revision`** — roundtrip `<cp:revision>` from core.xml
+- **`application`**, **`company`**, **`manager`** — now fully parsed and written
+
+### Sheet Conversion Utilities
+
+- **`sheetToTxt()`** — tab-separated text output (reuses CSV engine with `\t` delimiter)
+- **`sheetToFormulae()`** — extract all cell values and formulas as `["A1=100", "A3='SUM(A1:A2)"]`
+
+### Number Formatting
+
+- **Conditional sections** — parse `[>100]#,##0;[<=100]0.00` with condition evaluation
+- **Bracket color codes** — extract `[Red]`, `[Blue]`, `[Color3]`–`[Color56]` from format strings
+- **`formatCellRich()`** — returns `{ text, color }` with color metadata
+- **`loadFormat()`** — register custom format code at runtime
+- **`loadFormatTable()`** — bulk-register format codes by ID
+
+### Worksheet Operations
+
+- **`ws.usedRange`** — computed getter returning cell extent (e.g., `"B2:D5"`) or `null`
+- **`ws.tabColor`** — getter/setter for sheet tab RGB hex color, roundtrips through WASM
+
+### Cell Operations
+
+- **`cell.numberFormat`** — resolves style index → numFmtId → format code string
+- **`cell.dateValue`** — returns `Date` if cell contains a date-formatted number
+- **Stub cell type** — `'stub'` in `CellType` union for explicitly empty cells (SheetJS type `"z"`)
+
+### Formulas
+
+- **`dynamicArray`** — roundtrip `cm="1"` attribute on `<f>` element for SPILL/dynamic array formulas
+
+### Scorecard Changes (v0.4.0 → v0.5.0)
+
+| Category | v0.4.0 | v0.5.0 |
+|----------|--------|--------|
+| Worksheet operations | Tie | modern-xlsx wins |
+| Cell operations | Tie | modern-xlsx wins |
+| Formulas | Tie | modern-xlsx wins |
+| Document properties | SheetJS wins | modern-xlsx wins |
+| Cell ref utilities | SheetJS wins | Tie |
+| Number formatting | SheetJS wins | modern-xlsx wins |
+| Sheet conversion | SheetJS wins | SheetJS (gap narrowed) |
+
+---
+
 ## v0.4.0 — Table Layout Engine (2026-03-02)
 
 Declarative table generation API with styled headers, zebra striping, auto-width, merge cells, and multi-table composition. Critical bug fixes across WASM init, writer performance, and sheet conversion utilities.

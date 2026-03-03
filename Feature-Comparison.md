@@ -16,13 +16,15 @@
 
 | | modern-xlsx | SheetJS |
 |---|:-:|:-:|
-| **Categories won** | **20** | 8 |
-| **Ties** | 4 | |
-| **Total features** | **250** | 173 |
+| **Categories won** | **25** | 5 |
+| **Ties** | 2 | |
+| **Total features** | **268** | 175 |
 
-**modern-xlsx wins:** Workbook ops, merge cells, styling (free), frozen panes, data validation, conditional formatting, hyperlinks, comments, named ranges, page setup, sheet protection, date utilities, rich text, images, barcodes, table layout, validation/repair, web workers, performance, API design
+**modern-xlsx wins:** Workbook ops, worksheet ops, cell ops, formulas, merge cells, styling (free), frozen panes, data validation, conditional formatting, hyperlinks, comments, named ranges, page setup, sheet protection, document properties, date utilities, number formatting, rich text, images, barcodes, table layout, validation/repair, web workers, performance, API design
 
-**SheetJS wins:** Read formats (18 vs 1), write formats (20 vs 1), I/O ops, document properties, cell ref utils, number formatting, sheet conversion, streaming
+**SheetJS wins:** Read formats (18 vs 1), write formats (20 vs 1), I/O ops, sheet conversion, streaming
+
+**Ties:** Cell reference utilities, shared strings
 
 ---
 
@@ -87,7 +89,7 @@
 | Sheet visibility | :x: | :white_check_mark: |
 | Date system | :white_check_mark: | :white_check_mark: |
 | Workbook views | :star: | :construction: |
-| Document properties | :star: | :construction: |
+| Document properties (15 fields) | :star: | :construction: |
 | Serialize to JSON | :white_check_mark: | :x: |
 | Validate workbook | :star: | :x: |
 | Repair workbook | :star: | :x: |
@@ -98,12 +100,12 @@
 |---------|:-----------:|:-------:|-------|
 | Strings, numbers, booleans | :white_check_mark: | :white_check_mark: | |
 | Error values | :white_check_mark: | :white_check_mark: | |
-| Date values (native type) | :x: | :white_check_mark: | SheetJS type "d" |
-| Stub/empty cells | :x: | :white_check_mark: | SheetJS type "z" |
+| Date values (native type) | :white_check_mark: | :white_check_mark: | `cell.dateValue` getter |
+| Stub/empty cells | :white_check_mark: | :white_check_mark: | Type `"stub"` / `"z"` |
 | Inline strings | :white_check_mark: | :x: | |
 | Formula strings (type) | :white_check_mark: | :x: | |
 | Style index | :star: | :lock: | modern-xlsx free |
-| Number format override | :construction: | :white_check_mark: | SheetJS: per-cell .z |
+| Number format getter | :white_check_mark: | :white_check_mark: | `cell.numberFormat` |
 
 ## 6. Styling
 
@@ -150,20 +152,33 @@
 | Feature | modern-xlsx | SheetJS |
 |---------|:-----------:|:-------:|
 | Column ↔ letter, cell encode/decode, range encode/decode | :white_check_mark: | :white_check_mark: |
-| Encode/decode row, split cell ref | :x: | :white_check_mark: |
+| Encode/decode row, split cell ref | :white_check_mark: | :white_check_mark: |
 | Date ↔ serial, Temporal-like input | :star: | :x: |
 | Parse date code | :x: | :white_check_mark: |
 
-## 11. Sheet Conversion Utilities
+## 11. Number Formatting
+
+| Feature | modern-xlsx | SheetJS |
+|---------|:-----------:|:-------:|
+| Format cell value | :white_check_mark: | :white_check_mark: |
+| Rich format result (text + color) | :star: | :x: |
+| Load custom format / bulk table | :white_check_mark: | :white_check_mark: |
+| Conditional sections | :white_check_mark: | :white_check_mark: |
+| Color codes ([Red], [Color3]) | :white_check_mark: | :white_check_mark: |
+| Locale codes ([$-409]) | :construction: | :white_check_mark: |
+
+## 12. Sheet Conversion Utilities
 
 | Feature | modern-xlsx | SheetJS |
 |---------|:-----------:|:-------:|
 | AoA/JSON → sheet, sheet → JSON/CSV/HTML | :white_check_mark: | :white_check_mark: |
 | Add AoA/JSON to existing sheet | :white_check_mark: | :white_check_mark: |
-| Sheet → TXT / formulae / row objects | :x: | :white_check_mark: |
+| Sheet → TXT | :white_check_mark: | :white_check_mark: |
+| Sheet → formulae | :white_check_mark: | :white_check_mark: |
+| Sheet → row objects (alias) | :x: | :white_check_mark: |
 | DOM table → sheet/book | :x: | :white_check_mark: |
 
-## 12. Streaming
+## 13. Streaming
 
 | Feature | modern-xlsx | SheetJS |
 |---------|:-----------:|:-------:|
@@ -171,7 +186,7 @@
 | WASM streaming reader (SAX) | :star: | :x: |
 | Parallel sheet parsing (rayon) | :star: | :x: |
 
-## 13. Rich Text & Images
+## 14. Rich Text & Images
 
 | Feature | modern-xlsx | SheetJS |
 |---------|:-----------:|:-------:|
@@ -179,7 +194,7 @@
 | Image embedding (PNG/JPEG/GIF) | :star: | :lock: |
 | Charts (create) | :x: | :lock: |
 
-## 14. Barcode, Table Layout, Validation
+## 15. Barcode, Table Layout, Validation
 
 | Feature | modern-xlsx | SheetJS |
 |---------|:-----------:|:-------:|
@@ -188,7 +203,15 @@
 | Workbook validation & repair | :star: | :x: |
 | Web Worker support | :star: | :x: |
 
-## 15. Performance
+## 16. Worksheet Operations
+
+| Feature | modern-xlsx | SheetJS | Notes |
+|---------|:-----------:|:-------:|-------|
+| Used range (`ws.usedRange`) | :white_check_mark: | :white_check_mark: | |
+| Tab color (`ws.tabColor`) | :white_check_mark: | :construction: | |
+| Dynamic array formulas (SPILL) | :white_check_mark: | :white_check_mark: | `cm="1"` attribute |
+
+## 17. Performance
 
 | Benchmark | modern-xlsx | SheetJS | Ratio |
 |-----------|:-----------:|:-------:|:-----:|
@@ -205,4 +228,4 @@
 
 ---
 
-*See the full comparison with 250 features in [`docs/FEATURE-COMPARISON.md`](https://github.com/ABCrimson/modern-xlsx/blob/master/docs/FEATURE-COMPARISON.md)*
+*See the full comparison with 268 features in [`__tests__/feature-comparison.test.ts`](https://github.com/ABCrimson/modern-xlsx/blob/master/packages/modern-xlsx/__tests__/feature-comparison.test.ts)*

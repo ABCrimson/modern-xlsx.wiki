@@ -61,6 +61,29 @@ const wb = new Workbook();
 | `toFile(path)` | `Promise<void>` | Write to file |
 | `toJSON()` | `WorkbookData` | Get raw data |
 
+### DocPropertiesData
+
+All fields are `string | null`. Set via `wb.docProperties = { ... }`.
+
+| Field | XML Source | Description |
+|-------|-----------|-------------|
+| `title` | `dc:title` | Document title |
+| `subject` | `dc:subject` | Document subject |
+| `creator` | `dc:creator` | Author |
+| `keywords` | `cp:keywords` | Keyword tags |
+| `description` | `dc:description` | Comments/description |
+| `lastModifiedBy` | `cp:lastModifiedBy` | Last editor |
+| `created` | `dcterms:created` | Creation timestamp |
+| `modified` | `dcterms:modified` | Last modified timestamp |
+| `category` | `cp:category` | Category |
+| `contentStatus` | `cp:contentStatus` | Status (e.g. "Draft") |
+| `revision` | `cp:revision` | Revision number |
+| `application` | `Application` | Generating application name |
+| `company` | `Company` | Company name |
+| `manager` | `Manager` | Manager name |
+| `appVersion` | `AppVersion` | Application version string |
+| `hyperlinkBase` | `HyperlinkBase` | Default hyperlink base URL |
+
 ## Worksheet
 
 ### Properties
@@ -79,6 +102,8 @@ const wb = new Workbook();
 | `pageSetup` | `PageSetupData \| null` | Page setup |
 | `pageMargins` | `PageMarginsData \| null` | Page margins |
 | `sheetProtection` | `SheetProtectionData \| null` | Protection |
+| `usedRange` | `string \| null` | Computed cell extent (e.g. `"B2:D5"`) or `null` if empty |
+| `tabColor` | `string \| null` | Sheet tab RGB hex color (read/write) |
 
 ### Methods
 
@@ -108,6 +133,8 @@ const wb = new Workbook();
 | `value` | `string \| number \| boolean \| null` | Cell value (read/write) |
 | `formula` | `string \| null` | Formula (read/write) |
 | `styleIndex` | `number \| null` | Style index (read/write) |
+| `numberFormat` | `string \| null` | Resolved format code from style index |
+| `dateValue` | `Date \| null` | Returns `Date` if cell contains a date-formatted number |
 
 ## StyleBuilder
 
@@ -137,6 +164,8 @@ const idx = wb.createStyle()
 | `sheetToHtml(ws, opts?)` | Worksheet to HTML table |
 | `sheetAddAoa(ws, data, opts?)` | Append array data |
 | `sheetAddJson(ws, data, opts?)` | Append JSON data |
+| `sheetToTxt(ws, opts?)` | Worksheet to tab-separated text |
+| `sheetToFormulae(ws)` | Extract all values/formulas as `["A1=100", "A3='SUM(A1:A2)"]` |
 
 ### Date Utilities
 
@@ -157,13 +186,19 @@ const idx = wb.createStyle()
 | `decodeRange(range)` | Range string to addresses |
 | `columnToLetter(col)` | `0` → `"A"` |
 | `letterToColumn(letter)` | `"A"` → `0` |
+| `encodeRow(row)` | `0` → `"1"` (0-based to 1-based) |
+| `decodeRow(str)` | `"1"` → `0` (1-based to 0-based) |
+| `splitCellRef(ref)` | `"$A$1"` → `{ col: "A", row: "1", absCol: true, absRow: true }` |
 
 ### Formatting
 
 | Function | Description |
 |----------|-------------|
 | `formatCell(value, format)` | Format value with Excel format code |
+| `formatCellRich(value, format)` | Format value, returns `{ text, color }` with color metadata |
 | `getBuiltinFormat(id)` | Get built-in format string by ID |
+| `loadFormat(id, code)` | Register a custom format code at runtime |
+| `loadFormatTable(table)` | Bulk-register format codes by ID (`Record<number, string>`) |
 
 ## Table Layout Engine
 
