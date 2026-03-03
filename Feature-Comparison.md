@@ -200,13 +200,13 @@
 
 ## 15. Barcode, Table Layout, Validation
 
-| Feature | modern-xlsx | SheetJS |
-|---------|:-----------:|:-------:|
-| 9 barcode types + PNG renderer + XLSX embed | :star: | :x: |
-| Table layout engine (drawTable/drawTableFromData) | :star: | :x: |
+| Feature | modern-xlsx | SheetJS | Notes |
+|---------|:-----------:|:-------:|-------|
+| 9 barcode types + PNG renderer + XLSX embed | :star: | :x: | |
+| Table layout engine (drawTable/drawTableFromData) | :star: | :x: | |
 | Native Excel Tables (ListObjects) | :star: | :lock: | Full CRUD + 60 built-in styles |
-| Workbook validation & repair | :star: | :x: |
-| Web Worker support | :star: | :x: |
+| Workbook validation & repair | :star: | :x: | |
+| Web Worker support | :star: | :x: | |
 
 ## 16. Worksheet Operations
 
