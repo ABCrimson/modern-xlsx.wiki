@@ -76,7 +76,7 @@ ws.getCell('A1').fill = {
 // modern-xlsx — shared style table
 const style = wb.createStyle()
   .font({ bold: true, color: 'FF0000' })
-  .fill({ patternType: 'solid', fgColor: 'FFFF00' })
+  .fill({ pattern: 'solid', fgColor: 'FFFF00' })
   .build(wb.styles);
 ws.cell('A1').styleIndex = style;
 ```
@@ -110,7 +110,7 @@ ws.setRowHeight(1, 30);
 ws.views = [{ state: 'frozen', xSplit: 0, ySplit: 1 }];
 
 // modern-xlsx
-ws.frozenPane = { row: 1, column: 0, topLeftCell: 'A2' };
+ws.frozenPane = { rows: 1, cols: 0 };
 ```
 
 ## Data Validation

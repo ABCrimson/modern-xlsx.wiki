@@ -37,7 +37,7 @@ if (ws) {
 ```typescript
 const headerStyle = wb.createStyle()
   .font({ name: 'Arial', size: 14, bold: true, color: 'FFFFFF' })
-  .fill({ patternType: 'solid', fgColor: '4472C4' })
+  .fill({ pattern: 'solid', fgColor: '4472C4' })
   .alignment({ horizontal: 'center', vertical: 'center' })
   .border({ bottom: { style: 'medium', color: '000000' } })
   .build(wb.styles);
@@ -79,13 +79,13 @@ ws.setRowHidden(5, true); // Hide row 5
 
 ```typescript
 // Freeze top row
-ws.frozenPane = { row: 1, column: 0, topLeftCell: 'A2' };
+ws.frozenPane = { rows: 1, cols: 0 };
 
 // Freeze first column
-ws.frozenPane = { row: 0, column: 1, topLeftCell: 'B1' };
+ws.frozenPane = { rows: 0, cols: 1 };
 
 // Freeze both
-ws.frozenPane = { row: 1, column: 1, topLeftCell: 'B2' };
+ws.frozenPane = { rows: 1, cols: 1 };
 ```
 
 ## Data Validation
@@ -171,10 +171,10 @@ const rows = aoaToSheet([['Name', 'Age'], ['Alice', 30]]);
 const rows = jsonToSheet([{ name: 'Alice', age: 30 }]);
 
 // Rows → JSON
-const data = sheetToJson(ws.rows);
+const data = sheetToJson(ws);
 
 // Rows → CSV
-const csv = sheetToCsv(ws.rows);
+const csv = sheetToCsv(ws);
 ```
 
 ## Auto Filter
@@ -219,10 +219,10 @@ isDateFormatCode('yyyy-mm-dd'); // true
 ```typescript
 import { columnToLetter, letterToColumn, decodeCellRef, encodeCellRef } from 'modern-xlsx';
 
-columnToLetter(1);   // 'A'
-letterToColumn('A');  // 1
-decodeCellRef('B3');  // { row: 2, col: 2 }
-encodeCellRef({ row: 2, col: 2 }); // 'B3'
+columnToLetter(0);   // 'A'
+letterToColumn('A');  // 0
+decodeCellRef('B3');  // { row: 2, col: 1 }
+encodeCellRef(2, 1); // 'B3'
 ```
 
 ## Browser Download
@@ -343,7 +343,7 @@ See the full **[Table Layout Engine](Table-Layout-Engine)** guide for merge cell
 ### Script Tag (IIFE)
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/modern-xlsx@0.4.0/dist/modern-xlsx.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/modern-xlsx@0.5.0/dist/modern-xlsx.min.js"></script>
 <script>
   (async () => {
     await ModernXlsx.initWasm();

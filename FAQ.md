@@ -5,7 +5,7 @@
 ### What runtimes are supported?
 
 modern-xlsx works in any environment with WASM support:
-- **Node.js** 25+ (uses `node:fs` for file operations)
+- **Node.js** 24+ (uses `node:fs` for file operations)
 - **Bun** (full support)
 - **Deno** (full support)
 - **Browsers** (Chrome, Firefox, Safari, Edge — all modern versions)
@@ -131,7 +131,7 @@ Writing performance scales with cell count. For very large files (500K+ cells), 
 Use the IIFE bundle from jsDelivr or unpkg:
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/modern-xlsx@0.4.0/dist/modern-xlsx.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/modern-xlsx@0.5.0/dist/modern-xlsx.min.js"></script>
 ```
 
 The full API is available on `window.ModernXlsx`. The WASM binary is auto-fetched from the same CDN.
