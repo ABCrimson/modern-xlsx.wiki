@@ -1,0 +1,208 @@
+# Feature Comparison: modern-xlsx vs SheetJS
+
+> **Exhaustive capability matrix** — every feature either library supports, compared side-by-side.
+
+| Legend | Meaning |
+|--------|---------|
+| :white_check_mark: | Fully supported |
+| :star: | Supported + superior implementation |
+| :lock: | SheetJS Pro only (paid license) |
+| :x: | Not supported |
+| :construction: | Partial / limited support |
+
+---
+
+## Scorecard
+
+| | modern-xlsx | SheetJS |
+|---|:-:|:-:|
+| **Categories won** | **20** | 8 |
+| **Ties** | 4 | |
+| **Total features** | **250** | 173 |
+
+**modern-xlsx wins:** Workbook ops, merge cells, styling (free), frozen panes, data validation, conditional formatting, hyperlinks, comments, named ranges, page setup, sheet protection, date utilities, rich text, images, barcodes, table layout, validation/repair, web workers, performance, API design
+
+**SheetJS wins:** Read formats (18 vs 1), write formats (20 vs 1), I/O ops, document properties, cell ref utils, number formatting, sheet conversion, streaming
+
+---
+
+## 1. Read Format Support
+
+| Format | modern-xlsx | SheetJS | Notes |
+|--------|:-----------:|:-------:|-------|
+| XLSX (Office Open XML) | :white_check_mark: | :white_check_mark: | Both full support |
+| XLSM (Macro-enabled) | :x: | :white_check_mark: | Data only, no macros |
+| XLSB (Binary) | :x: | :white_check_mark: | |
+| XLS (BIFF8/5/4/3/2) | :x: | :white_check_mark: | Legacy Excel 97-2003 |
+| XLML (SpreadsheetML 2003) | :x: | :white_check_mark: | |
+| ODS (OpenDocument) | :x: | :white_check_mark: | |
+| FODS (Flat ODS) | :x: | :white_check_mark: | |
+| CSV | :x: | :white_check_mark: | |
+| TSV / TXT | :x: | :white_check_mark: | |
+| HTML tables | :x: | :white_check_mark: | |
+| SYLK | :x: | :white_check_mark: | |
+| DIF | :x: | :white_check_mark: | |
+| PRN | :x: | :white_check_mark: | |
+| ETH (EtherCalc) | :x: | :white_check_mark: | |
+| DBF (dBASE) | :x: | :white_check_mark: | |
+| WK1/WK3/WKS (Lotus) | :x: | :white_check_mark: | |
+| QPW (Quattro Pro) | :x: | :white_check_mark: | |
+| Numbers (Apple) | :x: | :white_check_mark: | Requires numbers option |
+
+## 2. Write Format Support
+
+| Format | modern-xlsx | SheetJS | Notes |
+|--------|:-----------:|:-------:|-------|
+| XLSX | :star: | :white_check_mark: | modern-xlsx: 8x smaller output |
+| XLSM | :x: | :white_check_mark: | |
+| XLSB | :x: | :white_check_mark: | |
+| XLS (BIFF8/5) | :x: | :white_check_mark: | |
+| XLS (BIFF4/3/2) | :x: | :white_check_mark: | |
+| XLML | :x: | :white_check_mark: | |
+| ODS / FODS | :x: | :white_check_mark: | |
+| CSV | :x: | :white_check_mark: | modern-xlsx: string only via `sheetToCsv` |
+| HTML | :x: | :white_check_mark: | modern-xlsx: string only via `sheetToHtml` |
+| Others (SYLK, DIF, RTF, etc.) | :x: | :white_check_mark: | 10+ additional legacy formats |
+
+## 3. I/O Operations
+
+| Feature | modern-xlsx | SheetJS | Notes |
+|---------|:-----------:|:-------:|-------|
+| Read from buffer | :white_check_mark: | :white_check_mark: | |
+| Read from file | :white_check_mark: | :white_check_mark: | |
+| Read sync | :x: | :white_check_mark: | modern-xlsx: async-only (WASM) |
+| Write to buffer | :white_check_mark: | :white_check_mark: | |
+| Write to file | :white_check_mark: | :white_check_mark: | |
+| Write sync | :x: | :white_check_mark: | |
+| Write to Blob (browser) | :star: | :white_check_mark: | Native WASM Blob |
+| Parse CFB / ZIP | :x: | :white_check_mark: | |
+| Custom FS / codepage | :x: | :white_check_mark: | |
+| WASM init | :star: | :x: | |
+
+## 4. Workbook Operations
+
+| Feature | modern-xlsx | SheetJS |
+|---------|:-----------:|:-------:|
+| Create / get / add / remove sheets | :white_check_mark: | :white_check_mark: (no remove) |
+| Sheet visibility | :x: | :white_check_mark: |
+| Date system | :white_check_mark: | :white_check_mark: |
+| Workbook views | :star: | :construction: |
+| Document properties | :star: | :construction: |
+| Serialize to JSON | :white_check_mark: | :x: |
+| Validate workbook | :star: | :x: |
+| Repair workbook | :star: | :x: |
+
+## 5. Cell Operations
+
+| Feature | modern-xlsx | SheetJS | Notes |
+|---------|:-----------:|:-------:|-------|
+| Strings, numbers, booleans | :white_check_mark: | :white_check_mark: | |
+| Error values | :white_check_mark: | :white_check_mark: | |
+| Date values (native type) | :x: | :white_check_mark: | SheetJS type "d" |
+| Stub/empty cells | :x: | :white_check_mark: | SheetJS type "z" |
+| Inline strings | :white_check_mark: | :x: | |
+| Formula strings (type) | :white_check_mark: | :x: | |
+| Style index | :star: | :lock: | modern-xlsx free |
+| Number format override | :construction: | :white_check_mark: | SheetJS: per-cell .z |
+
+## 6. Styling
+
+| Feature | modern-xlsx | SheetJS | Notes |
+|---------|:-----------:|:-------:|-------|
+| Style builder (fluent API) | :star: | :x: | |
+| Font (name, size, bold, italic, color, underline, strike) | :star: | :lock: | **Free vs paid** |
+| Fill (solid, 18 patterns, gradient) | :star: | :lock: | |
+| Border (4 sides + diagonal, 13 styles, colors) | :star: | :lock: | |
+| Alignment (H/V, wrap, rotation, indent, shrink) | :star: | :lock: | |
+| Cell protection (locked/hidden) | :star: | :lock: | |
+| Number format (custom/built-in) | :star: | :white_check_mark: | Community has per-cell .z |
+| DXF / Cell styles / CellXf / Theme colors | :star: | :x: | |
+
+## 7. Data Validation & Conditional Formatting
+
+| Feature | modern-xlsx | SheetJS |
+|---------|:-----------:|:-------:|
+| All validation types (list, whole, decimal, date, time, textLength, custom) | :star: | :lock: |
+| Input prompts and error alerts | :star: | :lock: |
+| Color scales / data bars / icon sets | :star: | :lock: |
+| DXF style references / CFVO | :star: | :lock: |
+
+## 8. Hyperlinks, Comments, Named Ranges
+
+| Feature | modern-xlsx | SheetJS |
+|---------|:-----------:|:-------:|
+| Add/remove hyperlinks with tooltip | :white_check_mark: | :white_check_mark: (no tooltip, no remove) |
+| Add/remove comments | :white_check_mark: | :white_check_mark: (no remove) |
+| Full CRUD named ranges | :white_check_mark: | :construction: (read-only) |
+
+## 9. Page Setup, Protection, Frozen Panes
+
+| Feature | modern-xlsx | SheetJS |
+|---------|:-----------:|:-------:|
+| Orientation, paper size, fit-to, scale | :white_check_mark: | :x: |
+| Page margins | :white_check_mark: | :white_check_mark: |
+| Sheet protection (14 granular fields) | :star: | :construction: |
+| Frozen panes | :white_check_mark: | :white_check_mark: |
+| Auto filter + filter columns | :star: | :white_check_mark: |
+
+## 10. Cell Reference & Date Utilities
+
+| Feature | modern-xlsx | SheetJS |
+|---------|:-----------:|:-------:|
+| Column ↔ letter, cell encode/decode, range encode/decode | :white_check_mark: | :white_check_mark: |
+| Encode/decode row, split cell ref | :x: | :white_check_mark: |
+| Date ↔ serial, Temporal-like input | :star: | :x: |
+| Parse date code | :x: | :white_check_mark: |
+
+## 11. Sheet Conversion Utilities
+
+| Feature | modern-xlsx | SheetJS |
+|---------|:-----------:|:-------:|
+| AoA/JSON → sheet, sheet → JSON/CSV/HTML | :white_check_mark: | :white_check_mark: |
+| Add AoA/JSON to existing sheet | :white_check_mark: | :white_check_mark: |
+| Sheet → TXT / formulae / row objects | :x: | :white_check_mark: |
+| DOM table → sheet/book | :x: | :white_check_mark: |
+
+## 12. Streaming
+
+| Feature | modern-xlsx | SheetJS |
+|---------|:-----------:|:-------:|
+| Stream to JSON/CSV/HTML/XLML | :x: | :white_check_mark: |
+| WASM streaming reader (SAX) | :star: | :x: |
+| Parallel sheet parsing (rayon) | :star: | :x: |
+
+## 13. Rich Text & Images
+
+| Feature | modern-xlsx | SheetJS |
+|---------|:-----------:|:-------:|
+| RichTextBuilder (bold, italic, colored, styled) | :star: | :x: |
+| Image embedding (PNG/JPEG/GIF) | :star: | :lock: |
+| Charts (create) | :x: | :lock: |
+
+## 14. Barcode, Table Layout, Validation
+
+| Feature | modern-xlsx | SheetJS |
+|---------|:-----------:|:-------:|
+| 9 barcode types + PNG renderer + XLSX embed | :star: | :x: |
+| Table layout engine (drawTable/drawTableFromData) | :star: | :x: |
+| Workbook validation & repair | :star: | :x: |
+| Web Worker support | :star: | :x: |
+
+## 15. Performance
+
+| Benchmark | modern-xlsx | SheetJS | Ratio |
+|-----------|:-----------:|:-------:|:-----:|
+| Read 10K rows | **faster** | baseline | ~4.6x |
+| Write 10K rows | **faster** | baseline | ~1.3x |
+| Output file size | **smaller** | baseline | ~8x |
+| aoaToSheet 50K rows | **faster** | baseline | ~2x |
+| sheetToJson 10K rows | **faster** | baseline | ~2x |
+| sheetToCsv 10K rows | **faster** | baseline | ~2.4x |
+| Bundle size | ~300KB (WASM) | ~200KB (JS) | 1.5x larger |
+| Zero runtime deps | :white_check_mark: | :x: | |
+| TypeScript types | 109+ types | basic | |
+| Multi-threading | rayon flag | :x: | |
+
+---
+
+*See the full comparison with 250 features in [`docs/FEATURE-COMPARISON.md`](https://github.com/ABCrimson/modern-xlsx/blob/master/docs/FEATURE-COMPARISON.md)*

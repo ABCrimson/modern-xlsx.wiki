@@ -11,6 +11,7 @@ Welcome to the modern-xlsx wiki — comprehensive knowledge base for the library
 - [API Reference](API-Reference) — Complete API documentation
 - [Styling Guide](Styling-Guide) — Fonts, fills, borders, alignment, number formats
 - [Examples](Examples) — Common patterns and recipes
+- [Feature Comparison](Feature-Comparison) — modern-xlsx vs SheetJS (250 features compared)
 - [Performance](Performance) — Benchmarks, optimization tips, and architecture
 - [FAQ](FAQ) — Common questions and troubleshooting
 

@@ -9,6 +9,7 @@
 
 **Guides**
 - [Table Layout Engine](Table-Layout-Engine)
+- [Feature Comparison](Feature-Comparison)
 
 **Reference**
 - [API Reference](API-Reference)
