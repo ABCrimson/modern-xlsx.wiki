@@ -239,12 +239,36 @@ a.click();
 URL.revokeObjectURL(url);
 ```
 
+## Barcode & QR Generation
+
+```typescript
+import { Workbook, generateBarcode, encodeQR, renderBarcodePNG, initWasm } from 'modern-xlsx';
+
+await initWasm();
+const wb = new Workbook();
+const ws = wb.addSheet('Barcodes');
+
+// Embed a QR code into the worksheet
+ws.cell('A1').value = 'Product QR';
+const { drawing, rels, media } = generateBarcode(wb, ws, {
+  type: 'qr',
+  data: 'https://example.com/product/123',
+  anchor: { from: { col: 1, row: 1 }, to: { col: 4, row: 8 } },
+});
+
+// Standalone PNG rendering
+const matrix = encodeQR('Hello World');
+const pngBytes = renderBarcodePNG(matrix, { scale: 4, margin: 2 });
+```
+
+Supported formats: Code 39, Code 128, EAN-13, UPC-A, ITF-14, GS1-128, QR Code, Data Matrix, PDF417.
+
 ## Browser & CDN
 
 ### Script Tag (IIFE)
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/modern-xlsx@0.2.0/dist/modern-xlsx.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/modern-xlsx@0.3.0/dist/modern-xlsx.min.js"></script>
 <script>
   (async () => {
     await ModernXlsx.initWasm();

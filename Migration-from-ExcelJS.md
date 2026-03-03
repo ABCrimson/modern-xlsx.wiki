@@ -166,4 +166,4 @@ const buffer = await wb.toBuffer();
 | Merge cells | `ws.mergeCells(range)` | `ws.addMergeCell(range)` |
 | Sheet creation | `wb.addWorksheet(name)` | `wb.addSheet(name)` |
 | Dependencies | 14+ | 0 (WASM bundled) |
-| Bundle size | ~2 MB | ~895 KB |
+| Bundle size | ~2 MB | ~994 KB |

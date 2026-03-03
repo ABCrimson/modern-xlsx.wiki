@@ -117,3 +117,4 @@ ws.cell('A1').styleIndex = style;
 | Date handling | `dateNF` option | `dateToSerial()` + format |
 | npm availability | CDN only | npm registry |
 | Bundle format | Single large file | Tree-shakable ESM |
+| Barcode generation | Not available | 9 formats built-in |

@@ -80,8 +80,8 @@ const wb2 = await readFile('b.xlsx');
 
 | Component | Size |
 |-----------|------|
-| WASM binary | ~870 KB |
-| JS wrapper | ~25 KB |
-| **Total** | **~895 KB** |
+| WASM binary | ~939 KB |
+| JS wrapper | ~55 KB |
+| **Total** | **~994 KB** |
 
 The WASM binary is loaded asynchronously and can be cached by the browser/runtime. The JS code is tree-shakable — unused utilities are eliminated by bundlers.

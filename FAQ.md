@@ -20,7 +20,7 @@ No. modern-xlsx only supports the OOXML `.xlsx` format (Office 2007+). The legac
 
 ### Is it production-ready?
 
-v0.1.9 is a hardened release with 419 tests covering reading, writing, styling, and round-trip fidelity. It handles real-world Excel files correctly, but as with any 0.x release, APIs may evolve.
+v0.3.0 is a hardened release with 437 tests (157 Rust + 280 TypeScript) covering reading, writing, styling, and round-trip fidelity. It handles real-world Excel files correctly, but as with any 0.x release, APIs may evolve.
 
 ## Reading Files
 
@@ -131,7 +131,7 @@ Writing performance scales with cell count. For very large files (500K+ cells), 
 Use the IIFE bundle from jsDelivr or unpkg:
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/modern-xlsx@0.2.0/dist/modern-xlsx.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/modern-xlsx@0.3.0/dist/modern-xlsx.min.js"></script>
 ```
 
 The full API is available on `window.ModernXlsx`. The WASM binary is auto-fetched from the same CDN.

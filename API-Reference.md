@@ -164,3 +164,57 @@ const idx = wb.createStyle()
 |----------|-------------|
 | `formatCell(value, format)` | Format value with Excel format code |
 | `getBuiltinFormat(id)` | Get built-in format string by ID |
+
+## Barcode & QR Generation
+
+### Encoding Functions
+
+| Function | Description |
+|----------|-------------|
+| `encodeCode39(data)` | Code 39 barcode matrix |
+| `encodeCode128(data)` | Code 128 barcode matrix |
+| `encodeEAN13(data)` | EAN-13 barcode matrix |
+| `encodeUPCA(data)` | UPC-A barcode matrix |
+| `encodeITF14(data)` | ITF-14 barcode matrix |
+| `encodeGS1128(data)` | GS1-128 barcode matrix |
+| `encodeQR(data)` | QR Code matrix |
+| `encodeDataMatrix(data)` | Data Matrix barcode matrix |
+| `encodePDF417(data)` | PDF417 barcode matrix |
+
+### Rendering
+
+| Function | Description |
+|----------|-------------|
+| `renderBarcodePNG(matrix, opts?)` | Render barcode matrix to PNG `Uint8Array` |
+
+**Options:** `{ scale?: number, margin?: number }`
+
+### XLSX Embedding
+
+| Function | Description |
+|----------|-------------|
+| `generateBarcode(wb, ws, opts)` | One-call barcode generation + XLSX embedding |
+| `generateDrawingXml(anchors)` | Generate drawing XML for image anchors |
+| `generateDrawingRels(rels)` | Generate drawing relationships XML |
+
+**DrawBarcodeOptions:**
+
+```typescript
+{
+  type: BarcodeType;  // 'code39' | 'code128' | 'ean13' | 'upca' | 'itf14' | 'gs1128' | 'qr' | 'datamatrix' | 'pdf417'
+  data: string;
+  anchor: ImageAnchor;
+  scale?: number;
+  margin?: number;
+}
+```
+
+### Types
+
+| Type | Description |
+|------|-------------|
+| `BarcodeMatrix` | `{ rows: number[][]; width: number; height: number }` |
+| `BarcodeType` | Union of supported barcode format strings |
+| `DrawBarcodeOptions` | Options for `generateBarcode()` |
+| `ImageAnchor` | `{ from: { col, row }, to: { col, row } }` |
+| `RenderOptions` | `{ scale?: number; margin?: number }` |

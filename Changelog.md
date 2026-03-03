@@ -1,5 +1,40 @@
 # Changelog
 
+## v0.3.0 — Barcode & QR Code Generation (2026-03-02)
+
+Pure TypeScript barcode/QR generation with 9 formats, PNG renderer, and XLSX embedding. Full codebase audit with critical bug fixes. 437 tests (157 Rust + 280 TypeScript).
+
+### Barcode & QR Generation
+
+- **9 barcode formats** — Code 39, Code 128, EAN-13, UPC-A, ITF-14, GS1-128, QR Code, Data Matrix, PDF417
+- **`renderBarcodePNG()`** — pure TypeScript PNG renderer (no external dependencies)
+- **`generateBarcode()`** — one-call XLSX embedding with drawing XML and relationships
+- **`generateDrawingXml()` / `generateDrawingRels()`** — low-level drawing XML generation
+- **Multi-image accumulation** — multiple images per sheet without data loss
+
+### Critical Bug Fixes
+
+- **Unicode panic** — `validate.rs` byte-indexing multi-byte characters → `chars().take(n).collect()`
+- **Multi-image data loss** — `addImage()` now accumulates via Maps instead of overwriting drawing XML
+- **SST insert performance** — Entry API replaces double hash lookup in `shared_strings.rs`
+- **Comments author dedup** — Entry::Vacant pattern eliminates double lookup in `comments.rs`
+- **DXF diagonal attrs** — eliminated redundant UTF-8 decoding in `styles.rs`
+
+### Performance
+
+- GF(256) lookup tables hoisted to module-level constants (Data Matrix encoder)
+- `Array.prototype.at(-1)` for O(1) sorted-array access (`utils.ts`, `style-builder.ts`)
+- `split_once(':')` replaces `split(':').collect::<Vec<>>()` in validators
+- Single `TextEncoder` instance in QR encoder (was creating two)
+
+### Documentation
+
+- All docs updated for v0.3.0 accuracy
+- Barcode generation examples in playground
+- Migration guides updated with barcode comparison
+
+---
+
 ## v0.2.0 — Browser & CDN Distribution (2026-03-02)
 
 Browser-first release with IIFE bundle, CDN distribution, Web Worker support, and framework examples. 419 tests (171 Rust + 248 TypeScript).
@@ -118,33 +153,3 @@ First public release.
 | Write 100K | 5,048 ms | 5,048 ms | 1.0x |
 | sheetToJson 10K | 54 ms | 103 ms | 1.9x faster |
 
-## v0.2.0 — Browser Distribution & Web Workers (2026-03-02)
-
-### New Features
-- **IIFE browser bundle** — `modern-xlsx.min.js` (29 KB, gzip 10 KB) exposes `window.ModernXlsx`
-- **CDN distribution** — auto-served via jsDelivr and unpkg
-- **Browser WASM loader** — `detectWasmUrl()` auto-detects from `document.currentScript.src`
-- **`initWasmSync(module)`** — synchronous init from pre-loaded WebAssembly.Module or bytes
-- **`ensureReady()`** — lazy auto-init wrapper, no-op if already initialized
-- **`createXlsxWorker()`** — Promise-based Web Worker API for off-thread operations
-- **Worker entry point** — `modern-xlsx.worker.js` with auto WASM init
-- **Interactive playground** — live code editor at docs site
-- **Framework examples** — React (hook + component), Vue 3 (composable + SFC), Svelte 5 (rune + component), Angular (service + component)
-- **Edge runtime examples** — Cloudflare Workers, Deno Deploy, Service Worker
-
-### Build System
-- tsdown array config: 3 parallel builds (ESM + IIFE + Worker)
-- `deps.neverBundle` replaces deprecated `external` option
-- Source maps for all build outputs
-- WASM binary copied to `dist/modern-xlsx.wasm` for CDN serving
-
-### Bundle Sizes
-| Output | Size | Gzip |
-|--------|-----:|-----:|
-| ESM module | 55 KB | 16 KB |
-| IIFE bundle | 29 KB | 10 KB |
-| Web Worker | 6 KB | 3 KB |
-| WASM binary | 939 KB | — |
-
-### Tests
-- 419 total (171 Rust + 248 TypeScript)

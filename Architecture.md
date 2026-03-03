@@ -70,6 +70,7 @@ Data crosses the WASM boundary as JSON strings, not via `serde_wasm_bindgen`. Be
 | `ooxml/` | Individual OOXML part parsers |
 | `number_format.rs` | Excel number format code parser |
 | `errors.rs` | `ModernXlsxError` error type |
+| `validate.rs` | OOXML validation and repair engine |
 
 ### OOXML Parsers
 
@@ -85,6 +86,7 @@ Data crosses the WASM boundary as JSON strings, not via `serde_wasm_bindgen`. Be
 | `comments.rs` | `xl/comments*.xml` |
 | `theme.rs` | `xl/theme/theme1.xml` |
 | `calc_chain.rs` | `xl/calcChain.xml` |
+| `validate.rs` | Validation rules and auto-repair |
 
 ## Performance Patterns
 
@@ -101,9 +103,9 @@ Data crosses the WASM boundary as JSON strings, not via `serde_wasm_bindgen`. Be
 
 | Component | Size |
 |---|---|
-| WASM binary | ~870 KB |
-| JS wrapper | ~25 KB |
-| **Total** | **~895 KB** |
+| WASM binary | ~939 KB |
+| JS wrapper | ~55 KB |
+| **Total** | **~994 KB** |
 
 ## Browser Build Pipeline
 

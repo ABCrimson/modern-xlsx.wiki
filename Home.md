@@ -2,7 +2,7 @@
 
 Welcome to the modern-xlsx wiki — comprehensive knowledge base for the library.
 
-**Current version:** v0.2.0
+**Current version:** v0.3.0
 
 ## Quick Links
 
@@ -32,9 +32,8 @@ Welcome to the modern-xlsx wiki — comprehensive knowledge base for the library
 - [Interactive Playground](https://abcrimson.github.io/modern-xlsx/playground.html)
 - [Issue Tracker](https://github.com/ABCrimson/modern-xlsx/issues)
 
-## New in v0.2.0
+## New in v0.3.0
 
-- **[Browser & CDN](Getting-Started#browser--cdn)** — Single script tag via jsDelivr/unpkg
-- **[Web Worker](Getting-Started#web-worker)** — Off-thread XLSX operations
-- **[Playground](https://abcrimson.github.io/modern-xlsx/playground.html)** — Try it in your browser
-- **[Framework Examples](Examples#framework-integration)** — React, Vue, Svelte, Angular
+- **[Barcode & QR Generation](API-Reference#barcode--qr-generation)** — 9 formats, PNG render, XLSX embed
+- **[Image Embedding](API-Reference#image-embedding)** — Multi-image accumulation per sheet
+- **[Critical Bug Fixes](Changelog#v030--barcode--qr-code-generation-2026-03-02)** — Unicode safety, SST performance, image data integrity
