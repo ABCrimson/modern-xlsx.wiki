@@ -1,5 +1,24 @@
 # Changelog
 
+## v0.5.1 — Audit Patch (2026-03-03)
+
+Critical bug fixes found during comprehensive codebase audit.
+
+### Bug Fixes
+
+- **Image embedding broken** — `generateDrawingXml` rId off-by-one causing images to silently fail
+- **Frozen panes: wrong `activePane`** — column-only freeze wrote `"bottomLeft"` instead of `"topRight"`
+- **Invalid JSON for NaN/Infinity** — `write_f64_json` now writes `null` instead of crashing JSON.parse
+- **Custom numFmt ID collision** — `resolveNumFmtId` now always assigns IDs >= 164 per ECMA-376
+
+### Performance
+
+- `HashMap::with_capacity` in ZIP reader
+- `col_index_to_letter` delegates to optimized `col_to_letters`
+- `TextEncoder` hoisted to module-level constant
+
+---
+
 ## v0.5.0 — Tables, Print Layout & Parity Sprint (2026-03-03)
 
 Closed 7 SheetJS advantage categories + added native Excel Tables, headers/footers, row/column grouping, and print layout. 704 tests (217 Rust + 487 TypeScript).
