@@ -16,11 +16,11 @@
 
 | | modern-xlsx | SheetJS |
 |---|:-:|:-:|
-| **Categories won** | **25** | 5 |
+| **Categories won** | **27** | 5 |
 | **Ties** | 2 | |
-| **Total features** | **268** | 175 |
+| **Total features** | **280+** | 175 |
 
-**modern-xlsx wins:** Workbook ops, worksheet ops, cell ops, formulas, merge cells, styling (free), frozen panes, data validation, conditional formatting, hyperlinks, comments, named ranges, page setup, sheet protection, document properties, date utilities, number formatting, rich text, images, barcodes, table layout, validation/repair, web workers, performance, API design
+**modern-xlsx wins:** Workbook ops, worksheet ops, cell ops, formulas, merge cells, styling (free), frozen panes, data validation, conditional formatting, hyperlinks, comments, named ranges, page setup, sheet protection, document properties, date utilities, number formatting, rich text, images, barcodes, table layout, tables, print layout, validation/repair, web workers, performance, API design
 
 **SheetJS wins:** Read formats (18 vs 1), write formats (20 vs 1), I/O ops, sheet conversion, streaming
 
@@ -139,13 +139,17 @@
 
 ## 9. Page Setup, Protection, Frozen Panes
 
-| Feature | modern-xlsx | SheetJS |
-|---------|:-----------:|:-------:|
-| Orientation, paper size, fit-to, scale | :white_check_mark: | :x: |
-| Page margins | :white_check_mark: | :white_check_mark: |
-| Sheet protection (14 granular fields) | :star: | :construction: |
-| Frozen panes | :white_check_mark: | :white_check_mark: |
-| Auto filter + filter columns | :star: | :white_check_mark: |
+| Feature | modern-xlsx | SheetJS | Notes |
+|---------|:-----------:|:-------:|-------|
+| Orientation, paper size, fit-to, scale | :white_check_mark: | :x: | |
+| Page margins | :white_check_mark: | :white_check_mark: | |
+| Sheet protection (14 granular fields) | :star: | :construction: | |
+| Frozen panes | :white_check_mark: | :white_check_mark: | |
+| Auto filter + filter columns | :star: | :white_check_mark: | |
+| Headers & footers (odd/even/first) | :star: | :x: | HeaderFooterBuilder API |
+| Print titles (repeating rows/cols) | :white_check_mark: | :lock: | |
+| Print areas | :white_check_mark: | :lock: | |
+| Row/column grouping (outline 0-7) | :star: | :lock: | Collapse/expand API |
 
 ## 10. Cell Reference & Date Utilities
 
@@ -200,6 +204,7 @@
 |---------|:-----------:|:-------:|
 | 9 barcode types + PNG renderer + XLSX embed | :star: | :x: |
 | Table layout engine (drawTable/drawTableFromData) | :star: | :x: |
+| Native Excel Tables (ListObjects) | :star: | :lock: | Full CRUD + 60 built-in styles |
 | Workbook validation & repair | :star: | :x: |
 | Web Worker support | :star: | :x: |
 
@@ -228,4 +233,4 @@
 
 ---
 
-*See the full comparison with 268 features in [`__tests__/feature-comparison.test.ts`](https://github.com/ABCrimson/modern-xlsx/blob/master/packages/modern-xlsx/__tests__/feature-comparison.test.ts)*
+*See the full comparison with 280+ features in [`__tests__/feature-comparison.test.ts`](https://github.com/ABCrimson/modern-xlsx/blob/master/packages/modern-xlsx/__tests__/feature-comparison.test.ts)*

@@ -338,6 +338,108 @@ drawTable(wb, ws, {
 
 See the full **[Table Layout Engine](Table-Layout-Engine)** guide for merge cells, per-cell overrides, side-by-side composition, and more.
 
+## Excel Tables (ListObjects)
+
+### Create a Table
+
+```typescript
+import { initWasm, Workbook, TABLE_STYLES } from 'modern-xlsx';
+
+await initWasm();
+const wb = new Workbook();
+const ws = wb.addSheet('Data');
+
+// Add data
+ws.cell('A1').value = 'Product';
+ws.cell('B1').value = 'Revenue';
+ws.cell('C1').value = 'Units';
+ws.cell('A2').value = 'Widget';
+ws.cell('B2').value = 45000;
+ws.cell('C2').value = 120;
+ws.cell('A3').value = 'Gadget';
+ws.cell('B3').value = 62000;
+ws.cell('C3').value = 85;
+
+// Create a native Excel table
+ws.addTable({
+  name: 'SalesData',
+  ref: 'A1:C3',
+  columns: [{ name: 'Product' }, { name: 'Revenue' }, { name: 'Units' }],
+  style: { name: 'TableStyleMedium9', showRowStripes: true },
+});
+
+await wb.toFile('table.xlsx');
+```
+
+### Table with Totals Row
+
+```typescript
+ws.addTable({
+  name: 'RevenueTable',
+  ref: 'A1:C4',  // includes totals row
+  totalsRowCount: 1,
+  columns: [
+    { name: 'Product' },
+    { name: 'Revenue', totalsRowFunction: 'sum' },
+    { name: 'Units', totalsRowFunction: 'count' },
+  ],
+  style: { name: 'TableStyleDark2', showRowStripes: true, showFirstColumn: true },
+});
+```
+
+## Headers & Footers
+
+```typescript
+import { HeaderFooterBuilder } from 'modern-xlsx';
+
+ws.headerFooter = {
+  oddHeader: new HeaderFooterBuilder()
+    .left(HeaderFooterBuilder.date())
+    .center(HeaderFooterBuilder.bold('Quarterly Report'))
+    .right(`Page ${HeaderFooterBuilder.pageNumber()} of ${HeaderFooterBuilder.totalPages()}`)
+    .build(),
+  oddFooter: new HeaderFooterBuilder()
+    .center(HeaderFooterBuilder.italic(HeaderFooterBuilder.fileName()))
+    .build(),
+};
+```
+
+## Row & Column Grouping
+
+```typescript
+// Group rows (outline levels 0-7)
+ws.groupRows(2, 10);       // Level 1 (default)
+ws.groupRows(3, 5, 2);     // Nested level 2
+
+// Collapse and expand
+ws.collapseRows(2, 10);
+ws.expandRows(2, 10);
+
+// Group columns
+ws.groupColumns(1, 3);     // Columns A-C
+ws.ungroupColumns(1, 3);
+
+// Summary position
+ws.outlineProperties = { summaryBelow: true, summaryRight: true };
+```
+
+## Print Titles & Areas
+
+```typescript
+// Repeat header row on every printed page
+wb.setPrintTitles('Sheet1', { rows: { start: 1, end: 1 } });
+
+// Repeat columns A-B on every printed page
+wb.setPrintTitles('Sheet1', { cols: { start: 1, end: 2 } });
+
+// Set the area to print
+wb.setPrintArea('Sheet1', 'A1:G50');
+
+// Read back
+const titles = wb.getPrintTitles('Sheet1');
+const area = wb.getPrintArea('Sheet1');
+```
+
 ## Browser & CDN
 
 ### Script Tag (IIFE)

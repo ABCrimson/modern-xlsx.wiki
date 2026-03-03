@@ -1,8 +1,8 @@
 # Changelog
 
-## v0.5.0 — Parity Sprint (2026-03-03)
+## v0.5.0 — Tables, Print Layout & Parity Sprint (2026-03-03)
 
-Closed 7 SheetJS advantage categories in a single release. Scorecard: modern-xlsx **25 wins**, SheetJS **5 wins**, **2 ties** (was 20/8/4). 457 tests (196 Rust + 261 TypeScript).
+Closed 7 SheetJS advantage categories + added native Excel Tables, headers/footers, row/column grouping, and print layout. 704 tests (217 Rust + 487 TypeScript).
 
 ### Cell Reference Utilities
 
@@ -56,6 +56,41 @@ Closed 7 SheetJS advantage categories in a single release. Scorecard: modern-xls
 | Cell ref utilities | SheetJS wins | Tie |
 | Number formatting | SheetJS wins | modern-xlsx wins |
 | Sheet conversion | SheetJS wins | SheetJS (gap narrowed) |
+
+### Excel Tables (ListObjects)
+
+- **Full OOXML Table read/write** — native `xl/tables/table{n}.xml` support with SAX parser and XML writer
+- **`ws.tables`** — getter returning all tables on a worksheet
+- **`ws.getTable(name)`** — find table by name
+- **`ws.addTable(opts)`** — create table with name, ref, columns, style, totalsRow, autoFilter
+- **`ws.removeTable(name)`** — delete table by name
+- **60 built-in table styles** — `TABLE_STYLES.light` (1-21), `.medium` (1-28), `.dark` (1-11)
+- **`VALID_TABLE_STYLES`** — ReadonlySet for style name validation
+- **`TotalsRowFunction`** — type for totals row calculations (sum, count, average, etc.)
+
+### Headers & Footers
+
+- **`ws.headerFooter`** — getter/setter for `HeaderFooterData` with odd/even/first header/footer
+- **`HeaderFooterBuilder`** — fluent builder with `left()`, `center()`, `right()`, `build()`
+- **Static formatting helpers** — `pageNumber()`, `totalPages()`, `date()`, `time()`, `fileName()`, `sheetName()`, `filePath()`
+- **Text formatting** — `bold()`, `italic()`, `underline()`, `strikethrough()`, `fontSize()`, `fontName()`, `color()`
+
+### Row & Column Grouping
+
+- **`ws.groupRows(start, end, level?)`** — set outline level (0-7) on row range
+- **`ws.ungroupRows(start, end)`** — remove outline level from rows
+- **`ws.collapseRows(start, end)`** — collapse grouped rows
+- **`ws.expandRows(start, end)`** — expand collapsed rows
+- **`ws.groupColumns(start, end, level?)`** — set outline level on column range
+- **`ws.ungroupColumns(start, end)`** — remove outline level from columns
+- **`ws.outlineProperties`** — getter/setter for summary row/column position
+
+### Print Titles & Print Areas
+
+- **`wb.setPrintTitles(sheet, opts)`** — set repeating rows/columns via `_xlnm.Print_Titles` defined name
+- **`wb.getPrintTitles(sheet)`** — get current print title configuration
+- **`wb.setPrintArea(sheet, area)`** — set print area via `_xlnm.Print_Area` defined name
+- **`wb.getPrintArea(sheet)`** — get current print area
 
 ---
 

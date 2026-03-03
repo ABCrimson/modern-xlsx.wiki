@@ -35,6 +35,10 @@ Welcome to the modern-xlsx wiki — comprehensive knowledge base for the library
 
 ## New in v0.5.0
 
+- **Excel Tables (ListObjects)** — full OOXML table read/write with 60 built-in styles, CRUD API
+- **Headers & Footers** — `HeaderFooterBuilder` fluent API with formatting codes
+- **Row/Column Grouping** — outline levels 0-7 with collapse/expand support
+- **Print Titles & Areas** — repeating rows/columns and print area configuration
 - **Parity Sprint** — closed 7 categories where SheetJS previously beat or tied modern-xlsx
   - `encodeRow()`, `decodeRow()`, `splitCellRef()` — full cell reference utility parity
   - `ws.usedRange`, `ws.tabColor` — worksheet computed range and tab color
@@ -42,4 +46,4 @@ Welcome to the modern-xlsx wiki — comprehensive knowledge base for the library
   - `formatCellRich()`, `loadFormat()`, conditional sections, color codes — advanced number formatting
   - `sheetToTxt()`, `sheetToFormulae()` — sheet conversion utilities
   - `dynamicArray` flag, stub cell type, 6 new document properties
-- **[Full Changelog](Changelog#v050--parity-sprint-2026-03-03)**
+- **[Full Changelog](Changelog#v050--tables-print-layout--parity-sprint-2026-03-03)**

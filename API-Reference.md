@@ -57,6 +57,10 @@ const wb = new Workbook();
 | `addNamedRange(name, value, sheetId?)` | `void` | Add named range |
 | `getNamedRange(name)` | `DefinedNameData \| undefined` | Get named range |
 | `removeNamedRange(name)` | `boolean` | Remove named range |
+| `getPrintTitles(sheet)` | `{ rows?, cols? } \| null` | Get print title config |
+| `setPrintTitles(sheet, opts)` | `void` | Set repeating rows/columns for printing |
+| `getPrintArea(sheet)` | `string \| null` | Get print area |
+| `setPrintArea(sheet, area)` | `void` | Set print area range |
 | `toBuffer()` | `Promise<Uint8Array>` | Serialize to buffer |
 | `toFile(path)` | `Promise<void>` | Write to file |
 | `toJSON()` | `WorkbookData` | Get raw data |
@@ -104,6 +108,9 @@ All fields are `string | null`. Set via `wb.docProperties = { ... }`.
 | `sheetProtection` | `SheetProtectionData \| null` | Protection |
 | `usedRange` | `string \| null` | Computed cell extent (e.g. `"B2:D5"`) or `null` if empty |
 | `tabColor` | `string \| null` | Sheet tab RGB hex color (read/write) |
+| `tables` | `TableDefinitionData[]` | Tables on this sheet |
+| `headerFooter` | `HeaderFooterData \| null` | Headers and footers |
+| `outlineProperties` | `OutlinePropertiesData \| null` | Outline summary position |
 
 ### Methods
 
@@ -121,6 +128,15 @@ All fields are `string | null`. Set via `wb.docProperties = { ... }`.
 | `removeValidation(ref)` | `boolean` | Remove validation |
 | `addComment(ref, author, text)` | `void` | Add comment |
 | `removeComment(ref)` | `boolean` | Remove comment |
+| `getTable(name)` | `TableDefinitionData \| undefined` | Find table by name |
+| `addTable(opts)` | `void` | Add an Excel table |
+| `removeTable(name)` | `boolean` | Remove table by name |
+| `groupRows(start, end, level?)` | `void` | Set outline level on rows |
+| `ungroupRows(start, end)` | `void` | Remove outline from rows |
+| `collapseRows(start, end)` | `void` | Collapse grouped rows |
+| `expandRows(start, end)` | `void` | Expand collapsed rows |
+| `groupColumns(start, end, level?)` | `void` | Set outline level on columns |
+| `ungroupColumns(start, end)` | `void` | Remove outline from columns |
 
 ## Cell
 
@@ -314,3 +330,126 @@ See the **[Table Layout Engine](Table-Layout-Engine)** guide for full options re
 | `DrawBarcodeOptions` | Options for `generateBarcode()` |
 | `ImageAnchor` | `{ from: { col, row }, to: { col, row } }` |
 | `RenderOptions` | `{ scale?: number; margin?: number }` |
+
+## Excel Tables (ListObjects)
+
+### `ws.addTable(opts)`
+
+Add a native Excel table to a worksheet.
+
+```typescript
+ws.addTable({
+  name: 'SalesTable',
+  ref: 'A1:D10',
+  columns: [
+    { name: 'Product' },
+    { name: 'Region' },
+    { name: 'Revenue', totalsRowFunction: 'sum' },
+    { name: 'Count', totalsRowFunction: 'count' },
+  ],
+  style: { name: 'TableStyleMedium9', showRowStripes: true },
+  totalsRowCount: 1,
+});
+```
+
+### Built-in Table Styles
+
+```typescript
+import { TABLE_STYLES, VALID_TABLE_STYLES } from 'modern-xlsx';
+
+TABLE_STYLES.light;   // ['TableStyleLight1', ..., 'TableStyleLight21']
+TABLE_STYLES.medium;  // ['TableStyleMedium1', ..., 'TableStyleMedium28']
+TABLE_STYLES.dark;    // ['TableStyleDark1', ..., 'TableStyleDark11']
+
+VALID_TABLE_STYLES.has('TableStyleMedium9'); // true
+```
+
+### Table Types
+
+| Type | Description |
+|------|-------------|
+| `TableDefinitionData` | Full table definition (name, ref, columns, style, autoFilter, totals) |
+| `TableColumnData` | Column with name, id, optional totalsRowFunction/calculatedColumnFormula |
+| `TableStyleInfoData` | Style name + show flags (rowStripes, columnStripes, firstColumn, lastColumn) |
+| `TotalsRowFunction` | `'sum' \| 'count' \| 'average' \| 'min' \| 'max' \| 'countNums' \| 'stdDev' \| 'var' \| 'custom' \| 'none'` |
+
+## Headers & Footers
+
+### `HeaderFooterBuilder`
+
+```typescript
+import { HeaderFooterBuilder } from 'modern-xlsx';
+
+const hf = new HeaderFooterBuilder()
+  .left(HeaderFooterBuilder.date())
+  .center(HeaderFooterBuilder.bold('Sales Report'))
+  .right(`Page ${HeaderFooterBuilder.pageNumber()} of ${HeaderFooterBuilder.totalPages()}`)
+  .build();
+
+ws.headerFooter = {
+  oddHeader: hf,
+  oddFooter: new HeaderFooterBuilder()
+    .center(HeaderFooterBuilder.fileName())
+    .build(),
+};
+```
+
+### Formatting Codes
+
+| Method | Code | Output |
+|--------|------|--------|
+| `pageNumber()` | `&P` | Current page number |
+| `totalPages()` | `&N` | Total pages |
+| `date()` | `&D` | Current date |
+| `time()` | `&T` | Current time |
+| `fileName()` | `&F` | File name |
+| `sheetName()` | `&A` | Sheet name |
+| `filePath()` | `&Z` | File path |
+| `bold(text)` | `&B...&B` | Bold text |
+| `italic(text)` | `&I...&I` | Italic text |
+| `fontSize(n, text)` | `&n...` | Set font size |
+| `fontName(name, text)` | `&"name"...` | Set font |
+| `color(hex, text)` | `&K...` | Set color |
+
+## Row & Column Grouping
+
+```typescript
+// Group rows 2-10 at outline level 1
+ws.groupRows(2, 10);
+
+// Nested group at level 2
+ws.groupRows(3, 5, 2);
+
+// Collapse/expand
+ws.collapseRows(2, 10);
+ws.expandRows(2, 10);
+
+// Group columns A-C
+ws.groupColumns(1, 3);
+
+// Set summary position
+ws.outlineProperties = { summaryBelow: true, summaryRight: true };
+```
+
+## Print Titles & Areas
+
+```typescript
+// Repeat row 1 on every printed page
+wb.setPrintTitles('Sheet1', { rows: { start: 1, end: 1 } });
+
+// Repeat columns A-B
+wb.setPrintTitles('Sheet1', { cols: { start: 1, end: 2 } });
+
+// Both rows and columns
+wb.setPrintTitles('Sheet1', {
+  rows: { start: 1, end: 2 },
+  cols: { start: 1, end: 1 },
+});
+
+// Set print area
+wb.setPrintArea('Sheet1', 'A1:G50');
+
+// Get current config
+const titles = wb.getPrintTitles('Sheet1');
+const area = wb.getPrintArea('Sheet1');
+```

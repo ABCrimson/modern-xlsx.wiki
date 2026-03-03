@@ -9,6 +9,7 @@
 
 **Guides**
 - [Table Layout Engine](Table-Layout-Engine)
+- [Tables & Print Layout](API-Reference#excel-tables-listobjects)
 - [Feature Comparison](Feature-Comparison)
 
 **Reference**
