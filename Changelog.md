@@ -1,5 +1,22 @@
 # Changelog
 
+## v0.8.1 — Audit Patch (2026-03-04)
+
+Bug fixes from comprehensive v0.8.0 charts audit.
+
+### Rust Fixes
+- **CRITICAL:** `<drawing>` now emitted before `<tableParts>` per ECMA-376 CT_Worksheet schema
+- **CRITICAL:** `<c:style>` now emitted before `<c:chart>` per CT_ChartSpace schema
+- `write_f64_element` skips NaN/Infinity values
+- Remove dead `ChartAxis.font_size` field
+- `DataLabelsBuilder::build_and_reset()` uses `Option::take()` (zero-clone)
+
+### TypeScript Fixes
+- `buildAxisTitle` uses `== null` instead of `!title` (preserves empty string titles)
+- Remove `ChartAxisData.fontSize` (dead field, matches Rust removal)
+
+---
+
 ## v0.8.0 — Charts & Visualizations (2026-03-04)
 
 Full chart creation, reading, and roundtrip for 10 chart types. ChartBuilder fluent API, chart style presets, trendlines, error bars, 3D rotation, combo charts, and data tables. 337 Rust tests + 1171 TypeScript tests.
