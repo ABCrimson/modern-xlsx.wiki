@@ -465,3 +465,38 @@ wb.setPrintArea('Sheet1', 'A1:G50');
 const titles = wb.getPrintTitles('Sheet1');
 const area = wb.getPrintArea('Sheet1');
 ```
+
+---
+
+## Web Worker API
+
+### `createXlsxWorker(options: XlsxWorkerOptions): XlsxWorker`
+
+Create a Web Worker for off-thread XLSX operations. All WASM operations run in the worker thread.
+
+| Option | Type | Description |
+|--------|------|-------------|
+| `workerUrl` | `string \| URL` | URL to `modern-xlsx.worker.js` |
+| `wasmUrl` | `string \| URL` | Optional custom WASM binary URL |
+
+### `XlsxWorker`
+
+| Method | Signature | Description |
+|--------|-----------|-------------|
+| `readBuffer` | `(data: Uint8Array, options?: { password?: string }) => Promise<WorkbookData>` | Read XLSX bytes (supports encrypted files) |
+| `writeBuffer` | `(data: WorkbookData, options?: { password?: string }) => Promise<Uint8Array>` | Write XLSX bytes (supports encryption) |
+| `terminate` | `() => void` | Terminate the worker |
+
+```typescript
+const worker = createXlsxWorker({
+  workerUrl: '/modern-xlsx.worker.js',
+});
+
+// Read encrypted file in worker thread
+const wb = await worker.readBuffer(data, { password: 'secret' });
+
+// Write encrypted file in worker thread
+const encrypted = await worker.writeBuffer(wb, { password: 'secret' });
+
+worker.terminate();
+```

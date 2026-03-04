@@ -45,6 +45,29 @@ Full ECMA-376 encryption support — read and write password-protected XLSX file
 
 ---
 
+## v0.6.1 — Worker Encryption & DRY (2026-03-04)
+
+Encryption support for the Worker API, OLE2 code deduplication, and crypto helper consolidation.
+
+### Worker API Encryption
+
+- **`worker.readBuffer(data, { password })`** — read encrypted files in Web Worker thread
+- **`worker.writeBuffer(data, { password })`** — write encrypted files in Web Worker thread
+- Backward compatible — password parameter is optional, existing code unchanged
+
+### DRY Improvements (Rust)
+
+- **OLE2_MAGIC consolidation** — deduplicated constant from `detect.rs` and `writer.rs` into `ole2/mod.rs`
+- **Generic hash dispatcher** — `with_hash_alg` eliminates triplicated SHA-512/SHA-256/SHA-1 match blocks
+- **HMAC computation helper** — `compute_hmac` deduplicates HMAC dispatch between verify and encrypt paths
+- **DIFAT documentation** — enhanced `write_ole2` doc comments explaining 109-entry DIFAT limitation
+
+### New Dependencies (Rust)
+
+- `digest` 0.10 (with `alloc` feature) — `DynDigest` trait for generic hash dispatch
+
+---
+
 ## v0.5.1 — Audit Patch (2026-03-03)
 
 Critical bug fixes found during comprehensive codebase audit.
