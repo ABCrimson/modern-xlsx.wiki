@@ -16,11 +16,11 @@
 
 | | modern-xlsx | SheetJS |
 |---|:-:|:-:|
-| **Categories won** | **27** | 5 |
+| **Categories won** | **28** | 5 |
 | **Ties** | 2 | |
-| **Total features** | **280+** | 175 |
+| **Total features** | **290+** | 175 |
 
-**modern-xlsx wins:** Workbook ops, worksheet ops, cell ops, formulas, merge cells, styling (free), frozen panes, data validation, conditional formatting, hyperlinks, comments, named ranges, page setup, sheet protection, document properties, date utilities, number formatting, rich text, images, barcodes, table layout, tables, print layout, validation/repair, web workers, performance, API design
+**modern-xlsx wins:** Workbook ops, worksheet ops, cell ops, formulas, merge cells, styling (free), frozen panes, data validation, conditional formatting, hyperlinks, comments, named ranges, page setup, sheet protection, document properties, date utilities, number formatting, rich text, images, barcodes, charts, table layout, tables, print layout, validation/repair, web workers, performance, API design
 
 **SheetJS wins:** Read formats (18 vs 1), write formats (20 vs 1), I/O ops, sheet conversion, streaming
 
@@ -197,7 +197,7 @@
 |---------|:-----------:|:-------:|
 | RichTextBuilder (bold, italic, colored, styled) | :star: | :x: |
 | Image embedding (PNG/JPEG/GIF) | :star: | :lock: |
-| Charts (create) | :x: | :lock: |
+| Charts (create) | :star: 10 types, ChartBuilder API, trendlines, error bars, 3D, combo | :lock: |
 
 ## 15. Barcode, Table Layout, Validation
 

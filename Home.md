@@ -2,7 +2,7 @@
 
 Welcome to the modern-xlsx wiki — comprehensive knowledge base for the library.
 
-**Current version:** v0.7.1
+**Current version:** v0.8.0
 
 ## Quick Links
 
@@ -34,13 +34,13 @@ Welcome to the modern-xlsx wiki — comprehensive knowledge base for the library
 - [Interactive Playground](https://abcrimson.github.io/modern-xlsx/playground.html)
 - [Issue Tracker](https://github.com/ABCrimson/modern-xlsx/issues)
 
-## New in v0.7.0
+## New in v0.8.0
 
-- **Formula Engine** — complete formula tokenizer, parser, evaluator, and 54 built-in Excel functions
-  - `evaluateFormula(formula, context)` — evaluate any formula without Excel
-  - `createDefaultFunctions()` — 54 built-in functions (SUM, VLOOKUP, IF, etc.)
-  - `parseFormula()` → AST → `serializeFormula()` — full roundtrip fidelity
-  - `rewriteFormula()` — adjust references on row/column insert/delete
-  - `expandSharedFormula()` — derive child formulas from master + offset
-  - `resolveRef()` / `resolveRange()` — resolve cell references to values
-- **[Full Changelog](Changelog#v070--formula-engine-2026-03-04)**
+- **Charts & Visualizations** — full chart creation, reading, and roundtrip for 10 chart types
+  - `ChartBuilder` fluent API: `new ChartBuilder('bar').title('Sales').addSeries({...}).build()`
+  - `Worksheet.addChart(type, configure)` — callback-based chart creation
+  - 10 chart types: Bar, Column, Line, Pie, Doughnut, Scatter, Area, Radar, Bubble, Stock
+  - Trendlines, error bars, 3D rotation, combo charts, data tables
+  - Chart style presets with `getChartStylePalette()`
+  - Full roundtrip: write → read preserves all chart data
+- **[Full Changelog](Changelog#v080--charts--visualizations-2026-03-04)**

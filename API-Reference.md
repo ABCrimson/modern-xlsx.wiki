@@ -123,6 +123,7 @@ All fields are `string | null`. Set via `wb.docProperties = { ... }`.
 | `tables` | `TableDefinitionData[]` | Tables on this sheet |
 | `headerFooter` | `HeaderFooterData \| null` | Headers and footers |
 | `outlineProperties` | `OutlinePropertiesData \| null` | Outline summary position |
+| `charts` | `WorksheetChartData[]` | Charts on this sheet |
 
 ### Methods
 
@@ -149,6 +150,9 @@ All fields are `string | null`. Set via `wb.docProperties = { ... }`.
 | `expandRows(start, end)` | `void` | Expand collapsed rows |
 | `groupColumns(start, end, level?)` | `void` | Set outline level on columns |
 | `ungroupColumns(start, end)` | `void` | Remove outline from columns |
+| `addChart(type, configure)` | `void` | Add chart via callback builder |
+| `addChartData(chart)` | `void` | Add pre-built chart data model |
+| `removeChart(index)` | `void` | Remove chart by index |
 
 ## Cell
 

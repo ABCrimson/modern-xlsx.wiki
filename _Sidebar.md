@@ -1,4 +1,4 @@
-**modern-xlsx** v0.7.1
+**modern-xlsx** v0.8.0
 
 ---
 
@@ -8,6 +8,7 @@
 - [Examples](Examples)
 
 **Guides**
+- [Charts & Visualizations](Charts)
 - [Formula Engine](Formula-Engine)
 - [Table Layout Engine](Table-Layout-Engine)
 - [Tables & Print Layout](API-Reference#excel-tables-listobjects)

@@ -1,5 +1,77 @@
 # Changelog
 
+## v0.8.0 — Charts & Visualizations (2026-03-04)
+
+Full chart creation, reading, and roundtrip for 10 chart types. ChartBuilder fluent API, chart style presets, trendlines, error bars, 3D rotation, combo charts, and data tables. 337 Rust tests + 1171 TypeScript tests.
+
+### Chart Types (10)
+
+- **Bar** — horizontal bars with clustered/stacked/percentStacked grouping
+- **Column** — vertical bars with clustered/stacked/percentStacked grouping
+- **Line** — line charts with standard/stacked/percentStacked grouping
+- **Pie** — single-series pie charts
+- **Doughnut** — pie with configurable hole size
+- **Scatter** — XY scatter with lineMarker/smoothMarker/line/smooth styles
+- **Area** — area charts with standard/stacked/percentStacked grouping
+- **Radar** — radar/spider charts with radar/filled styles
+- **Bubble** — bubble charts with bubble size series
+- **Stock** — OHLC stock charts (open-high-low-close)
+
+### ChartBuilder API
+
+```typescript
+import { ChartBuilder } from 'modern-xlsx';
+
+const chart = new ChartBuilder('bar')
+  .title('Q1 Sales')
+  .addSeries({
+    name: 'Revenue',
+    categories: 'Sheet1!$A$2:$A$5',
+    values: 'Sheet1!$B$2:$B$5',
+  })
+  .catAxis({ title: 'Product' })
+  .valAxis({ title: 'Revenue ($)' })
+  .legend('bottom')
+  .build();
+
+ws.addChartData(chart);
+```
+
+### Callback-Based Chart Creation
+
+```typescript
+ws.addChart('line', (b) => {
+  b.title('Monthly Trend')
+   .addSeries({ name: 'Sales', values: 'Sheet1!$B$2:$B$13' })
+   .legend('right');
+});
+```
+
+### Advanced Features
+
+- **Trendlines** — linear, exponential, logarithmic, polynomial, power, movingAverage
+- **Error bars** — fixed, percentage, stdDev, stdErr, custom with plus/minus values
+- **3D rotation** — `rotX`, `rotY`, `perspective`, `rAngAx` via `view3d()` builder
+- **Combo charts** — secondary chart type + secondary value axis
+- **Data tables** — show data table below chart with `showDataTable()`
+- **Style presets** — 8 color palettes via `getChartStylePalette()`
+
+### Roundtrip
+
+Charts written by modern-xlsx can be read back with full fidelity — all chart data, series, axes, labels, trendlines, and styling are preserved through write → read roundtrip.
+
+### Rust Core
+
+- `ChartData`, `ChartSeries`, `ChartAxis`, `ChartLegend` structs with serde
+- `ChartData::to_xml()` — ECMA-376 DrawingML chart XML generator
+- `ChartData::parse()` — SAX parser with state machine (25 parse states)
+- `ChartAnchor::generate_drawing_xml()` — two-cell anchor drawing XML
+- `parse_drawing_anchors()` — extracts chart rIds from drawing XML
+- `resolve_charts()` — two-step resolution (sheet.rels → drawing → chart)
+- 33+ chart-specific tests
+
+---
+
 ## v0.7.1 — Audit Patch (2026-03-04)
 
 Bug fixes, security hardening, and precision improvements from comprehensive codebase audit.
