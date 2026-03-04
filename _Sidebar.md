@@ -1,4 +1,4 @@
-**modern-xlsx** v0.7.0
+**modern-xlsx** v0.7.1
 
 ---
 

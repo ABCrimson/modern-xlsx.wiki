@@ -1,5 +1,26 @@
 # Changelog
 
+## v0.7.1 — Audit Patch (2026-03-04)
+
+Bug fixes, security hardening, and precision improvements from comprehensive codebase audit.
+
+### Rust Fixes
+- JSON injection prevention in streaming path (cell refs now escaped)
+- `xml:space="preserve"` on SST `<t>` elements (whitespace-padded strings)
+- Path traversal defense in `resolve_relative_path`
+- Saturating add for frozen pane topLeftCell
+- Writer entries Vec capacity improvement
+
+### TypeScript Fixes
+- ROUND precision (epsilon adjustment for 1.005-style edge cases)
+- ROUND/ROUNDUP/ROUNDDOWN use `Math.trunc` for negative digit args
+- Cross-sheet range resolver propagation
+- Tokenizer backtrack on invalid exponents (e.g., `1e+`)
+- `sheetToJson` off-by-one fix in `collectRows`
+- SUMIF/COUNTIF `localeCompare` consistency
+
+---
+
 ## v0.7.0 — Formula Engine (2026-03-04)
 
 Complete formula tokenizer, parser, evaluator, and 54 built-in Excel functions — enabling modern-xlsx to compute cell values without Excel. 1142 TypeScript tests.
