@@ -40,9 +40,19 @@ input.addEventListener('change', async (e) => {
 
 The reader resolves shared strings automatically. Cell values are returned as their actual text content — you don't need to look up SST indices manually.
 
-### Can I read password-protected files?
+### Can modern-xlsx read password-protected Excel files?
 
-Not currently. Password-protected XLSX files use encryption that is not yet supported.
+Yes! As of v0.6.0, modern-xlsx supports both reading and writing encrypted XLSX files:
+
+```typescript
+// Read encrypted file
+const wb = await readFile('protected.xlsx', { password: 'mypassword' });
+
+// Write encrypted file
+await wb.toFile('output.xlsx', { password: 'newpassword' });
+```
+
+Supports Agile Encryption (Excel 2010+) and Standard Encryption (Excel 2007). Key material is automatically zeroized from memory.
 
 ## Writing Files
 

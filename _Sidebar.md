@@ -1,4 +1,4 @@
-**modern-xlsx** v0.5.1
+**modern-xlsx** v0.6.0
 
 ---
 
@@ -10,6 +10,7 @@
 **Guides**
 - [Table Layout Engine](Table-Layout-Engine)
 - [Tables & Print Layout](API-Reference#excel-tables-listobjects)
+- [Encryption](Getting-Started#encryption--password-protected-files)
 - [Feature Comparison](Feature-Comparison)
 
 **Reference**

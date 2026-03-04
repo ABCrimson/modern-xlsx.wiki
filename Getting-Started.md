@@ -90,7 +90,7 @@ modern-xlsx ships a self-contained IIFE browser bundle (`modern-xlsx.min.js`, ~2
 ### jsDelivr
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/modern-xlsx@0.5.1/dist/modern-xlsx.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/modern-xlsx@0.6.0/dist/modern-xlsx.min.js"></script>
 <script>
   (async () => {
     await ModernXlsx.initWasm();
@@ -113,7 +113,7 @@ modern-xlsx ships a self-contained IIFE browser bundle (`modern-xlsx.min.js`, ~2
 ### unpkg
 
 ```html
-<script src="https://unpkg.com/modern-xlsx@0.5.1/dist/modern-xlsx.min.js"></script>
+<script src="https://unpkg.com/modern-xlsx@0.6.0/dist/modern-xlsx.min.js"></script>
 ```
 
 ### WASM Auto-Detection
@@ -152,10 +152,10 @@ await ModernXlsx.ensureReady();
 For large files, offload XLSX processing to a Web Worker to keep the UI responsive:
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/modern-xlsx@0.5.1/dist/modern-xlsx.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/modern-xlsx@0.6.0/dist/modern-xlsx.min.js"></script>
 <script type="module">
   const worker = ModernXlsx.createXlsxWorker({
-    workerUrl: 'https://cdn.jsdelivr.net/npm/modern-xlsx@0.5.1/dist/modern-xlsx.worker.js',
+    workerUrl: 'https://cdn.jsdelivr.net/npm/modern-xlsx@0.6.0/dist/modern-xlsx.worker.js',
   });
 
   // Read file in worker thread
@@ -173,6 +173,47 @@ For large files, offload XLSX processing to a Web Worker to keep the UI responsi
 ```
 
 The worker script (`modern-xlsx.worker.js`) initializes WASM internally on first use. All parsing and serialization run off the main thread.
+
+---
+
+## Encryption — Password-Protected Files
+
+### Reading Encrypted Files
+
+```typescript
+import { readFile, readBuffer } from 'modern-xlsx';
+
+// From file path
+const wb = await readFile('protected.xlsx', { password: 'secret123' });
+
+// From buffer
+const wb = await readBuffer(uint8Array, { password: 'secret123' });
+```
+
+Supports both Agile Encryption (Excel 2010+) and Standard Encryption (Excel 2007).
+
+### Writing Encrypted Files
+
+```typescript
+const wb = new Workbook();
+const ws = wb.addSheet('Sheet1');
+ws.cell('A1').value = 'Confidential Data';
+
+// Write to file with encryption
+await wb.toFile('encrypted.xlsx', { password: 'secret123' });
+
+// Write to buffer with encryption
+const buffer = await wb.toBuffer({ password: 'secret123' });
+```
+
+Encrypted files use AES-256-CBC with SHA-512 (Agile Encryption) — the same format as Excel 2010+.
+
+### Security Notes
+
+- Key material is automatically zeroized from memory after use
+- Password verification uses constant-time comparison (timing-safe)
+- HMAC-SHA-512 integrity check detects file tampering
+- Empty string passwords are treated as "no encryption"
 
 ---
 

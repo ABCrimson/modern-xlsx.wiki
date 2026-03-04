@@ -13,17 +13,29 @@ await initWasm();
 
 ## I/O Functions
 
-### `readFile(path: string): Promise<Workbook>`
+### `readFile(path: string, options?: ReadOptions): Promise<Workbook>`
 
 Read an XLSX file from disk. Node.js / Bun / Deno only.
 
-### `readBuffer(data: Uint8Array): Promise<Workbook>`
+### `readBuffer(data: Uint8Array, options?: ReadOptions): Promise<Workbook>`
 
 Read an XLSX file from a buffer. Works in all environments.
 
 ### `writeBlob(wb: Workbook): Blob`
 
 Write a workbook to a Blob for browser downloads.
+
+### `ReadOptions`
+
+| Property | Type | Description |
+|----------|------|-------------|
+| `password` | `string` | Password for encrypted XLSX files |
+
+### `WriteOptions`
+
+| Property | Type | Description |
+|----------|------|-------------|
+| `password` | `string` | Password to encrypt the output XLSX file |
 
 ## Workbook
 
@@ -61,8 +73,8 @@ const wb = new Workbook();
 | `setPrintTitles(sheet, opts)` | `void` | Set repeating rows/columns for printing |
 | `getPrintArea(sheet)` | `string \| null` | Get print area |
 | `setPrintArea(sheet, area)` | `void` | Set print area range |
-| `toBuffer()` | `Promise<Uint8Array>` | Serialize to buffer |
-| `toFile(path)` | `Promise<void>` | Write to file |
+| `toBuffer(options?: WriteOptions)` | `Promise<Uint8Array>` | Serialize to buffer (optionally encrypted) |
+| `toFile(path, options?: WriteOptions)` | `Promise<void>` | Write to file (optionally encrypted) |
 | `toJSON()` | `WorkbookData` | Get raw data |
 
 ### DocPropertiesData

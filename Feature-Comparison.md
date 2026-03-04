@@ -80,6 +80,7 @@
 | Parse CFB / ZIP | :x: | :white_check_mark: | |
 | Custom FS / codepage | :x: | :white_check_mark: | |
 | WASM init | :star: | :x: | |
+| Encrypted XLSX read/write | :star: | :x: | Agile + Standard encryption |
 
 ## 4. Workbook Operations
 

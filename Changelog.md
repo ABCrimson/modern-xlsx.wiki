@@ -1,5 +1,50 @@
 # Changelog
 
+## v0.6.0 — Security & Encryption (2026-03-04)
+
+Full ECMA-376 encryption support — read and write password-protected XLSX files. Agile Encryption (AES-256-CBC, SHA-512) for modern files, Standard Encryption (AES-128-ECB, SHA-1) for legacy compatibility. OLE2 compound document read/write. 299 Rust tests + 583 TypeScript tests.
+
+### Encryption: Read Path
+
+- **OLE2 compound document detection** — magic byte analysis distinguishes encrypted XLSX, legacy XLS, and normal ZIP
+- **EncryptionInfo parser** — Agile (v4.4) and Standard (v2.2/3.2/4.2) encryption method identification
+- **SHA-512/SHA-256/SHA-1 key derivation** — per ECMA-376 SS2.3.6.2 with configurable spin count (100K default)
+- **AES-256-CBC segment decryption** — 4096-byte segment-based decryption with per-segment IV derivation
+- **AES-128-ECB decryption** — Standard Encryption verifier decryption using raw block cipher
+- **HMAC-SHA-512 integrity** — tamper detection via encrypt-then-MAC verification
+- **Password verification** — constant-time comparison for Agile and Standard encryption
+- **`readBuffer(data, { password })`** — simple API to read encrypted files
+- **`readFile(path, { password })`** — file-based encrypted read (Node.js/Bun/Deno)
+
+### Encryption: Write Path
+
+- **OLE2 compound document writer** — v3 format (512-byte sectors), FAT chains, directory entries
+- **Agile Encryption pipeline** — random salt/key generation, segment-based AES-256-CBC encryption
+- **HMAC integrity embedding** — compute-and-encrypt HMAC for post-write tamper detection
+- **EncryptionInfo XML generation** — produces spec-compliant Agile encryption descriptor
+- **`wb.toBuffer({ password })`** — simple API to write encrypted files
+- **`wb.toFile(path, { password })`** — file-based encrypted write (Node.js/Bun/Deno)
+
+### Security Hardening
+
+- **SensitiveKey RAII wrapper** — `#[derive(Zeroize, ZeroizeOnDrop)]` for automatic key material cleanup
+- **No key leaks on error paths** — all derived keys wrapped in SensitiveKey (immune to `?` operator bypass)
+- **Constant-time comparisons** — `constant_time_eq` at all 3 secret comparison sites
+- **Error message safety** — no key material, hash values, or intermediate state in error strings
+- **Cryptographically secure random** — `getrandom` with `wasm_js` feature for WASM targets
+
+### New Dependencies (Rust)
+
+- `sha1` 0.10 — SHA-1 hash for Standard Encryption
+- `getrandom` 0.3 — CSPRNG for salt/key generation (WASM-compatible)
+
+### Test Coverage
+
+- 42 new Rust tests (OLE2 detection, encryption info, key derivation, AES, HMAC, OLE2 writer, security)
+- 30+ new TypeScript tests (encryption read/write, roundtrip, edge cases, 10K-row performance)
+
+---
+
 ## v0.5.1 — Audit Patch (2026-03-03)
 
 Critical bug fixes found during comprehensive codebase audit.
