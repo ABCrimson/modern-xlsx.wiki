@@ -2,7 +2,7 @@
 
 Welcome to the modern-xlsx wiki — comprehensive knowledge base for the library.
 
-**Current version:** v0.6.1
+**Current version:** v0.7.0
 
 ## Quick Links
 
@@ -34,15 +34,13 @@ Welcome to the modern-xlsx wiki — comprehensive knowledge base for the library
 - [Interactive Playground](https://abcrimson.github.io/modern-xlsx/playground.html)
 - [Issue Tracker](https://github.com/ABCrimson/modern-xlsx/issues)
 
-## New in v0.6.0
+## New in v0.7.0
 
-- **File Encryption (read/write)** — full ECMA-376 Agile & Standard encryption support
-  - Read password-protected XLSX files created by Excel, LibreOffice, Google Sheets
-  - Write encrypted XLSX files with AES-256-CBC + SHA-512 (Agile Encryption)
-  - `readBuffer(data, { password })` and `wb.toBuffer({ password })` — simple API
-  - Standard Encryption (legacy) — SHA-1 / AES-128-ECB for older Excel formats
-  - OLE2 compound document detection, parsing, and writing
-  - SensitiveKey RAII — automatic zeroization of key material in memory
-  - Constant-time password verification — timing-safe comparisons
-  - HMAC-SHA-512 integrity verification for tamper detection
-- **[Full Changelog](Changelog#v060--security--encryption-2026-03-04)**
+- **Formula Engine** — complete formula tokenizer, parser, evaluator, and 54 built-in Excel functions
+  - `evaluateFormula(formula, context)` — evaluate any formula without Excel
+  - `createDefaultFunctions()` — 54 built-in functions (SUM, VLOOKUP, IF, etc.)
+  - `parseFormula()` → AST → `serializeFormula()` — full roundtrip fidelity
+  - `rewriteFormula()` — adjust references on row/column insert/delete
+  - `expandSharedFormula()` — derive child formulas from master + offset
+  - `resolveRef()` / `resolveRange()` — resolve cell references to values
+- **[Full Changelog](Changelog#v070--formula-engine-2026-03-04)**

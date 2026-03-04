@@ -1,5 +1,42 @@
 # Changelog
 
+## v0.7.0 — Formula Engine (2026-03-04)
+
+Complete formula tokenizer, parser, evaluator, and 54 built-in Excel functions — enabling modern-xlsx to compute cell values without Excel. 1142 TypeScript tests.
+
+### Formula Pipeline
+
+- **Tokenizer** — single-pass lexer producing typed tokens (24 token types)
+- **Parser** — recursive descent with operator precedence (12 AST node types)
+- **Serializer** — AST to formula string with precedence-aware parenthesization
+- **Reference Resolver** — resolves A1 refs and ranges to cell values via `EvalContext`
+- **Reference Rewriter** — adjusts refs on row/column insert/delete, generates `#REF!` for deleted
+- **Shared Formula Expansion** — derives child formulas from master + row/col offset
+- **Evaluator** — tree-walk interpreter with Excel-compatible type coercion and error propagation
+
+### Built-in Functions (54)
+
+**String & Logical (20):** IF, AND, OR, NOT, IFERROR, CONCATENATE, LEFT, RIGHT, MID, LEN, TRIM, UPPER, LOWER, TEXT, VALUE, EXACT, SUBSTITUTE, REPT, FIND, SEARCH
+
+**Math & Statistical (25):** SUM, AVERAGE, MIN, MAX, COUNT, COUNTA, COUNTBLANK, ROUND, ROUNDUP, ROUNDDOWN, ABS, SQRT, MOD, INT, CEILING, FLOOR, POWER, LOG, LN, PI, RAND, SUMIF, COUNTIF, AVERAGEIF, SUMPRODUCT
+
+**Lookup (9):** VLOOKUP, HLOOKUP, INDEX, MATCH, CHOOSE, ROW, COLUMN, ROWS, COLUMNS
+
+### API
+
+```typescript
+import { evaluateFormula, createDefaultFunctions } from 'modern-xlsx';
+
+const functions = createDefaultFunctions();
+const result = evaluateFormula('SUM(A1:A3)*2', {
+  currentSheet: 'Sheet1',
+  functions,
+  getCell: (sheet, col, row) => { /* return cell value */ },
+});
+```
+
+---
+
 ## v0.6.0 — Security & Encryption (2026-03-04)
 
 Full ECMA-376 encryption support — read and write password-protected XLSX files. Agile Encryption (AES-256-CBC, SHA-512) for modern files, Standard Encryption (AES-128-ECB, SHA-1) for legacy compatibility. OLE2 compound document read/write. 299 Rust tests + 583 TypeScript tests.

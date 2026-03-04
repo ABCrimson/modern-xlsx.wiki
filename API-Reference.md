@@ -500,3 +500,81 @@ const encrypted = await worker.writeBuffer(wb, { password: 'secret' });
 
 worker.terminate();
 ```
+
+## Formula Engine
+
+### `evaluateFormula(formula: string, ctx: EvalContext): CellValue`
+
+Parse and evaluate an Excel formula string.
+
+```typescript
+import { evaluateFormula, createDefaultFunctions } from 'modern-xlsx';
+
+const result = evaluateFormula('SUM(A1:A3)*2', {
+  currentSheet: 'Sheet1',
+  functions: createDefaultFunctions(),
+  getCell: (sheet, col, row) => { /* return cell value */ },
+});
+```
+
+### `createDefaultFunctions(): Map<string, FormulaFunction>`
+
+Returns a pre-loaded registry of 54 built-in Excel functions (SUM, IF, VLOOKUP, etc.).
+
+### `parseFormula(formula: string): ParseResult`
+
+Parse a formula string into a typed AST.
+
+```typescript
+const { ast, errors } = parseFormula('A1+B1*2');
+```
+
+### `serializeFormula(ast: ASTNode): string`
+
+Convert an AST back to a formula string.
+
+### `rewriteFormula(formula: string, action: RewriteAction): string`
+
+Adjust cell references when rows/columns are inserted or deleted.
+
+### `expandSharedFormula(master: string, masterRef: string, childRef: string): string`
+
+Derive a child formula from a shared master formula by applying row/col offset.
+
+### `resolveRef(ref: CellRefNode, ctx: EvalContext): CellValue`
+
+Resolve a single cell reference to its value.
+
+### `resolveRange(range: RangeNode, ctx: EvalContext): CellValue[][]`
+
+Resolve a range reference to a 2D array of values.
+
+### `tokenize(formula: string): TokenizeResult`
+
+Tokenize a formula string into typed tokens.
+
+### Types
+
+```typescript
+type CellValue = number | string | boolean | null;
+
+interface EvalContext {
+  getCell(sheet: string, col: number, row: number): CellValue;
+  currentSheet: string;
+  functions?: Map<string, FormulaFunction>;
+}
+
+type FormulaFunction = (
+  args: ASTNode[],
+  ctx: EvalContext,
+  evaluate: (node: ASTNode, ctx: EvalContext) => CellValue,
+) => CellValue;
+
+type RewriteAction =
+  | { type: 'insert_rows'; row: number; count: number }
+  | { type: 'delete_rows'; row: number; count: number }
+  | { type: 'insert_cols'; col: number; count: number }
+  | { type: 'delete_cols'; col: number; count: number };
+```
+
+See the [Formula Engine guide](Formula-Engine) for full documentation and examples.

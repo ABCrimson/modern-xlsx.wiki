@@ -1,4 +1,4 @@
-**modern-xlsx** v0.6.1
+**modern-xlsx** v0.7.0
 
 ---
 
@@ -8,6 +8,7 @@
 - [Examples](Examples)
 
 **Guides**
+- [Formula Engine](Formula-Engine)
 - [Table Layout Engine](Table-Layout-Engine)
 - [Tables & Print Layout](API-Reference#excel-tables-listobjects)
 - [Encryption](Getting-Started#encryption--password-protected-files)
