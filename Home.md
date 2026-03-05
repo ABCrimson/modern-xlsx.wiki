@@ -2,7 +2,7 @@
 
 Welcome to the modern-xlsx wiki — comprehensive knowledge base for the library.
 
-**Current version:** v0.8.1
+**Current version:** v0.8.5
 
 ## Quick Links
 
@@ -34,7 +34,7 @@ Welcome to the modern-xlsx wiki — comprehensive knowledge base for the library
 - [Interactive Playground](https://abcrimson.github.io/modern-xlsx/playground.html)
 - [Issue Tracker](https://github.com/ABCrimson/modern-xlsx/issues)
 
-## New in v0.8.0
+## New in v0.8.5
 
 - **Charts & Visualizations** — full chart creation, reading, and roundtrip for 10 chart types
   - `ChartBuilder` fluent API: `new ChartBuilder('bar').title('Sales').addSeries({...}).build()`

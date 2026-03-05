@@ -1,5 +1,39 @@
 # Changelog
 
+## v0.8.5 — Comprehensive Audit & Modernization (2026-03-05)
+
+Deep audit across entire codebase: bug fixes, lint cleanup, Rust & TypeScript modernization, expanded test coverage.
+
+### Bug Fixes
+- **CRITICAL:** Merge image + chart drawing XML to prevent silent data loss
+- Restore ChartAxis.fontSize with proper c:txPr writer/parser
+- Parse oneCellAnchor charts from drawing XML
+- Combo chart roundtrip — parse secondary_chart correctly
+- WASM boundary validation for chart data
+
+### Rust Modernization
+- Eliminated all panic!() calls in encryption
+- Iterator combinators replace manual loops across charts, styles, tables, theme
+- #[derive(Default)] on 7 builder structs
+- Let-else patterns, Option::take() for zero-clone operations
+- Zero clippy warnings
+
+### TypeScript 6.0 Modernization
+- satisfies operator for compile-time validation of constant maps
+- readonly on 16 interface array fields
+- Cached Intl.NumberFormat — 10x faster numeric formatting
+- Single-pass escapeHtml — replaces 4 chained .replaceAll()
+- Worker crash memory leak fix
+- Eliminated all 19 noNonNullAssertion lint errors
+
+### Test Coverage
+- Rust: 357 tests (expanded golden tests from 2 to 12 scenarios)
+- TypeScript: 1210 tests (added chart API and roundtrip tests)
+
+---
+
+# Changelog
+
 ## v0.8.1 — Audit Patch (2026-03-04)
 
 Bug fixes from comprehensive v0.8.0 charts audit.
