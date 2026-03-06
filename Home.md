@@ -2,7 +2,7 @@
 
 Welcome to the modern-xlsx wiki — comprehensive knowledge base for the library.
 
-**Current version:** v0.9.0
+**Current version:** v0.9.1
 
 ## Quick Links
 
@@ -33,6 +33,11 @@ Welcome to the modern-xlsx wiki — comprehensive knowledge base for the library
 - [Documentation Site](https://abcrimson.github.io/modern-xlsx)
 - [Interactive Playground](https://abcrimson.github.io/modern-xlsx/playground.html)
 - [Issue Tracker](https://github.com/ABCrimson/modern-xlsx/issues)
+
+## New in v0.9.1
+
+- **35-Point Performance & Maintainability Overhaul** — `ryu` float formatting, byte-level JSON escaping, zero-alloc relationship constants, module splits for `worksheet.rs` (7K lines → 4 files) and `charts.rs` (5K lines → 4 files), O(1) sheet name cache, discriminated union Worker messages, `cargo-audit` + `npm audit` CI scanning, matrix testing (Node 24+25 × ubuntu+windows)
+- **[Full Changelog](Changelog#v091--performance-quality--maintainability-overhaul)**
 
 ## New in v0.9.0
 

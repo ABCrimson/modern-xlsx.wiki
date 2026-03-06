@@ -142,3 +142,40 @@ The worker entry point runs in a `DedicatedWorkerGlobalScope`. It:
 ### Source Maps
 
 All outputs include source maps (`.js.map`) for debugging in browser DevTools.
+
+## Module Splits (v0.9.1)
+
+Large source files were split into focused submodules for maintainability:
+
+### Rust: `worksheet.rs` → `worksheet/`
+
+The 7,173-line `worksheet.rs` was split into four files:
+
+| File | Responsibility |
+|---|---|
+| `worksheet/mod.rs` | Types, re-exports |
+| `worksheet/parser.rs` | SAX XML parsing (`xl/worksheets/sheet*.xml`) |
+| `worksheet/writer.rs` | XML generation |
+| `worksheet/json.rs` | Streaming JSON serialization for WASM bridge |
+
+### Rust: `charts.rs` → `charts/`
+
+The 4,862-line `charts.rs` was split into four files:
+
+| File | Responsibility |
+|---|---|
+| `charts/mod.rs` | Re-exports, chart resolution logic |
+| `charts/types.rs` | `ChartData`, enums, serde types |
+| `charts/parser.rs` | SAX XML parsing (`xl/charts/chart*.xml`) |
+| `charts/writer.rs` | XML generation (`ChartData::to_xml()`) |
+
+### TypeScript: `barcode.ts` → `barcode/`
+
+The 1,828-line `barcode.ts` was split into 11 tree-shakeable modules — one per barcode codec (Code128, EAN-13, QR, etc.) plus a shared utilities module and barrel `index.ts`.
+
+### Performance Patterns (v0.9.1)
+
+- **`ryu` crate** — 2-6x faster f64-to-string formatting in hot paths (worksheet JSON, chart values)
+- **`itoa::Buffer`** — `make_rid()` helper eliminates 21 `format!("rId{}", n)` heap allocations
+- **`Cow<'static, str>`** — Relationship fields use borrowed static strings for well-known constants (e.g., OOXML namespace URIs), avoiding allocation entirely
+- **Byte-level JSON escaping** — batch `memcpy` of safe spans instead of char-by-char iteration

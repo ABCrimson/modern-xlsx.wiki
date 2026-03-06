@@ -1,5 +1,37 @@
 # Changelog
 
+## v0.9.1 — Performance, Quality & Maintainability Overhaul
+
+**Rust Performance:**
+- `ryu` crate for 2-6x faster f64 formatting in hot paths
+- Byte-level JSON escaping (batch-copies vs char-by-char)
+- `make_rid()` helper with `itoa::Buffer` — 21 `format!()` allocations eliminated
+- `Cow<'static, str>` on Relationship fields — zero-alloc for static constants
+- `From<serde_json::Error>` — 16 `.map_err()` calls → `?`
+- if-let chains (Rust 2024 edition)
+
+**Code Organization:**
+- Split `worksheet.rs` (7,173 lines) → `worksheet/{mod,parser,writer,json}.rs`
+- Split `charts.rs` (4,862 lines) → `charts/{mod,types,parser,writer}.rs`
+- Split `barcode.ts` (1,828 lines) → 11 tree-shakeable modules
+- Removed unused `serde-wasm-bindgen` dependency
+
+**TypeScript Improvements:**
+- O(1) sheet name cache via `Map` in Workbook
+- Discriminated union types for Worker messages
+- Replaced custom `at()` helpers with native methods
+- Vitest pool: `forks` → `threads`
+
+**CI/CD:**
+- `cargo-audit` + `npm audit` security scanning
+- WASM binary size tracking (>2MB warning)
+- Matrix testing: Node 24+25 × ubuntu+windows
+- WASM artifact caching
+- `dependabot.yml`, `CODEOWNERS`, `FUNDING.yml`
+
+**Docs:** Fixed test counts, Rust version, SECURITY.md; added pivot table/threaded comment/slicer/timeline/CLI examples.
+
+
 ## v0.9.0 — Pivot Tables, Threaded Comments, Slicers & Timelines (2026-03-06)
 
 Major feature release adding advanced Excel features, CLI tool, performance optimizations, and feature-gated WASM.

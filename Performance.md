@@ -2,7 +2,7 @@
 
 ## Benchmarks
 
-All benchmarks run on Node.js, single thread (v0.9.0).
+All benchmarks run on Node.js, single thread (v0.9.1).
 
 | Operation | modern-xlsx | SheetJS CE | Factor |
 |-----------|------------:|-----------:|-------:|
@@ -89,3 +89,23 @@ const wb2 = await readFile('b.xlsx');
 | **Total** | **~994 KB** |
 
 The WASM binary is loaded asynchronously and can be cached by the browser/runtime. The JS code is tree-shakable — unused utilities are eliminated by bundlers.
+
+## v0.9.1 Optimizations
+
+The v0.9.1 release focused on eliminating unnecessary allocations in hot paths:
+
+### `ryu` Float Formatting
+
+All f64-to-string conversions in worksheet JSON serialization and chart value output now use the `ryu` crate, which provides 2-6x faster formatting than `format!("{}", f)` by using the Ryu algorithm (Ulf Adams, PLDI 2018).
+
+### Byte-Level JSON Escaping
+
+The custom JSON string escaper was rewritten to batch-copy safe byte spans via `memcpy` instead of iterating character-by-character. This significantly reduces overhead when serializing large string values (shared strings, cell formulas).
+
+### Zero-Alloc Relationship Constants
+
+Relationship fields now use `Cow<'static, str>`, allowing well-known OOXML namespace URIs and relationship types to be borrowed as static string references with zero heap allocation.
+
+### `itoa`-Based rId Generation
+
+A new `make_rid()` helper uses `itoa::Buffer` for stack-based integer formatting, eliminating 21 `format!("rId{}", n)` heap allocations across the writer pipeline.
