@@ -2,7 +2,7 @@
 
 Welcome to the modern-xlsx wiki — comprehensive knowledge base for the library.
 
-**Current version:** v0.8.5
+**Current version:** v0.8.6
 
 ## Quick Links
 

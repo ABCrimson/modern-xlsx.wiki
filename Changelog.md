@@ -1,5 +1,33 @@
 # Changelog
 
+## v0.8.6 — Rust 1.95 Modernization (2026-03-05)
+
+Deep Rust modernization targeting Rust 1.95-beta features and idiomatic patterns across all 34 Rust source files (~30,760 lines).
+
+### Rust 1.95 Features
+- `core::hint::cold_path()` on all error/panic branches (23 files) — compiler branch layout optimization
+- `rust-version` bumped to 1.95.0 in workspace Cargo.toml
+
+### Iterator Modernization
+- 58 single-attribute `for` loops replaced with `.find()` iterator pattern across all OOXML parsers
+- 3 index-based loops replaced with `zip()` iteration in reader.rs
+- `next_r_id()` extracted as method on `Relationships` — deduplicates closure + inline expression in writer.rs
+
+### Performance Annotations
+- `#[inline]` on 3 hot-path streaming JSON helpers (worksheet.rs)
+- `#[inline]` on 12 chart enum `xml_val()` methods (charts.rs)
+
+### Code Quality
+- Shared serde helpers (`is_false`, `is_true`, `default_true`) extracted to `ooxml/mod.rs` — removes 22 lines of duplication across 5 files
+- WASM bridge: `parse_workbook()` + `to_js_err()` helpers deduplicate 6 JSON parse patterns
+
+### Verification
+- 357 Rust tests pass (340 unit + 12 golden + 5 security)
+- 1210 TypeScript tests pass across 50 test files
+- Zero clippy warnings
+
+---
+
 ## v0.8.5 — Comprehensive Audit & Modernization (2026-03-05)
 
 Deep audit across entire codebase: bug fixes, lint cleanup, Rust & TypeScript modernization, expanded test coverage.

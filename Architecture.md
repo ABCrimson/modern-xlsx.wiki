@@ -98,6 +98,10 @@ Data crosses the WASM boundary as JSON strings, not via `serde_wasm_bindgen`. Be
 - **`drain()`** — moves preserved entries instead of cloning large blobs
 - **Binary search insertion** — rows inserted in sorted order
 - **`itoa::Buffer`** — zero-allocation integer formatting in XML
+- **`cold_path()`** — Rust 1.95 compiler hint on all error branches for optimal icache layout
+- **`#[inline]`** — on hot-path streaming JSON helpers and chart enum methods
+- **`.find()` iterators** — single-attribute XML parsing avoids full loop iteration
+- **`zip()` iteration** — parallel vector attachment without bounds checks
 
 ## Bundle Size
 
