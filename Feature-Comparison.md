@@ -16,11 +16,11 @@
 
 | | modern-xlsx | SheetJS |
 |---|:-:|:-:|
-| **Categories won** | **28** | 5 |
+| **Categories won** | **31** | 5 |
 | **Ties** | 2 | |
-| **Total features** | **290+** | 175 |
+| **Total features** | **310+** | 175 |
 
-**modern-xlsx wins:** Workbook ops, worksheet ops, cell ops, formulas, merge cells, styling (free), frozen panes, data validation, conditional formatting, hyperlinks, comments, named ranges, page setup, sheet protection, document properties, date utilities, number formatting, rich text, images, barcodes, charts, table layout, tables, print layout, validation/repair, web workers, performance, API design
+**modern-xlsx wins:** Workbook ops, worksheet ops, cell ops, formulas, merge cells, styling (free), frozen panes, data validation, conditional formatting, hyperlinks, comments, named ranges, page setup, sheet protection, document properties, date utilities, number formatting, rich text, images, barcodes, charts, table layout, tables, print layout, validation/repair, web workers, performance, API design, pivot tables (read-only), threaded comments, slicers, timelines, CLI tool, feature-gated WASM
 
 **SheetJS wins:** Read formats (18 vs 1), write formats (20 vs 1), I/O ops, sheet conversion, streaming
 
@@ -221,17 +221,30 @@
 
 | Benchmark | modern-xlsx | SheetJS | Ratio |
 |-----------|:-----------:|:-------:|:-----:|
-| Read 10K rows | **faster** | baseline | ~4.6x |
-| Write 10K rows | **faster** | baseline | ~1.3x |
+| Read 100K rows | **faster** | baseline | ~4.0x |
+| Write 100K batch | **faster** | baseline | ~8.4x |
+| Write 10K cell-by-cell | baseline | **faster** | ~0.7x |
 | Output file size | **smaller** | baseline | ~8x |
-| aoaToSheet 50K rows | **faster** | baseline | ~2x |
-| sheetToJson 10K rows | **faster** | baseline | ~2x |
-| sheetToCsv 10K rows | **faster** | baseline | ~2.4x |
+| aoaToSheet 50K rows | **faster** | baseline | ~1.6x |
+| sheetToJson 10K rows | baseline | **faster** | ~0.6x |
+| sheetToCsv 10K rows | tied | tied | ~1.0x |
 | Bundle size | ~300KB (WASM) | ~200KB (JS) | 1.5x larger |
 | Zero runtime deps | :white_check_mark: | :x: | |
-| TypeScript types | 109+ types | basic | |
+| TypeScript types | 120+ types | basic | |
 | Multi-threading | rayon flag | :x: | |
+
+## 18. Advanced Features
+
+| Feature | modern-xlsx | SheetJS | Notes |
+|---------|:-----------:|:-------:|-------|
+| Pivot tables (read-only) | :star: | :lock: | Full OOXML parsing |
+| Threaded comments (read + write) | :star: | :x: | Modern Excel threads |
+| Slicers (read-only) | :star: | :x: | Pivot table filtering |
+| Timelines (read-only) | :star: | :x: | Date-based filtering |
+| CLI tool (info/convert) | :star: | :x: | `npx modern-xlsx` |
+| Feature-gated WASM | :star: | :x: | Cargo features |
+| Structured error handling | :star: | :x: | `ModernXlsxError` with `.code` |
 
 ---
 
-*See the full comparison with 280+ features in [`__tests__/feature-comparison.test.ts`](https://github.com/ABCrimson/modern-xlsx/blob/master/packages/modern-xlsx/__tests__/feature-comparison.test.ts)*
+*See the full comparison with 310+ features in [`__tests__/feature-comparison.test.ts`](https://github.com/ABCrimson/modern-xlsx/blob/master/packages/modern-xlsx/__tests__/feature-comparison.test.ts)*

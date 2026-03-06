@@ -124,6 +124,12 @@ All fields are `string | null`. Set via `wb.docProperties = { ... }`.
 | `headerFooter` | `HeaderFooterData \| null` | Headers and footers |
 | `outlineProperties` | `OutlinePropertiesData \| null` | Outline summary position |
 | `charts` | `WorksheetChartData[]` | Charts on this sheet |
+| `pivotTables` | `readonly PivotTableData[]` | Pivot tables (read-only) |
+| `threadedComments` | `readonly ThreadedCommentData[]` | Threaded comments |
+| `slicers` | `readonly SlicerData[]` | Slicers (read-only) |
+| `timelines` | `readonly TimelineData[]` | Timelines (read-only) |
+| `dimension` | `string \| null` | Sheet dimension range (e.g. "A1:D10") |
+| `rowCount` | `number` | Number of data rows |
 
 ### Methods
 
@@ -153,6 +159,8 @@ All fields are `string | null`. Set via `wb.docProperties = { ... }`.
 | `addChart(type, configure)` | `void` | Add chart via callback builder |
 | `addChartData(chart)` | `void` | Add pre-built chart data model |
 | `removeChart(index)` | `void` | Remove chart by index |
+| `addThreadedComment(cell, text, author)` | `string` | Add threaded comment, returns comment ID |
+| `replyToComment(commentId, text, author)` | `string` | Reply to comment, returns reply ID |
 
 ## Cell
 
@@ -469,6 +477,111 @@ wb.setPrintArea('Sheet1', 'A1:G50');
 const titles = wb.getPrintTitles('Sheet1');
 const area = wb.getPrintArea('Sheet1');
 ```
+
+## Pivot Tables (read-only)
+
+```typescript
+ws.pivotTables; // readonly PivotTableData[]
+```
+
+### Types
+
+| Type | Description |
+|------|-------------|
+| `PivotTableData` | Full pivot table definition (name, dataCaption, location, fields, axes) |
+| `PivotFieldData` | Pivot field with axis, items, subtotals, name |
+| `PivotDataFieldData` | Data field with fld index, subtotal function, numFmtId |
+| `PivotPageFieldData` | Page field reference |
+| `PivotFieldRef` | Field reference with index |
+| `PivotLocation` | Location reference with firstHeaderRow, firstDataRow, firstDataCol |
+| `PivotItem` | Individual pivot item |
+| `PivotAxis` | `'axisRow' \| 'axisCol' \| 'axisPage' \| 'axisValues'` |
+| `SubtotalFunction` | `'sum' \| 'count' \| 'average' \| 'max' \| 'min' \| 'product' \| 'countNums' \| 'stdDev' \| 'stdDevP' \| 'var' \| 'varP'` |
+
+## Threaded Comments
+
+```typescript
+// Read
+ws.threadedComments; // readonly ThreadedCommentData[]
+
+// Write
+const commentId = ws.addThreadedComment('A1', 'Discussion point', 'Alice');
+ws.replyToComment(commentId, 'I agree', 'Bob');
+```
+
+### Types
+
+| Type | Description |
+|------|-------------|
+| `ThreadedCommentData` | Comment with id, ref, personId, text, timestamp, parentId |
+| `PersonData` | Person with id, displayName, providerId |
+
+## Slicers (read-only)
+
+```typescript
+ws.slicers; // readonly SlicerData[]
+```
+
+### Types
+
+| Type | Description |
+|------|-------------|
+| `SlicerData` | Slicer definition (name, caption, cacheName, columnName, sortOrder) |
+| `SlicerCacheData` | Slicer cache with items |
+| `SlicerItem` | Individual slicer item |
+| `SortOrder` | `'ascending' \| 'descending'` |
+
+## Timelines (read-only)
+
+```typescript
+ws.timelines; // readonly TimelineData[]
+```
+
+### Types
+
+| Type | Description |
+|------|-------------|
+| `TimelineData` | Timeline definition (name, caption, cacheName, sourceName, level) |
+| `TimelineCacheData` | Timeline cache with source and selection |
+| `TimelineLevel` | `'years' \| 'quarters' \| 'months' \| 'days'` |
+
+## CLI Tool
+
+```bash
+# Show workbook info
+npx modern-xlsx info report.xlsx
+
+# Convert XLSX to JSON
+npx modern-xlsx convert report.xlsx output.json
+
+# Convert single sheet to CSV
+npx modern-xlsx convert report.xlsx sheet1.csv --sheet 0 --format csv
+```
+
+## Error Handling
+
+```typescript
+import { ModernXlsxError } from 'modern-xlsx';
+
+try {
+  ws.replyToComment('nonexistent-id', 'text', 'author');
+} catch (e) {
+  if (e instanceof ModernXlsxError) {
+    console.log(e.code);    // 'COMMENT_NOT_FOUND'
+    console.log(e.message); // 'Comment nonexistent-id not found'
+  }
+}
+```
+
+### Error Codes
+
+| Code | Description |
+|------|-------------|
+| `INVALID_CELL_REF` | Invalid cell reference string |
+| `WASM_INIT_FAILED` | WASM module initialization failed |
+| `SHEET_NOT_FOUND` | Sheet name or index not found |
+| `COMMENT_NOT_FOUND` | Threaded comment ID not found |
+| `INVALID_ARGUMENT` | Invalid argument value |
 
 ---
 

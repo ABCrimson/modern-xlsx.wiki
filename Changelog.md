@@ -1,5 +1,71 @@
 # Changelog
 
+## v0.9.0 — Pivot Tables, Threaded Comments, Slicers & Timelines (2026-03-06)
+
+Major feature release adding advanced Excel features, CLI tool, performance optimizations, and feature-gated WASM.
+
+### Pivot Tables (read-only)
+- Full OOXML pivot table definition parsing — PivotTableData, PivotFieldData, PivotDataFieldData, PivotPageFieldData
+- Pivot field axes (axisRow/axisCol/axisPage/axisValues) and 11 subtotal functions
+- Pivot cache definition and records parsing/writing (CacheSource, CacheFieldData, CacheValue)
+- `ws.pivotTables` read-only API for pivot table metadata
+- OOXML parts: `xl/pivotTables/`, `xl/pivotCache/`
+
+### Threaded Comments (read + write)
+- Modern threaded comment parsing/writing (`xl/threadedComments/`)
+- Person management with `xl/persons/person.xml`
+- `ws.addThreadedComment(cell, text, author)` — create new comment thread
+- `ws.replyToComment(commentId, text, author)` — reply to existing thread
+- Auto-generates GUIDs and ISO 8601 timestamps
+- Coexists with legacy `xl/comments*.xml`
+
+### Slicers (read-only)
+- Slicer definition and cache parsing/writing
+- SlicerData, SlicerCacheData, SlicerItem types
+- `ws.slicers` read-only API
+- OOXML parts: `xl/slicers/`, `xl/slicerCaches/`
+
+### Timelines (read-only)
+- Timeline definition and cache parsing/writing
+- TimelineData, TimelineCacheData, TimelineLevel enum (Years/Quarters/Months/Days)
+- `ws.timelines` read-only API
+- OOXML parts: `xl/timelines/`, `xl/timelineCache/`
+
+### CLI Tool
+- `modern-xlsx info <file>` — sheet names, dimensions, row counts
+- `modern-xlsx convert <file> <output>` — XLSX to JSON
+- `modern-xlsx convert <file> <output> --sheet N --format csv` — single sheet to CSV
+- Installed via `npx modern-xlsx` or global install
+
+### Performance Optimization
+- XML writer buffer pre-allocation based on data size estimates
+- 4-8x faster than SheetJS for bulk read/write operations
+- Benchmark integration tests for 10K and 100K row workloads
+
+### Feature-Gated WASM
+- Cargo features: `encryption` and `charts` (both on by default)
+- 9 crypto dependencies made optional via `#[cfg(feature = "encryption")]`
+- Smaller WASM bundles possible by disabling unused features
+
+### API Improvements
+- `ModernXlsxError` class with `.code` property (INVALID_CELL_REF, WASM_INIT_FAILED, SHEET_NOT_FOUND, COMMENT_NOT_FOUND, INVALID_ARGUMENT)
+- Readonly arrays throughout the public API surface
+- `ws.dimension` and `ws.rowCount` getters
+- Null consistency across all optional properties
+
+### Comprehensive Codebase Audit
+- Full Rust 1.95 modernization (cold_path, .find(), #[inline], match guards)
+- TypeScript 6.0 patterns (satisfies, type guards, no `as` casts)
+- Zero clippy warnings (collapsible_match, derivable_impls, unnecessary_sort_by fixed)
+- Removed obsolete `#![allow(clippy::...)]` directives
+
+### Verification
+- 389 Rust tests pass (368 unit + 4 benchmark + 12 golden + 5 security)
+- 1230 TypeScript tests pass across 55 test files
+- Zero clippy warnings, zero TypeScript type errors
+
+---
+
 ## v0.8.6 — Rust 1.95 Modernization (2026-03-05)
 
 Deep Rust modernization targeting Rust 1.95-beta features and idiomatic patterns across all 34 Rust source files (~30,760 lines).
@@ -59,8 +125,6 @@ Deep audit across entire codebase: bug fixes, lint cleanup, Rust & TypeScript mo
 - TypeScript: 1210 tests (added chart API and roundtrip tests)
 
 ---
-
-# Changelog
 
 ## v0.8.1 — Audit Patch (2026-03-04)
 
@@ -580,4 +644,3 @@ First public release.
 | Read 100K | 1,155 ms | 4,927 ms | 4.3x faster |
 | Write 100K | 5,048 ms | 5,048 ms | 1.0x |
 | sheetToJson 10K | 54 ms | 103 ms | 1.9x faster |
-

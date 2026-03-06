@@ -2,7 +2,7 @@
 
 Welcome to the modern-xlsx wiki — comprehensive knowledge base for the library.
 
-**Current version:** v0.8.6
+**Current version:** v0.9.0
 
 ## Quick Links
 
@@ -34,13 +34,16 @@ Welcome to the modern-xlsx wiki — comprehensive knowledge base for the library
 - [Interactive Playground](https://abcrimson.github.io/modern-xlsx/playground.html)
 - [Issue Tracker](https://github.com/ABCrimson/modern-xlsx/issues)
 
-## New in v0.8.5
+## New in v0.9.0
 
-- **Charts & Visualizations** — full chart creation, reading, and roundtrip for 10 chart types
-  - `ChartBuilder` fluent API: `new ChartBuilder('bar').title('Sales').addSeries({...}).build()`
-  - `Worksheet.addChart(type, configure)` — callback-based chart creation
-  - 10 chart types: Bar, Column, Line, Pie, Doughnut, Scatter, Area, Radar, Bubble, Stock
-  - Trendlines, error bars, 3D rotation, combo charts, data tables
-  - Chart style presets with `getChartStylePalette()`
-  - Full roundtrip: write → read preserves all chart data
-- **[Full Changelog](Changelog#v080--charts--visualizations-2026-03-04)**
+- **Pivot Tables (read-only)** — full OOXML pivot table, cache definition, and cache records parsing
+  - `ws.pivotTables` read-only API
+- **Threaded Comments (read + write)** — modern threaded comment threads with person management
+  - `ws.addThreadedComment()` and `ws.replyToComment()` APIs
+- **Slicers (read-only)** — slicer definitions and caches for pivot table filtering
+- **Timelines (read-only)** — timeline definitions and caches for date-based pivot filtering
+- **CLI Tool** — `modern-xlsx info` and `modern-xlsx convert` commands
+- **Feature-Gated WASM** — `encryption` and `charts` Cargo features for smaller bundles
+- **`ModernXlsxError`** — structured error handling with `.code` property
+- **Performance** — 4-8x faster bulk read/write, XML buffer pre-allocation
+- **[Full Changelog](Changelog#v090--pivot-tables-threaded-comments-slicers--timelines-2026-03-06)**

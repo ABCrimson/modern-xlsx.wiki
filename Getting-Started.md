@@ -90,7 +90,7 @@ modern-xlsx ships a self-contained IIFE browser bundle (`modern-xlsx.min.js`, ~2
 ### jsDelivr
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/modern-xlsx@0.8.6/dist/modern-xlsx.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/modern-xlsx@0.9.0/dist/modern-xlsx.min.js"></script>
 <script>
   (async () => {
     await ModernXlsx.initWasm();
@@ -113,7 +113,7 @@ modern-xlsx ships a self-contained IIFE browser bundle (`modern-xlsx.min.js`, ~2
 ### unpkg
 
 ```html
-<script src="https://unpkg.com/modern-xlsx@0.8.6/dist/modern-xlsx.min.js"></script>
+<script src="https://unpkg.com/modern-xlsx@0.9.0/dist/modern-xlsx.min.js"></script>
 ```
 
 ### WASM Auto-Detection
@@ -152,10 +152,10 @@ await ModernXlsx.ensureReady();
 For large files, offload XLSX processing to a Web Worker to keep the UI responsive:
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/modern-xlsx@0.8.6/dist/modern-xlsx.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/modern-xlsx@0.9.0/dist/modern-xlsx.min.js"></script>
 <script type="module">
   const worker = ModernXlsx.createXlsxWorker({
-    workerUrl: 'https://cdn.jsdelivr.net/npm/modern-xlsx@0.8.6/dist/modern-xlsx.worker.js',
+    workerUrl: 'https://cdn.jsdelivr.net/npm/modern-xlsx@0.9.0/dist/modern-xlsx.worker.js',
   });
 
   // Read file in worker thread
@@ -214,6 +214,44 @@ Encrypted files use AES-256-CBC with SHA-512 (Agile Encryption) — the same for
 - Password verification uses constant-time comparison (timing-safe)
 - HMAC-SHA-512 integrity check detects file tampering
 - Empty string passwords are treated as "no encryption"
+
+---
+
+## CLI Tool
+
+modern-xlsx includes a CLI for quick file inspection and conversion:
+
+```bash
+# Show workbook info (sheet names, dimensions, row counts)
+npx modern-xlsx info report.xlsx
+
+# Convert XLSX to JSON
+npx modern-xlsx convert report.xlsx output.json
+
+# Export single sheet as CSV
+npx modern-xlsx convert report.xlsx sheet1.csv --sheet 0 --format csv
+```
+
+---
+
+## Threaded Comments
+
+Modern Excel threaded comments with reply threads:
+
+```typescript
+const ws = wb.addSheet('Discussion');
+ws.cell('A1').value = 'Topic';
+
+// Start a comment thread
+const commentId = ws.addThreadedComment('A1', 'What do we think about this?', 'Alice');
+
+// Reply to the thread
+ws.replyToComment(commentId, 'Looks good to me!', 'Bob');
+ws.replyToComment(commentId, 'Agreed, let\'s proceed.', 'Charlie');
+
+// Read all threaded comments
+console.log(ws.threadedComments);
+```
 
 ---
 

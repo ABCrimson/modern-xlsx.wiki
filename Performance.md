@@ -2,15 +2,19 @@
 
 ## Benchmarks
 
-All benchmarks run on a 100,000-row, 10-column workbook. Node.js, single thread.
+All benchmarks run on Node.js, single thread (v0.9.0).
 
 | Operation | modern-xlsx | SheetJS CE | Factor |
 |-----------|------------:|-----------:|-------:|
-| **Read 100K** | 1,155 ms | 4,927 ms | **4.3x faster** |
-| **Write 100K** | 5,048 ms | 5,048 ms | 1.0x |
-| aoaToSheet 50K | 213 ms | 341 ms | **1.6x faster** |
-| sheetToJson 10K | 54 ms | 103 ms | **1.9x faster** |
-| sheetToCsv 10K | 83 ms | 126 ms | **1.5x faster** |
+| **Read 100K rows** | 472 ms | 1,901 ms | **4.0x faster** |
+| **Read 10K rows** | 69 ms | 170 ms | **2.5x faster** |
+| **Write 100K** (batch `aoaToSheet`) | 232 ms | 1,950 ms | **8.4x faster** |
+| **Write 50K** (batch `aoaToSheet`) | 49 ms | 80 ms | **1.6x faster** |
+| **Write 10K** (cell-by-cell) | 175 ms | 125 ms | 0.7x |
+| sheetToCsv (10K) | 37 ms | 31 ms | ~1.0x |
+| sheetToJson (10K) | 36 ms | 22 ms | ~0.6x |
+
+**Summary:** modern-xlsx is **4-8x faster for bulk read/write** — its primary use case. SheetJS is faster for cell-by-cell writes and small utility conversions (sheetToJson, sheetToCsv). For large workbooks (10K+ rows), the WASM-accelerated Rust core delivers significant throughput gains.
 
 ## Why It's Fast
 

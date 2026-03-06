@@ -71,6 +71,7 @@ Data crosses the WASM boundary as JSON strings, not via `serde_wasm_bindgen`. Be
 | `number_format.rs` | Excel number format code parser |
 | `errors.rs` | `ModernXlsxError` error type |
 | `validate.rs` | OOXML validation and repair engine |
+| `ole2/` | OLE2 compound document read/write (feature-gated: `encryption`) |
 
 ### OOXML Parsers
 
@@ -87,6 +88,10 @@ Data crosses the WASM boundary as JSON strings, not via `serde_wasm_bindgen`. Be
 | `theme.rs` | `xl/theme/theme1.xml` |
 | `calc_chain.rs` | `xl/calcChain.xml` |
 | `validate.rs` | Validation rules and auto-repair |
+| `pivot_table.rs` | `xl/pivotTables/`, `xl/pivotCache/` |
+| `threaded_comments.rs` | `xl/threadedComments/`, `xl/persons/` |
+| `slicers.rs` | `xl/slicers/`, `xl/slicerCaches/` |
+| `timelines.rs` | `xl/timelines/`, `xl/timelineCache/` |
 
 ## Performance Patterns
 
@@ -102,6 +107,8 @@ Data crosses the WASM boundary as JSON strings, not via `serde_wasm_bindgen`. Be
 - **`#[inline]`** — on hot-path streaming JSON helpers and chart enum methods
 - **`.find()` iterators** — single-attribute XML parsing avoids full loop iteration
 - **`zip()` iteration** — parallel vector attachment without bounds checks
+- **Buffer pre-allocation** — XML writer `String::with_capacity()` based on data size estimates
+- **Feature gating** — `#[cfg(feature = "encryption")]` makes crypto deps optional for smaller WASM
 
 ## Bundle Size
 
