@@ -1,5 +1,28 @@
 # Changelog
 
+## v1.0.0 — Stable Release (2026-03-06)
+
+First stable release — API frozen, production-ready feature set. 1,711 tests (424 Rust + 1,287 TypeScript).
+
+### New Features
+- **PivotTableBuilder** — fluent builder API for pivot tables
+- **Auto-Filter Custom Filters** — `CustomFilterData`/`CustomFiltersData` with full roundtrip
+- **Page Breaks** — `PageBreaksData` with row/column break parsing and writing
+- **Rich Text Cells** — `Cell.richText` getter/setter, `RichTextBuilder` fluent API
+- **Error System** — `ModernXlsxError` with 18 machine-readable error codes
+- **Image Embedding** — PNG/JPEG support in worksheets
+
+### Since 0.5.0
+- **v0.6.0** — Full ECMA-376 encryption (read + write), OLE2 support
+- **v0.7.0** — Formula engine with 54 built-in functions
+- **v0.8.0** — 10 chart types with ChartBuilder API, trendlines, error bars, 3D
+- **v0.9.0** — Pivot tables, threaded comments, slicers, timelines, CLI tool
+- **v0.9.2** — Streaming writer, pivot/slicer/timeline write APIs, security audit
+
+See the full changelog in [packages/modern-xlsx/CHANGELOG.md](https://github.com/ABCrimson/modern-xlsx/blob/master/packages/modern-xlsx/CHANGELOG.md).
+
+---
+
 ## v0.9.1 — Performance, Quality & Maintainability Overhaul
 
 **Rust Performance:**

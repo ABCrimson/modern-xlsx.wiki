@@ -2,7 +2,7 @@
 
 Welcome to the modern-xlsx wiki — comprehensive knowledge base for the library.
 
-**Current version:** v0.9.1
+**Current version:** v1.0.0
 
 ## Quick Links
 
@@ -34,21 +34,18 @@ Welcome to the modern-xlsx wiki — comprehensive knowledge base for the library
 - [Interactive Playground](https://abcrimson.github.io/modern-xlsx/playground.html)
 - [Issue Tracker](https://github.com/ABCrimson/modern-xlsx/issues)
 
-## New in v0.9.1
+## What's in v1.0.0
 
-- **35-Point Performance & Maintainability Overhaul** — `ryu` float formatting, byte-level JSON escaping, zero-alloc relationship constants, module splits for `worksheet.rs` (7K lines → 4 files) and `charts.rs` (5K lines → 4 files), O(1) sheet name cache, discriminated union Worker messages, `cargo-audit` + `npm audit` CI scanning, matrix testing (Node 24+25 × ubuntu+windows)
-- **[Full Changelog](Changelog#v091--performance-quality--maintainability-overhaul)**
+First stable release — API frozen, production-ready.
 
-## New in v0.9.0
-
-- **Pivot Tables (read-only)** — full OOXML pivot table, cache definition, and cache records parsing
-  - `ws.pivotTables` read-only API
-- **Threaded Comments (read + write)** — modern threaded comment threads with person management
-  - `ws.addThreadedComment()` and `ws.replyToComment()` APIs
-- **Slicers (read-only)** — slicer definitions and caches for pivot table filtering
-- **Timelines (read-only)** — timeline definitions and caches for date-based pivot filtering
-- **CLI Tool** — `modern-xlsx info` and `modern-xlsx convert` commands
-- **Feature-Gated WASM** — `encryption` and `charts` Cargo features for smaller bundles
-- **`ModernXlsxError`** — structured error handling with `.code` property
-- **Performance** — 4-8x faster bulk read/write, XML buffer pre-allocation
-- **[Full Changelog](Changelog#v090--pivot-tables-threaded-comments-slicers--timelines-2026-03-06)**
+- **Charts** — 10 chart types with fluent ChartBuilder API
+- **Formula Engine** — 54 built-in Excel functions, tokenizer, parser, evaluator
+- **Encryption** — Read/write password-protected files (ECMA-376 Standard & Agile)
+- **Pivot Tables** — Full read/write with PivotTableBuilder API
+- **Threaded Comments** — Modern Excel comment threads with reply support
+- **Slicers & Timelines** — Interactive filtering controls (read/write)
+- **Streaming Writer** — 100K+ row output with O(unique strings) memory
+- **Rich Text** — RichTextBuilder for inline cell formatting
+- **CLI Tool** — `modern-xlsx info` and `modern-xlsx convert`
+- **1,711 tests** (424 Rust + 1,287 TypeScript), clippy clean, typecheck clean
+- **[Full Changelog](Changelog)**
