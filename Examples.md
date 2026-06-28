@@ -95,7 +95,6 @@ ws.frozenPane = { rows: 1, cols: 1 };
 ws.addValidation('B2', {
   validationType: 'list',
   formula1: '"Yes,No,Maybe"',
-  showDropDown: true,
   prompt: 'Select an option',
   promptTitle: 'Choice',
 });
@@ -107,7 +106,7 @@ ws.addValidation('C2', {
   formula1: '1',
   formula2: '100',
   errorTitle: 'Invalid',
-  error: 'Enter a number between 1 and 100',
+  errorMessage: 'Enter a number between 1 and 100',
 });
 ```
 
@@ -164,16 +163,16 @@ const richText = new RichTextBuilder()
 ```typescript
 import { aoaToSheet, jsonToSheet, sheetToJson, sheetToCsv } from 'modern-xlsx';
 
-// Array of arrays → rows
-const rows = aoaToSheet([['Name', 'Age'], ['Alice', 30]]);
+// Array of arrays → Worksheet
+const ws1 = aoaToSheet([['Name', 'Age'], ['Alice', 30]]);
 
-// JSON → rows
-const rows = jsonToSheet([{ name: 'Alice', age: 30 }]);
+// JSON → Worksheet
+const ws2 = jsonToSheet([{ name: 'Alice', age: 30 }]);
 
-// Rows → JSON
+// Worksheet → JSON
 const data = sheetToJson(ws);
 
-// Rows → CSV
+// Worksheet → CSV
 const csv = sheetToCsv(ws);
 ```
 
@@ -199,8 +198,17 @@ ws.pageSetup = {
 ```typescript
 ws.sheetProtection = {
   sheet: true,
-  selectLockedCells: false,
-  selectUnlockedCells: false,
+  objects: false,
+  scenarios: false,
+  formatCells: false,
+  formatColumns: false,
+  formatRows: false,
+  insertColumns: false,
+  insertRows: false,
+  deleteColumns: false,
+  deleteRows: false,
+  sort: false,
+  autoFilter: false,
 };
 ```
 
@@ -209,8 +217,8 @@ ws.sheetProtection = {
 ```typescript
 import { dateToSerial, serialToDate, isDateFormatCode } from 'modern-xlsx';
 
-dateToSerial({ year: 2026, month: 3, day: 1 }); // 46113
-serialToDate(46113); // { year: 2026, month: 3, day: 1 }
+dateToSerial({ year: 2026, month: 3, day: 1 }); // 46082
+serialToDate(46082); // Date — 2026-03-01T00:00:00.000Z
 isDateFormatCode('yyyy-mm-dd'); // true
 ```
 
@@ -248,17 +256,14 @@ await initWasm();
 const wb = new Workbook();
 const ws = wb.addSheet('Barcodes');
 
-// Embed a QR code into the worksheet
+// Generate a QR code as PNG bytes, then embed it into the worksheet
 ws.cell('A1').value = 'Product QR';
-const { drawing, rels, media } = generateBarcode(wb, ws, {
-  type: 'qr',
-  data: 'https://example.com/product/123',
-  anchor: { from: { col: 1, row: 1 }, to: { col: 4, row: 8 } },
-});
+const qrPng = generateBarcode('https://example.com/product/123', { type: 'qr' });
+wb.addImage('Barcodes', { fromCol: 1, fromRow: 1, toCol: 4, toRow: 8 }, qrPng);
 
 // Standalone PNG rendering
 const matrix = encodeQR('Hello World');
-const pngBytes = renderBarcodePNG(matrix, { scale: 4, margin: 2 });
+const pngBytes = renderBarcodePNG(matrix, { moduleSize: 4, quietZone: 2 });
 ```
 
 Supported formats: Code 39, Code 128, EAN-13, UPC-A, ITF-14, GS1-128, QR Code, Data Matrix, PDF417.
@@ -362,10 +367,25 @@ ws.cell('C3').value = 85;
 
 // Create a native Excel table
 ws.addTable({
+  id: 1,
   name: 'SalesData',
+  displayName: 'SalesData',
   ref: 'A1:C3',
-  columns: [{ name: 'Product' }, { name: 'Revenue' }, { name: 'Units' }],
-  style: { name: 'TableStyleMedium9', showRowStripes: true },
+  headerRowCount: 1,
+  totalsRowCount: 0,
+  totalsRowShown: false,
+  columns: [
+    { id: 1, name: 'Product' },
+    { id: 2, name: 'Revenue' },
+    { id: 3, name: 'Units' },
+  ],
+  styleInfo: {
+    name: 'TableStyleMedium9',
+    showFirstColumn: false,
+    showLastColumn: false,
+    showRowStripes: true,
+    showColumnStripes: false,
+  },
 });
 
 await wb.toFile('table.xlsx');
@@ -375,15 +395,25 @@ await wb.toFile('table.xlsx');
 
 ```typescript
 ws.addTable({
+  id: 2,
   name: 'RevenueTable',
+  displayName: 'RevenueTable',
   ref: 'A1:C4',  // includes totals row
+  headerRowCount: 1,
   totalsRowCount: 1,
+  totalsRowShown: true,
   columns: [
-    { name: 'Product' },
-    { name: 'Revenue', totalsRowFunction: 'sum' },
-    { name: 'Units', totalsRowFunction: 'count' },
+    { id: 1, name: 'Product' },
+    { id: 2, name: 'Revenue', totalsRowFunction: 'sum' },
+    { id: 3, name: 'Units', totalsRowFunction: 'count' },
   ],
-  style: { name: 'TableStyleDark2', showRowStripes: true, showFirstColumn: true },
+  styleInfo: {
+    name: 'TableStyleDark2',
+    showFirstColumn: true,
+    showLastColumn: false,
+    showRowStripes: true,
+    showColumnStripes: false,
+  },
 });
 ```
 
@@ -426,18 +456,18 @@ ws.outlineProperties = { summaryBelow: true, summaryRight: true };
 ## Print Titles & Areas
 
 ```typescript
-// Repeat header row on every printed page
-wb.setPrintTitles('Sheet1', { rows: { start: 1, end: 1 } });
+// Repeat header row 1 on every printed page (0-based sheet index)
+wb.setPrintTitles(0, 'Sheet1!$1:$1');
 
 // Repeat columns A-B on every printed page
-wb.setPrintTitles('Sheet1', { cols: { start: 1, end: 2 } });
+wb.setPrintTitles(0, 'Sheet1!$A:$B');
 
 // Set the area to print
-wb.setPrintArea('Sheet1', 'A1:G50');
+wb.setPrintArea(0, 'Sheet1!$A$1:$G$50');
 
 // Read back
-const titles = wb.getPrintTitles('Sheet1');
-const area = wb.getPrintArea('Sheet1');
+const titles = wb.getPrintTitles(0);
+const area = wb.getPrintArea(0);
 ```
 
 ## Browser & CDN
@@ -445,7 +475,7 @@ const area = wb.getPrintArea('Sheet1');
 ### Script Tag (IIFE)
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/modern-xlsx@1.0.0/dist/modern-xlsx.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/modern-xlsx@1.1.0/dist/modern-xlsx.min.js"></script>
 <script>
   (async () => {
     await ModernXlsx.initWasm();

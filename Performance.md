@@ -2,19 +2,29 @@
 
 ## Benchmarks
 
-All benchmarks run on Node.js, single thread (v0.9.1).
+Benchmarks run on Node 26, single thread, against SheetJS (`xlsx` 0.20.3). Figures are **indicative and hardware-dependent** — measure your own workload.
 
 | Operation | modern-xlsx | SheetJS CE | Factor |
 |-----------|------------:|-----------:|-------:|
-| **Read 100K rows** | 472 ms | 1,901 ms | **4.0x faster** |
-| **Read 10K rows** | 69 ms | 170 ms | **2.5x faster** |
-| **Write 100K** (batch `aoaToSheet`) | 232 ms | 1,950 ms | **8.4x faster** |
-| **Write 50K** (batch `aoaToSheet`) | 49 ms | 80 ms | **1.6x faster** |
-| **Write 10K** (cell-by-cell) | 175 ms | 125 ms | 0.7x |
-| sheetToCsv (10K) | 37 ms | 31 ms | ~1.0x |
-| sheetToJson (10K) | 36 ms | 22 ms | ~0.6x |
+| **Read 100K rows** | 494 ms | 2,072 ms | **4.2x faster** |
+| **Read 10K rows** | 52 ms | 177 ms | **3.4x faster** |
+| **Build 100K** (`aoaToSheet`) | 260 ms | 1,504 ms¹ | **5.8x faster** |
+| **Build 50K** (`aoaToSheet`) | 57 ms | 96 ms | **1.7x faster** |
+| **Write 10K** (cell-by-cell) | 180 ms | 159 ms | ~parity |
+| sheetToCsv / sheetToJson (10K) | — | — | ~parity |
 
-**Summary:** modern-xlsx is **4-8x faster for bulk read/write** — its primary use case. SheetJS is faster for cell-by-cell writes and small utility conversions (sheetToJson, sheetToCsv). For large workbooks (10K+ rows), the WASM-accelerated Rust core delivers significant throughput gains.
+¹ modern-xlsx figure is the `aoaToSheet` build only; the SheetJS figure is build + write.
+
+### Output File Size
+
+modern-xlsx writes far smaller files thanks to shared-string deduplication and DEFLATE compression:
+
+| Rows | modern-xlsx | SheetJS | Factor |
+|------|------------:|--------:|-------:|
+| 10K | 0.49 MB | 4.1 MB | **~8x smaller** |
+| 100K | ~5 MB | ~40 MB | **~8x smaller** |
+
+**Summary:** the biggest wins are **read speed** (3–4x faster) and **output file size** (~8x smaller). Bulk builds via `aoaToSheet` are also meaningfully faster. Cell-by-cell writes and CSV/JSON conversions land roughly at parity with SheetJS. modern-xlsx is not faster at *everything* — it is optimized for reading large workbooks quickly and producing compact files.
 
 ## Why It's Fast
 
@@ -84,9 +94,9 @@ const wb2 = await readFile('b.xlsx');
 
 | Component | Size |
 |-----------|------|
-| WASM binary | ~939 KB |
-| JS wrapper | ~55 KB |
-| **Total** | **~994 KB** |
+| WASM binary | ~1.9 MB (~650 KB gzipped) |
+| JS (minified IIFE) | ~78 KB (~24 KB gzipped) |
+| **Total** | **~2.0 MB (~675 KB gzipped)** |
 
 The WASM binary is loaded asynchronously and can be cached by the browser/runtime. The JS code is tree-shakable — unused utilities are eliminated by bundlers.
 

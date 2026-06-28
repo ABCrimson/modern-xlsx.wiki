@@ -21,7 +21,7 @@ import { initWasm } from 'modern-xlsx';
 await initWasm();
 ```
 
-This loads and compiles the ~939 KB WASM binary. Call it once at application startup.
+This loads and compiles the ~1.9 MB WASM binary (~650 KB gzipped). Call it once at application startup.
 
 ## Create a Workbook
 
@@ -85,12 +85,12 @@ console.log(ws?.cell('A1').value);
 
 ## Browser & CDN Usage
 
-modern-xlsx ships a self-contained IIFE browser bundle (`modern-xlsx.min.js`, ~29 KB) that exposes the full API on `window.ModernXlsx`. No bundler required.
+modern-xlsx ships a self-contained IIFE browser bundle (`modern-xlsx.min.js`, ~78 KB minified / ~24 KB gzipped) that exposes the full API on `window.ModernXlsx`. No bundler required.
 
 ### jsDelivr
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/modern-xlsx@1.0.0/dist/modern-xlsx.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/modern-xlsx@1.1.0/dist/modern-xlsx.min.js"></script>
 <script>
   (async () => {
     await ModernXlsx.initWasm();
@@ -113,7 +113,7 @@ modern-xlsx ships a self-contained IIFE browser bundle (`modern-xlsx.min.js`, ~2
 ### unpkg
 
 ```html
-<script src="https://unpkg.com/modern-xlsx@1.0.0/dist/modern-xlsx.min.js"></script>
+<script src="https://unpkg.com/modern-xlsx@1.1.0/dist/modern-xlsx.min.js"></script>
 ```
 
 ### WASM Auto-Detection
@@ -152,10 +152,10 @@ await ModernXlsx.ensureReady();
 For large files, offload XLSX processing to a Web Worker to keep the UI responsive:
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/modern-xlsx@1.0.0/dist/modern-xlsx.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/modern-xlsx@1.1.0/dist/modern-xlsx.min.js"></script>
 <script type="module">
   const worker = ModernXlsx.createXlsxWorker({
-    workerUrl: 'https://cdn.jsdelivr.net/npm/modern-xlsx@1.0.0/dist/modern-xlsx.worker.js',
+    workerUrl: 'https://cdn.jsdelivr.net/npm/modern-xlsx@1.1.0/dist/modern-xlsx.worker.js',
   });
 
   // Read file in worker thread
@@ -164,7 +164,7 @@ For large files, offload XLSX processing to a Web Worker to keep the UI responsi
     const file = e.target.files[0];
     const buffer = new Uint8Array(await file.arrayBuffer());
     const data = await worker.readBuffer(buffer);
-    console.log('Sheets:', Object.keys(data.sheets));
+    console.log('Sheets:', data.sheets.map((s) => s.name));
   });
 
   // Clean up when done

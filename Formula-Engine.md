@@ -140,15 +140,15 @@ import { rewriteFormula } from 'modern-xlsx';
 // Insert 2 rows before row 3
 const updated = rewriteFormula('SUM(A1:A5)', {
   type: 'insert_rows',
-  row: 3,
+  start: 3,
   count: 2,
 });
 console.log(updated); // 'SUM(A1:A7)'
 
-// Delete column B
+// Delete column B (0-based column index: A=0, B=1)
 const updated2 = rewriteFormula('A1+B1+C1', {
   type: 'delete_cols',
-  col: 2,
+  start: 1,
   count: 1,
 });
 console.log(updated2); // 'A1+#REF!+B1'

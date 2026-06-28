@@ -2,7 +2,7 @@
 
 Welcome to the modern-xlsx wiki — comprehensive knowledge base for the library.
 
-**Current version:** v1.0.0
+**Current version:** v1.1.0
 
 ## Quick Links
 
@@ -34,9 +34,9 @@ Welcome to the modern-xlsx wiki — comprehensive knowledge base for the library
 - [Interactive Playground](https://abcrimson.github.io/modern-xlsx/playground.html)
 - [Issue Tracker](https://github.com/ABCrimson/modern-xlsx/issues)
 
-## What's in v1.0.0
+## What's in v1.1.0
 
-First stable release — API frozen, production-ready.
+Bleeding-edge modernization release on the stable, API-frozen 1.0 feature set — fully upgraded toolchain and dependencies, same production-ready API.
 
 - **Charts** — 10 chart types with fluent ChartBuilder API
 - **Formula Engine** — 54 built-in Excel functions, tokenizer, parser, evaluator

@@ -16,11 +16,11 @@
 
 | | modern-xlsx | SheetJS |
 |---|:-:|:-:|
-| **Categories won** | **31** | 5 |
+| **Categories won** | **25** | 5 |
 | **Ties** | 2 | |
-| **Total features** | **310+** | 175 |
+| **Total features** | **274** | 174 |
 
-**modern-xlsx wins:** Workbook ops, worksheet ops, cell ops, formulas, merge cells, styling (free), frozen panes, data validation, conditional formatting, hyperlinks, comments, named ranges, page setup, sheet protection, document properties, date utilities, number formatting, rich text, images, barcodes, charts, table layout, tables, print layout, validation/repair, web workers, performance, API design, pivot tables (read-only), threaded comments, slicers, timelines, CLI tool, feature-gated WASM
+**modern-xlsx wins:** Workbook ops, worksheet ops, cell ops, formulas, merge cells, styling (free), frozen panes, data validation, conditional formatting, hyperlinks, comments, named ranges, page setup, sheet protection, document properties, date utilities, number formatting, rich text, images, barcodes, charts, table layout, tables, print layout, validation/repair, web workers, performance, API design, pivot tables, threaded comments, slicers, timelines, CLI tool, feature-gated WASM
 
 **SheetJS wins:** Read formats (18 vs 1), write formats (20 vs 1), I/O ops, sheet conversion, streaming
 
@@ -221,12 +221,12 @@
 
 | Benchmark | modern-xlsx | SheetJS | Ratio |
 |-----------|:-----------:|:-------:|:-----:|
-| Read 100K rows | **faster** | baseline | ~4.0x |
-| Write 100K batch | **faster** | baseline | ~8.4x |
-| Write 10K cell-by-cell | baseline | **faster** | ~0.7x |
+| Read 100K rows | **faster** | baseline | ~4.2x |
+| Build 100K batch (aoaToSheet vs build+write) | **faster** | baseline | ~5.8x |
+| Write 10K cell-by-cell | tied | tied | ~0.9x |
 | Output file size | **smaller** | baseline | ~8x |
-| aoaToSheet 50K rows | **faster** | baseline | ~1.6x |
-| sheetToJson 10K rows | baseline | **faster** | ~0.6x |
+| aoaToSheet 50K rows | **faster** | baseline | ~1.7x |
+| sheetToJson 10K rows | tied | tied | ~1.0x |
 | sheetToCsv 10K rows | tied | tied | ~1.0x |
 | Bundle size | ~300KB (WASM) | ~200KB (JS) | 1.5x larger |
 | Zero runtime deps | :white_check_mark: | :x: | |
@@ -237,14 +237,14 @@
 
 | Feature | modern-xlsx | SheetJS | Notes |
 |---------|:-----------:|:-------:|-------|
-| Pivot tables (read-only) | :star: | :lock: | Full OOXML parsing |
+| Pivot tables (read + write) | :star: | :lock: | PivotTableBuilder + OOXML parsing |
 | Threaded comments (read + write) | :star: | :x: | Modern Excel threads |
-| Slicers (read-only) | :star: | :x: | Pivot table filtering |
-| Timelines (read-only) | :star: | :x: | Date-based filtering |
+| Slicers (read + write) | :star: | :x: | Pivot table filtering, addSlicer/removeSlicer |
+| Timelines (read + write) | :star: | :x: | Date-based filtering, addTimeline/removeTimeline |
 | CLI tool (info/convert) | :star: | :x: | `npx modern-xlsx` |
 | Feature-gated WASM | :star: | :x: | Cargo features |
 | Structured error handling | :star: | :x: | `ModernXlsxError` with `.code` |
 
 ---
 
-*See the full comparison with 310+ features in [`__tests__/feature-comparison.test.ts`](https://github.com/ABCrimson/modern-xlsx/blob/master/packages/modern-xlsx/__tests__/feature-comparison.test.ts)*
+*See the full comparison with 274 features in [`__tests__/feature-comparison.test.ts`](https://github.com/ABCrimson/modern-xlsx/blob/master/packages/modern-xlsx/__tests__/feature-comparison.test.ts)*

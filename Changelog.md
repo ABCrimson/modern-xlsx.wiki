@@ -1,5 +1,19 @@
 # Changelog
 
+## v1.1.0 — Bleeding-Edge Modernization (2026-06-28)
+
+Full toolchain and dependency modernization on the stable 1.0 API (no breaking changes). 1,711 tests green (424 Rust + 1,287 TypeScript).
+
+### Changed
+- **Rust** — Edition 2024 on Rust beta 1.97 (MSRV 1.96); wasm-bindgen 0.2.126, quick-xml 0.40, zip 8.6
+- **RustCrypto** — migrated to the cipher-0.5 generation: digest 0.11, sha2/sha1 0.11, hmac 0.13, aes 0.9, cbc 0.2, getrandom 0.4 (encryption output is byte-for-byte unchanged)
+- **TypeScript toolchain** — TypeScript 7, Vitest 5, tsdown 0.22 (rolldown 1.1 / vite 8), Biome 2.5, pnpm 11.9, @types/node 26, wasm-pack 0.15; CI on Node 24 + 26
+- **CI/CD** — GitHub Actions bumped (checkout v7, cache v6, pnpm/action-setup v6, pages v6/v5/v5)
+
+### Fixed
+- Published `./lite` subpath now ships its WASM artifact (publish pipeline builds `wasm-lite`)
+- Documentation accuracy pass across README, wiki, and examples (honest benchmarks, corrected API references)
+
 ## v1.0.0 — Stable Release (2026-03-06)
 
 First stable release — API frozen, production-ready feature set. 1,711 tests (424 Rust + 1,287 TypeScript).
@@ -9,7 +23,7 @@ First stable release — API frozen, production-ready feature set. 1,711 tests (
 - **Auto-Filter Custom Filters** — `CustomFilterData`/`CustomFiltersData` with full roundtrip
 - **Page Breaks** — `PageBreaksData` with row/column break parsing and writing
 - **Rich Text Cells** — `Cell.richText` getter/setter, `RichTextBuilder` fluent API
-- **Error System** — `ModernXlsxError` with 18 machine-readable error codes
+- **Error System** — `ModernXlsxError` with 22 machine-readable error codes
 - **Image Embedding** — PNG/JPEG support in worksheets
 
 ### Since 0.5.0

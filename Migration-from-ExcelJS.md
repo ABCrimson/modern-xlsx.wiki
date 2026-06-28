@@ -126,7 +126,6 @@ ws.getCell('A1').dataValidation = {
 ws.addValidation('A1', {
   validationType: 'list',
   formula1: '"Yes,No,Maybe"',
-  showDropDown: true,
 });
 ```
 
@@ -166,4 +165,4 @@ const buffer = await wb.toBuffer();
 | Merge cells | `ws.mergeCells(range)` | `ws.addMergeCell(range)` |
 | Sheet creation | `wb.addWorksheet(name)` | `wb.addSheet(name)` |
 | Dependencies | 14+ | 0 (WASM bundled) |
-| Bundle size | ~2 MB | ~994 KB |
+| Bundle size | ~2 MB | ~2 MB (mostly WASM) |

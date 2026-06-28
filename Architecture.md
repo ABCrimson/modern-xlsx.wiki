@@ -14,7 +14,7 @@ modern-xlsx is a hybrid Rust WASM + TypeScript library for reading and writing X
                    │ JSON string
   ┌────────────────┴─────────────────────────┐
   │  WASM Bridge (wasm-bindgen)              │
-  │  read() · write() · readJson()           │
+  │  read() · write() · writeBlob()          │
   └────────────────┬─────────────────────────┘
                    │
   ┌────────────────┴─────────────────────────┐
@@ -87,7 +87,7 @@ Data crosses the WASM boundary as JSON strings, not via `serde_wasm_bindgen`. Be
 | `comments.rs` | `xl/comments*.xml` |
 | `theme.rs` | `xl/theme/theme1.xml` |
 | `calc_chain.rs` | `xl/calcChain.xml` |
-| `validate.rs` | Validation rules and auto-repair |
+| `tables.rs` | `xl/tables/table*.xml` |
 | `pivot_table.rs` | `xl/pivotTables/`, `xl/pivotCache/` |
 | `threaded_comments.rs` | `xl/threadedComments/`, `xl/persons/` |
 | `slicers.rs` | `xl/slicers/`, `xl/slicerCaches/` |
@@ -114,9 +114,9 @@ Data crosses the WASM boundary as JSON strings, not via `serde_wasm_bindgen`. Be
 
 | Component | Size |
 |---|---|
-| WASM binary | ~939 KB |
+| WASM binary | ~1.9 MB |
 | JS wrapper | ~55 KB |
-| **Total** | **~994 KB** |
+| **Total** | **~2 MB** |
 
 ## Browser Build Pipeline
 
@@ -124,8 +124,8 @@ The TypeScript package produces three build outputs via tsdown (rolldown):
 
 ```
 src/index.ts        → dist/index.mjs           (ESM, 55 KB)
-src/browser-entry.ts → dist/modern-xlsx.min.js  (IIFE, 29 KB, minified)
-src/worker.ts       → dist/modern-xlsx.worker.js (ESM, 6 KB, minified)
+src/browser-entry.ts → dist/modern-xlsx.min.js  (IIFE, 78 KB, minified)
+src/worker.ts       → dist/modern-xlsx.worker.js (ESM, 8 KB, minified)
 ```
 
 ### IIFE Bundle

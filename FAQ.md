@@ -141,7 +141,7 @@ Writing performance scales with cell count. For very large files (500K+ cells), 
 Use the IIFE bundle from jsDelivr or unpkg:
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/modern-xlsx@1.0.0/dist/modern-xlsx.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/modern-xlsx@1.1.0/dist/modern-xlsx.min.js"></script>
 ```
 
 The full API is available on `window.ModernXlsx`. The WASM binary is auto-fetched from the same CDN.
@@ -170,4 +170,4 @@ Yes. See the examples in `examples/cloudflare-worker/` and `examples/deno-deploy
 
 ### What's the browser bundle size?
 
-The IIFE bundle is 29 KB (10 KB gzipped) plus the 939 KB WASM binary. The WASM binary is fetched lazily on `initWasm()`.
+The IIFE bundle is ~78 KB (24 KB gzipped) plus the ~1.9 MB WASM binary. The WASM binary is fetched lazily on `initWasm()`.

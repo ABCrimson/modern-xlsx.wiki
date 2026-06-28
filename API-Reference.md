@@ -161,6 +161,13 @@ All fields are `string | null`. Set via `wb.docProperties = { ... }`.
 | `removeChart(index)` | `void` | Remove chart by index |
 | `addThreadedComment(cell, text, author)` | `string` | Add threaded comment, returns comment ID |
 | `replyToComment(commentId, text, author)` | `string` | Reply to comment, returns reply ID |
+| `addPivotTable(pt)` | `void` | Add a pivot table definition |
+| `addPivotTableFromBuilder(fn)` | `void` | Add a pivot table via `PivotTableBuilder` callback |
+| `removePivotTable(index)` | `boolean` | Remove pivot table by index |
+| `addSlicer(slicer)` | `void` | Add a slicer |
+| `removeSlicer(index)` | `boolean` | Remove slicer by index |
+| `addTimeline(timeline)` | `void` | Add a timeline |
+| `removeTimeline(index)` | `boolean` | Remove timeline by index |
 
 ## Cell
 
@@ -478,10 +485,25 @@ const titles = wb.getPrintTitles('Sheet1');
 const area = wb.getPrintArea('Sheet1');
 ```
 
-## Pivot Tables (read-only)
+## Pivot Tables
+
+The `ws.pivotTables` property returns a read-only array; create pivot tables with `addPivotTable`, `addPivotTableFromBuilder`, or the `PivotTableBuilder`.
 
 ```typescript
+// Read
 ws.pivotTables; // readonly PivotTableData[]
+
+// Write via fluent builder
+ws.addPivotTableFromBuilder((b) => {
+  b.name('SalesPivot')
+   .cacheId(0)
+   .location('A3:D20')
+   .addRowField({ fieldIndex: 0, name: 'Region' })
+   .addDataField({ fieldIndex: 2, subtotal: 'sum', name: 'Total Revenue' });
+});
+
+// Remove by index
+ws.removePivotTable(0);
 ```
 
 ### Types
@@ -516,10 +538,17 @@ ws.replyToComment(commentId, 'I agree', 'Bob');
 | `ThreadedCommentData` | Comment with id, ref, personId, text, timestamp, parentId |
 | `PersonData` | Person with id, displayName, providerId |
 
-## Slicers (read-only)
+## Slicers
+
+The `ws.slicers` property returns a read-only array; add or remove slicers with `addSlicer` / `removeSlicer`.
 
 ```typescript
+// Read
 ws.slicers; // readonly SlicerData[]
+
+// Write
+ws.addSlicer(slicerData);
+ws.removeSlicer(0);
 ```
 
 ### Types
@@ -531,10 +560,17 @@ ws.slicers; // readonly SlicerData[]
 | `SlicerItem` | Individual slicer item |
 | `SortOrder` | `'ascending' \| 'descending'` |
 
-## Timelines (read-only)
+## Timelines
+
+The `ws.timelines` property returns a read-only array; add or remove timelines with `addTimeline` / `removeTimeline`.
 
 ```typescript
+// Read
 ws.timelines; // readonly TimelineData[]
+
+// Write
+ws.addTimeline(timelineData);
+ws.removeTimeline(0);
 ```
 
 ### Types

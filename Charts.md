@@ -27,8 +27,8 @@ ws.addChart('bar', (b) => {
   b.title('Product Sales')
    .addSeries({
      name: 'Sales',
-     categories: 'Sheet1!$A$2:$A$4',
-     values: 'Sheet1!$B$2:$B$4',
+     catRef: 'Sheet1!$A$2:$A$4',
+     valRef: 'Sheet1!$B$2:$B$4',
    })
    .catAxis({ title: 'Product' })
    .valAxis({ title: 'Revenue ($)' })
@@ -43,13 +43,13 @@ await wb.toFile('charts.xlsx');
 | Type | Description | Groupings |
 |------|-------------|-----------|
 | `bar` | Horizontal bars | clustered, stacked, percentStacked |
-| `col` | Vertical columns | clustered, stacked, percentStacked |
+| `column` | Vertical columns | clustered, stacked, percentStacked |
 | `line` | Line chart | standard, stacked, percentStacked |
 | `pie` | Pie chart | (single series) |
 | `doughnut` | Donut chart | (configurable hole size) |
-| `scatter` | XY scatter plot | lineMarker, smoothMarker, line, smooth |
+| `scatter` | XY scatter plot | lineMarker, line, marker, smooth, smoothMarker |
 | `area` | Area chart | standard, stacked, percentStacked |
-| `radar` | Radar/spider chart | radar, filled |
+| `radar` | Radar/spider chart | standard, marker, filled |
 | `bubble` | Bubble chart | (bubble size series) |
 | `stock` | Stock OHLC chart | (open-high-low-close) |
 
@@ -64,7 +64,7 @@ import { ChartBuilder } from 'modern-xlsx';
 
 const chart = new ChartBuilder('bar')
   .title('My Chart')
-  .addSeries({ name: 'Series 1', values: 'Sheet1!$B$2:$B$5' })
+  .addSeries({ name: 'Series 1', valRef: 'Sheet1!$B$2:$B$5' })
   .build();
 ```
 
@@ -77,11 +77,14 @@ Two approaches:
 ws.addChart('bar', (builder) => {
   builder
     .title('Sales')
-    .addSeries({ name: 'Revenue', values: 'Sheet1!$B$2:$B$5' });
+    .addSeries({ name: 'Revenue', valRef: 'Sheet1!$B$2:$B$5' });
 });
 
 // 2. Pre-built chart data
-const chartData = new ChartBuilder('line').title('Trend').build();
+const chartData = new ChartBuilder('line')
+  .title('Trend')
+  .addSeries({ name: 'Revenue', valRef: 'Sheet1!$B$2:$B$5' })
+  .build();
 ws.addChartData(chartData);
 ```
 
@@ -102,11 +105,11 @@ Add a data series. Call multiple times for multiple series.
 ```typescript
 builder.addSeries({
   name: 'Revenue',           // Series name (displayed in legend)
-  categories: 'Sheet1!$A$2:$A$5', // Category labels (optional)
-  values: 'Sheet1!$B$2:$B$5',     // Data values (required)
+  catRef: 'Sheet1!$A$2:$A$5', // Category labels (optional)
+  valRef: 'Sheet1!$B$2:$B$5',     // Data values (required)
   marker: 'circle',          // Marker style (optional)
-  trendline: { type: 'linear' },   // Trendline (optional)
-  errorBars: { type: 'percentage', value: 5 }, // Error bars (optional)
+  trendline: { trendType: 'linear' },   // Trendline (optional)
+  errorBars: { errType: 'percentage', value: 5 }, // Error bars (optional)
 });
 ```
 
@@ -115,9 +118,10 @@ builder.addSeries({
 | Option | Type | Description |
 |--------|------|-------------|
 | `name` | `string` | Series name for legend |
-| `categories` | `string` | Cell range for category axis labels |
-| `values` | `string` | Cell range for data values (required) |
-| `bubbleSizes` | `string` | Cell range for bubble sizes (bubble charts) |
+| `catRef` | `string` | Cell range for category axis labels |
+| `valRef` | `string` | Cell range for data values (required) |
+| `xValRef` | `string` | X-value range for scatter/bubble charts |
+| `bubbleSizeRef` | `string` | Cell range for bubble sizes (bubble charts) |
 | `marker` | `string` | Marker style: circle, square, diamond, triangle, etc. |
 | `trendline` | `object` | Trendline configuration |
 | `errorBars` | `object` | Error bar configuration |
@@ -128,8 +132,8 @@ Configure the category and value axes.
 
 ```typescript
 builder
-  .catAxis({ title: 'Month', position: 'b' })
-  .valAxis({ title: 'Revenue', position: 'l', min: 0, max: 10000 });
+  .catAxis({ title: 'Month', position: 'bottom' })
+  .valAxis({ title: 'Revenue', position: 'left', min: 0, max: 10000 });
 ```
 
 **AxisOptions:**
@@ -137,7 +141,7 @@ builder
 | Option | Type | Description |
 |--------|------|-------------|
 | `title` | `string` | Axis title text |
-| `position` | `'b' \| 't' \| 'l' \| 'r'` | Axis position |
+| `position` | `'bottom' \| 'top' \| 'left' \| 'right'` | Axis position |
 | `min` | `number` | Minimum axis value |
 | `max` | `number` | Maximum axis value |
 | `majorTickMark` | `string` | Major tick mark style |
@@ -177,7 +181,7 @@ builder.grouping('stacked'); // 'clustered' | 'stacked' | 'percentStacked' | 'st
 Set scatter chart style.
 
 ```typescript
-builder.scatterStyle('smoothMarker'); // 'lineMarker' | 'smoothMarker' | 'line' | 'smooth'
+builder.scatterStyle('smoothMarker'); // 'lineMarker' | 'line' | 'marker' | 'smooth' | 'smoothMarker'
 ```
 
 #### `radarStyle(style)`
@@ -185,42 +189,42 @@ builder.scatterStyle('smoothMarker'); // 'lineMarker' | 'smoothMarker' | 'line' 
 Set radar chart style.
 
 ```typescript
-builder.radarStyle('filled'); // 'radar' | 'filled'
+builder.radarStyle('filled'); // 'standard' | 'marker' | 'filled'
 ```
 
 #### `holeSize(percent)`
 
-Set doughnut chart hole size (10-90).
+Set doughnut chart hole size (0-90).
 
 ```typescript
 builder.holeSize(50);
 ```
 
-#### `barDirection(dir)`
+#### `barDirection(horizontal)`
 
 Set bar chart direction.
 
 ```typescript
-builder.barDirection('bar'); // 'bar' (horizontal) | 'col' (vertical)
+builder.barDirection(true); // true = horizontal bars, false = vertical columns
 ```
 
 #### `style(id)`
 
-Apply a chart style preset.
+Apply an Excel built-in chart style by numeric ID (1-48).
 
 ```typescript
-builder.style('colorful1'); // See Chart Style Presets below
+builder.style(2); // Excel built-in chart style ID
 ```
 
-#### `anchor(config)`
+#### `anchor(from, to)`
 
-Set chart position within the worksheet.
+Set chart position within the worksheet (top-left and bottom-right anchor cells).
 
 ```typescript
-builder.anchor({
-  fromCol: 3, fromRow: 1,
-  toCol: 10, toRow: 15,
-});
+builder.anchor(
+  { col: 3, row: 1 },
+  { col: 10, row: 15 },
+);
 ```
 
 #### `view3d(config)`
@@ -244,12 +248,12 @@ Show a data table below the chart.
 builder.showDataTable();
 ```
 
-#### `plotLayout(layout)`
+#### `plotLayout(x, y, w, h)`
 
 Set manual plot area positioning (0-1 normalized coordinates).
 
 ```typescript
-builder.plotLayout({ x: 0.1, y: 0.1, w: 0.8, h: 0.7 });
+builder.plotLayout(0.1, 0.1, 0.8, 0.7);
 ```
 
 ## Trendlines
@@ -259,16 +263,15 @@ Add trendlines to any series:
 ```typescript
 builder.addSeries({
   name: 'Sales',
-  values: 'Sheet1!$B$2:$B$13',
+  valRef: 'Sheet1!$B$2:$B$13',
   trendline: {
-    type: 'linear',       // linear | exponential | logarithmic | polynomial | power | movingAverage
+    trendType: 'linear',  // linear | exponential | logarithmic | polynomial | power | movingAverage
     order: 2,             // Polynomial order (2-6, for polynomial type)
     period: 3,            // Moving average period (for movingAverage type)
     forward: 2,           // Forecast forward periods
     backward: 1,          // Forecast backward periods
-    displayEquation: true,
-    displayRSquared: true,
-    name: 'Linear Trend',
+    displayEq: true,      // Display the trendline equation
+    displayRSqr: true,    // Display the R-squared value
   },
 });
 ```
@@ -291,13 +294,11 @@ Add error bars to series:
 ```typescript
 builder.addSeries({
   name: 'Measurements',
-  values: 'Sheet1!$B$2:$B$10',
+  valRef: 'Sheet1!$B$2:$B$10',
   errorBars: {
-    type: 'percentage',   // fixed | percentage | stdDev | stdErr | custom
-    direction: 'both',    // both | plus | minus
-    value: 10,            // Error value (for fixed, percentage, stdDev)
-    plusRef: 'Sheet1!$C$2:$C$10',  // Custom plus values
-    minusRef: 'Sheet1!$D$2:$D$10', // Custom minus values
+    errType: 'percentage', // fixedVal | percentage | stdDev | stdErr | custom
+    direction: 'both',     // both | plus | minus
+    value: 10,             // Error value (for fixedVal, percentage, stdDev)
   },
 });
 ```
@@ -307,57 +308,62 @@ builder.addSeries({
 Create charts with two chart types sharing the same plot area:
 
 ```typescript
-const chart = new ChartBuilder('col')
+const built = new ChartBuilder('column')
   .title('Revenue vs Growth Rate')
   .addSeries({
     name: 'Revenue',
-    values: 'Sheet1!$B$2:$B$5',
+    valRef: 'Sheet1!$B$2:$B$5',
   })
   .build();
 
-// Add secondary chart on secondary axis
-chart.secondaryChart = {
-  type: 'line',
+// build() returns WorksheetChartData ({ chart, anchor }); configure the
+// secondary chart and its value axis on the inner chart model.
+built.chart.secondaryChart = {
+  chartType: 'line',
   series: [{
+    idx: 0,
+    order: 0,
     name: 'Growth %',
-    values: { ref: 'Sheet1!$C$2:$C$5' },
+    valRef: 'Sheet1!$C$2:$C$5',
   }],
 };
-chart.secondaryValAxis = {
-  position: 'r',
+built.chart.secondaryValAxis = {
+  id: 2,
+  crossAx: 3,
+  position: 'right',
   title: { text: 'Growth Rate (%)' },
 };
 
-ws.addChartData(chart);
+ws.addChartData(built);
 ```
 
 ## Chart Style Presets
 
-modern-xlsx includes 8 color palettes:
+modern-xlsx includes 8 color palettes, keyed by numeric Excel style ID:
 
 ```typescript
 import { getChartStylePalette, CHART_STYLE_PALETTES } from 'modern-xlsx';
 
-// Get a palette by name
-const palette = getChartStylePalette('colorful1');
+// Get a palette by style ID (unknown IDs fall back to the default Office palette)
+const palette = getChartStylePalette(1);
 // Returns: ['4472C4', 'ED7D31', 'A5A5A5', 'FFC000', '5B9BD5', '70AD47']
 
-// Apply to chart
-builder.style('colorful1');
+// Apply a built-in chart style to the chart
+builder.style(1);
 ```
 
 **Available Palettes:**
 
 | ID | Description |
 |----|-------------|
-| `colorful1` | Default Office colors |
-| `colorful2` | Warm tones |
-| `colorful3` | Cool tones |
-| `colorful4` | Earth tones |
-| `monochrome1` | Blue monochrome |
-| `monochrome2` | Orange monochrome |
-| `monochrome3` | Green monochrome |
-| `monochrome4` | Purple monochrome |
+| `1` | Office default |
+| `2` | Colorful |
+| `3` | Blue monochrome |
+| `4` | Orange monochrome |
+| `5` | Gray monochrome |
+| `6` | Green monochrome |
+| `7` | Darker accent variant |
+| `8` | Deep accent variant |
 
 ## Reading Charts
 
@@ -374,12 +380,12 @@ const charts = ws.charts;
 console.log(`Found ${charts.length} chart(s)`);
 
 for (const chart of charts) {
-  console.log('Type:', chart.chart.type);
+  console.log('Type:', chart.chart.chartType);
   console.log('Title:', chart.chart.title?.text);
   console.log('Series:', chart.chart.series.length);
 
   for (const s of chart.chart.series) {
-    console.log(`  - ${s.name}: ${s.values?.ref}`);
+    console.log(`  - ${s.name}: ${s.valRef}`);
   }
 }
 ```
@@ -393,24 +399,24 @@ interface WorksheetChartData {
 }
 
 interface ChartDataModel {
-  type: ChartType;
-  title?: ChartTitleData;
+  chartType: ChartType;
+  title?: ChartTitleData | null;
   series: ChartSeriesData[];
-  catAxis?: ChartAxisData;
-  valAxis?: ChartAxisData;
-  legend?: ChartLegendData;
-  dataLabels?: DataLabelsData;
-  grouping?: ChartGrouping;
-  scatterStyle?: ScatterStyle;
-  radarStyle?: RadarStyle;
-  holeSize?: number;
-  barDir?: string;
-  style?: string;
-  plotLayout?: ManualLayoutData;
-  secondaryChart?: { type: ChartType; series: ChartSeriesData[] };
-  secondaryValAxis?: ChartAxisData;
+  catAxis?: ChartAxisData | null;
+  valAxis?: ChartAxisData | null;
+  legend?: ChartLegendData | null;
+  dataLabels?: DataLabelsData | null;
+  grouping?: ChartGrouping | null;
+  scatterStyle?: ScatterStyle | null;
+  radarStyle?: RadarStyle | null;
+  holeSize?: number | null;
+  barDirHorizontal?: boolean | null;
+  styleId?: number | null;
+  plotAreaLayout?: ManualLayoutData | null;
+  secondaryChart?: ChartDataModel | null;
+  secondaryValAxis?: ChartAxisData | null;
   showDataTable?: boolean;
-  view3d?: View3DData;
+  view3d?: View3DData | null;
 }
 ```
 
@@ -432,7 +438,7 @@ Charts written by modern-xlsx survive a write-read roundtrip with full fidelity:
 const wb1 = new Workbook();
 const ws1 = wb1.addSheet('Sheet1');
 ws1.addChart('bar', (b) => {
-  b.title('Test').addSeries({ name: 'S1', values: 'Sheet1!$A$1:$A$5' });
+  b.title('Test').addSeries({ name: 'S1', valRef: 'Sheet1!$A$1:$A$5' });
 });
 const buf = await wb1.toBuffer();
 
@@ -450,22 +456,22 @@ All chart properties are preserved: type, title, series, categories, values, axe
 ### Multi-Series Column Chart
 
 ```typescript
-ws.addChart('col', (b) => {
+ws.addChart('column', (b) => {
   b.title('Quarterly Revenue by Region')
    .addSeries({
      name: 'North',
-     categories: 'Sheet1!$A$2:$A$5',
-     values: 'Sheet1!$B$2:$B$5',
+     catRef: 'Sheet1!$A$2:$A$5',
+     valRef: 'Sheet1!$B$2:$B$5',
    })
    .addSeries({
      name: 'South',
-     categories: 'Sheet1!$A$2:$A$5',
-     values: 'Sheet1!$C$2:$C$5',
+     catRef: 'Sheet1!$A$2:$A$5',
+     valRef: 'Sheet1!$C$2:$C$5',
    })
    .addSeries({
      name: 'West',
-     categories: 'Sheet1!$A$2:$A$5',
-     values: 'Sheet1!$D$2:$D$5',
+     catRef: 'Sheet1!$A$2:$A$5',
+     valRef: 'Sheet1!$D$2:$D$5',
    })
    .grouping('clustered')
    .legend('bottom');
@@ -479,8 +485,8 @@ ws.addChart('pie', (b) => {
   b.title('Market Share')
    .addSeries({
      name: 'Share',
-     categories: 'Sheet1!$A$2:$A$5',
-     values: 'Sheet1!$B$2:$B$5',
+     catRef: 'Sheet1!$A$2:$A$5',
+     valRef: 'Sheet1!$B$2:$B$5',
    })
    .dataLabels({ showPercent: true, showCatName: true });
 });
@@ -493,13 +499,13 @@ ws.addChart('scatter', (b) => {
   b.title('Correlation Analysis')
    .addSeries({
      name: 'Data Points',
-     categories: 'Sheet1!$A$2:$A$20',
-     values: 'Sheet1!$B$2:$B$20',
+     catRef: 'Sheet1!$A$2:$A$20',
+     valRef: 'Sheet1!$B$2:$B$20',
      marker: 'circle',
      trendline: {
-       type: 'linear',
-       displayEquation: true,
-       displayRSquared: true,
+       trendType: 'linear',
+       displayEq: true,
+       displayRSqr: true,
      },
    })
    .scatterStyle('lineMarker');
@@ -511,8 +517,8 @@ ws.addChart('scatter', (b) => {
 ```typescript
 ws.addChart('area', (b) => {
   b.title('Cumulative Sales')
-   .addSeries({ name: 'Online', values: 'Sheet1!$B$2:$B$13' })
-   .addSeries({ name: 'Retail', values: 'Sheet1!$C$2:$C$13' })
+   .addSeries({ name: 'Online', valRef: 'Sheet1!$B$2:$B$13' })
+   .addSeries({ name: 'Retail', valRef: 'Sheet1!$C$2:$C$13' })
    .grouping('stacked')
    .legend('right');
 });
@@ -525,8 +531,8 @@ ws.addChart('doughnut', (b) => {
   b.title('Budget Allocation')
    .addSeries({
      name: 'Budget',
-     categories: 'Sheet1!$A$2:$A$6',
-     values: 'Sheet1!$B$2:$B$6',
+     catRef: 'Sheet1!$A$2:$A$6',
+     valRef: 'Sheet1!$B$2:$B$6',
    })
    .holeSize(60)
    .dataLabels({ showPercent: true });
@@ -536,9 +542,9 @@ ws.addChart('doughnut', (b) => {
 ### 3D Column Chart
 
 ```typescript
-ws.addChart('col', (b) => {
+ws.addChart('column', (b) => {
   b.title('3D Sales View')
-   .addSeries({ name: 'Sales', values: 'Sheet1!$B$2:$B$5' })
+   .addSeries({ name: 'Sales', valRef: 'Sheet1!$B$2:$B$5' })
    .view3d({ rotX: 15, rotY: 20, perspective: 30 });
 });
 ```
