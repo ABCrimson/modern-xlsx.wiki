@@ -1,5 +1,20 @@
 # Changelog
 
+## v1.1.1 — Hardening & Reproducibility (2026-06-28)
+
+Quality, CI, and tooling hardening on the 1.1.0 feature set — **no public API change**.
+
+### Added
+- Property-based tests (proptest), a cargo-fuzz harness for the reader, and a CI package smoke test that installs the tarball and imports `modern-xlsx` + `modern-xlsx/lite`
+- `ModernXlsxError.help()` + `docs_url()` for actionable diagnostics (see [Error Codes](FAQ#error-codes))
+- Auto-generated TypeDoc API reference on the docs site; CycloneDX SBOM attached on release
+- Readable WASM panic traces in debug builds (`build:wasm:debug` + `console_error_panic_hook`)
+
+### Changed
+- `clippy::pedantic` enabled (curated) across the Rust workspace; `cargo-deny` (licenses/bans/sources) gate
+- Committed `Cargo.lock` for reproducible builds; pnpm `minimumReleaseAge` supply-chain gate
+- Benchmark regression gates with stored baselines (read 3–4x faster, output ~8x smaller vs SheetJS)
+
 ## v1.1.0 — Bleeding-Edge Modernization (2026-06-28)
 
 Full toolchain and dependency modernization on the stable 1.0 API (no breaking changes). 1,711 tests green (424 Rust + 1,287 TypeScript).

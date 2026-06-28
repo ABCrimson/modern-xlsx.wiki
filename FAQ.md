@@ -171,3 +171,58 @@ Yes. See the examples in `examples/cloudflare-worker/` and `examples/deno-deploy
 ### What's the browser bundle size?
 
 The IIFE bundle is ~78 KB (24 KB gzipped) plus the ~1.9 MB WASM binary. The WASM binary is fetched lazily on `initWasm()`.
+
+## Error Codes
+
+Every `ModernXlsxError` carries a stable, machine-readable `code` (Rust: `error.code()`; TypeScript: `error.code`), actionable `help()` text, and a `docs_url()` deep link to the matching entry below. Codes are guaranteed stable across minor versions.
+
+### ZIP_READ
+The bytes are not a valid ZIP/XLSX archive or are truncated. Verify you passed a complete `.xlsx` file.
+
+### ZIP_WRITE
+Failed while assembling the workbook archive — usually an internal bug; please report it with a reproducer.
+
+### ZIP_ENTRY
+Failed while writing an entry into the workbook archive — usually an internal bug; please report it.
+
+### ZIP_FINALIZE
+Failed while finalizing the workbook archive — usually an internal bug; please report it.
+
+### XML_PARSE
+An OOXML part could not be parsed. The file may be malformed or use a feature modern-xlsx does not yet read.
+
+### XML_WRITE
+Failed while generating XML — usually an internal bug; please report it.
+
+### INVALID_CELL_REF
+Use A1-style references (e.g. `"B2"`): columns A–XFD, rows 1–1048576.
+
+### INVALID_CELL_VALUE
+The value is out of range or does not match its cell type.
+
+### INVALID_STYLE
+Build styles via `Workbook.createStyle()` / `StyleBuilder` and apply the returned index.
+
+### INVALID_DATE
+Excel date serials must be valid; convert dates with `dateToSerial()`.
+
+### INVALID_FORMAT
+The number-format code is invalid; see the [Styling Guide](Styling-Guide) for supported tokens.
+
+### MISSING_PART
+The workbook is missing a required OOXML part and is likely corrupted or not a real `.xlsx`.
+
+### SECURITY
+A security limit (e.g. zip-bomb / entry-count) was exceeded. If the file is trusted, raise the limits via `ZipSecurityLimits`.
+
+### PASSWORD_PROTECTED
+The file is encrypted — read it with the password-enabled API (e.g. `readWithPassword`).
+
+### LEGACY_FORMAT
+Legacy `.xls` (BIFF/OLE2) files are not supported; convert to `.xlsx` first.
+
+### UNRECOGNIZED_FORMAT
+The bytes are not a recognized XLSX/OOXML file.
+
+### IO_ERROR
+An underlying I/O operation failed; check the path/permissions or the provided reader.
