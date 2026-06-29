@@ -2,7 +2,7 @@
 
 Welcome to the modern-xlsx wiki — comprehensive knowledge base for the library.
 
-**Current version:** v1.1.1
+**Current version:** v1.2.0
 
 ## Quick Links
 
@@ -34,10 +34,12 @@ Welcome to the modern-xlsx wiki — comprehensive knowledge base for the library
 - [Interactive Playground](https://abcrimson.github.io/modern-xlsx/playground.html)
 - [Issue Tracker](https://github.com/ABCrimson/modern-xlsx/issues)
 
-## What's in v1.1.0
+## What's in v1.2.0
 
-Bleeding-edge modernization release on the stable, API-frozen 1.0 feature set — fully upgraded toolchain and dependencies, same production-ready API.
+Read-fidelity verification and XML-robustness release on the stable 1.x feature set — same production-ready API.
 
+- **Read fidelity** — end-to-end write → read → assert suite for hyperlinks, merged cells, autofilter, tab color, comments, defined names, sheet visibility, and outline grouping
+- **Corruption-proof writers** — both the default and streaming writers drop XML-1.0-illegal characters (C0 controls plus U+FFFE/U+FFFF) from all user text, so a stray control char can never produce a file Excel rejects
 - **Charts** — 10 chart types with fluent ChartBuilder API
 - **Formula Engine** — 54 built-in Excel functions, tokenizer, parser, evaluator
 - **Encryption** — Read/write password-protected files (ECMA-376 Standard & Agile)
@@ -47,5 +49,5 @@ Bleeding-edge modernization release on the stable, API-frozen 1.0 feature set �
 - **Streaming Writer** — 100K+ row output with O(unique strings) memory
 - **Rich Text** — RichTextBuilder for inline cell formatting
 - **CLI Tool** — `modern-xlsx info` and `modern-xlsx convert`
-- **1,711 tests** (424 Rust + 1,287 TypeScript), clippy clean, typecheck clean
+- **1,731 tests** (441 Rust + 1,290 TypeScript), clippy clean, typecheck clean
 - **[Full Changelog](Changelog)**

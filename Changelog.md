@@ -1,5 +1,23 @@
 # Changelog
 
+## v1.2.0 — Read Fidelity & Robustness (2026-06-28)
+
+Verification + robustness for the read/write round-trip. Most advanced features were already implemented; this release proves and hardens them.
+
+### Added
+- End-to-end **read-fidelity test suite**: write → read → assert for hyperlinks, merged cells, autofilter, tab color, comments, defined names, sheet visibility, and row/column outline grouping
+
+### Fixed
+- **Writers never emit a corrupt XML document.** Both the streaming writer *and* the default `toBuffer()` writer now drop characters illegal in XML 1.0 — C0 control chars other than tab/LF/CR, plus the U+FFFE/U+FFFF noncharacters — from all user-supplied text (cell values, inline & shared strings, rich-text runs, formulas, comments, authors, defined names, chart titles/series, table formulas, document properties, header/footer, sparkline refs). Previously only the streaming writer stripped control chars, and it missed U+FFFE/U+FFFF.
+- **The reader never panics on malformed input.** Fixed four fuzzer/audit-found panic vectors (corrupt or hostile files now return a recoverable error instead of crashing or trapping the WASM module): an out-of-range OLE2/CFB directory-entry name length (index out of bounds); a forged ZIP uncompressed-size driving an unbounded allocation (would trap the 32-bit WASM module); out-of-range `keyBits`/`blockSize`/`hashSize` in encrypted files slicing hash digests past their end; and sector-offset arithmetic overflow on the 32-bit debug build.
+
+### Verified (already implemented, now covered by tests)
+- Pivot table read+write, preserve-unknown-parts pass-through (round-trip tests)
+
+### Known limitations (deferred to later 1.2.x)
+- **Hyperlinks:** internal links (`Sheet!Cell`, defined names) use the standard `<hyperlink ref location>` and are fully Excel-interoperable. External/email links currently round-trip through the library's own `location` representation, **not** the OOXML-standard external-relationship form (`r:id` → `sheetN.xml.rels` `TargetMode="External"`), so they are not yet recognized by Excel and external links in Excel-authored files are dropped on read.
+- Also deferred: `sortState`, strict-OOXML value decoding, legacy VML comments, spilled-range tracking, defined-names in formulas.
+
 ## v1.1.1 — Hardening & Reproducibility (2026-06-28)
 
 Quality, CI, and tooling hardening on the 1.1.0 feature set — **no public API change**.
