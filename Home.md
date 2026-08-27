@@ -18,7 +18,7 @@ Welcome to the modern-xlsx wiki — comprehensive knowledge base for the library
 - [API Reference](API-Reference) — Complete API documentation
 - [Styling Guide](Styling-Guide) — Fonts, fills, borders, alignment, number formats
 - [Examples](Examples) — Common patterns and recipes
-- [Feature Comparison](Feature-Comparison) — modern-xlsx vs SheetJS (274 features compared)
+- [Feature Comparison](Feature-Comparison) — modern-xlsx vs SheetJS (363 features compared)
 - [Performance](Performance) — Benchmarks, optimization tips, and architecture
 - [Encryption Guide](Getting-Started#encryption--password-protected-files) — Read and write encrypted XLSX files
 - [FAQ](FAQ) — Common questions and troubleshooting

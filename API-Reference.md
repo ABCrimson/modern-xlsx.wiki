@@ -69,10 +69,10 @@ const wb = new Workbook();
 | `addNamedRange(name, value, sheetId?)` | `void` | Add named range |
 | `getNamedRange(name)` | `DefinedNameData \| undefined` | Get named range |
 | `removeNamedRange(name)` | `boolean` | Remove named range |
-| `getPrintTitles(sheet)` | `{ rows?, cols? } \| null` | Get print title config |
-| `setPrintTitles(sheet, opts)` | `void` | Set repeating rows/columns for printing |
-| `getPrintArea(sheet)` | `string \| null` | Get print area |
-| `setPrintArea(sheet, area)` | `void` | Set print area range |
+| `getPrintTitles(sheetIndex)` | `string \| null` | Get print-titles range (0-based sheet index) |
+| `setPrintTitles(sheetIndex, range)` | `void` | Set repeating rows/columns, e.g. `'Sheet1!$1:$1'` (`null` clears) |
+| `getPrintArea(sheetIndex)` | `string \| null` | Get print area (0-based sheet index) |
+| `setPrintArea(sheetIndex, range)` | `void` | Set print area, e.g. `'Sheet1!$A$1:$G$50'` (`null` clears) |
 | `toBuffer(options?: WriteOptions)` | `Promise<Uint8Array>` | Serialize to buffer (optionally encrypted) |
 | `toFile(path, options?: WriteOptions)` | `Promise<void>` | Write to file (optionally encrypted) |
 | `toJSON()` | `WorkbookData` | Get raw data |
@@ -158,7 +158,7 @@ All fields are `string | null`. Set via `wb.docProperties = { ... }`.
 | `ungroupColumns(start, end)` | `void` | Remove outline from columns |
 | `addChart(type, configure)` | `void` | Add chart via callback builder |
 | `addChartData(chart)` | `void` | Add pre-built chart data model |
-| `removeChart(index)` | `void` | Remove chart by index |
+| `removeChart(index)` | `boolean` | Remove chart by index |
 | `addThreadedComment(cell, text, author)` | `string` | Add threaded comment, returns comment ID |
 | `replyToComment(commentId, text, author)` | `string` | Reply to comment, returns reply ID |
 | `addPivotTable(pt)` | `void` | Add a pivot table definition |
@@ -244,7 +244,7 @@ const idx = wb.createStyle()
 | `formatCell(value, format)` | Format value with Excel format code |
 | `formatCellRich(value, format)` | Format value, returns `{ text, color }` with color metadata |
 | `getBuiltinFormat(id)` | Get built-in format string by ID |
-| `loadFormat(id, code)` | Register a custom format code at runtime |
+| `loadFormat(code, id)` | Register a custom format code at runtime |
 | `loadFormatTable(table)` | Bulk-register format codes by ID (`Record<number, string>`) |
 
 ## Table Layout Engine
@@ -330,25 +330,27 @@ See the **[Table Layout Engine](Table-Layout-Engine)** guide for full options re
 |----------|-------------|
 | `renderBarcodePNG(matrix, opts?)` | Render barcode matrix to PNG `Uint8Array` |
 
-**Options:** `{ scale?: number, margin?: number }`
+**Options (`RenderOptions`):** `{ moduleSize?, quietZone?, foreground?, background?, showText?, textValue? }`
 
 ### XLSX Embedding
 
 | Function | Description |
 |----------|-------------|
-| `generateBarcode(wb, ws, opts)` | One-call barcode generation + XLSX embedding |
+| `generateBarcode(value, opts)` | Encode + render in one call, returns PNG `Uint8Array` |
+| `wb.addBarcode(sheetName, anchor, value, opts)` | Generate **and** embed anchored to a cell range |
 | `generateDrawingXml(anchors)` | Generate drawing XML for image anchors |
 | `generateDrawingRels(rels)` | Generate drawing relationships XML |
 
-**DrawBarcodeOptions:**
+**DrawBarcodeOptions** (extends `RenderOptions`):
 
 ```typescript
 {
-  type: BarcodeType;  // 'code39' | 'code128' | 'ean13' | 'upca' | 'itf14' | 'gs1128' | 'qr' | 'datamatrix' | 'pdf417'
-  data: string;
-  anchor: ImageAnchor;
-  scale?: number;
-  margin?: number;
+  type: BarcodeType;  // 'qr' | 'code128' | 'ean13' | 'upca' | 'code39' | 'pdf417' | 'datamatrix' | 'itf14' | 'gs1128'
+  fitWidth?: number;      // scale to fit a pixel width
+  fitHeight?: number;     // scale to fit a pixel height
+  ecLevel?: 'L' | 'M' | 'Q' | 'H';  // QR error correction
+  pdf417EcLevel?: number;
+  pdf417Columns?: number;
 }
 ```
 
@@ -356,11 +358,11 @@ See the **[Table Layout Engine](Table-Layout-Engine)** guide for full options re
 
 | Type | Description |
 |------|-------------|
-| `BarcodeMatrix` | `{ rows: number[][]; width: number; height: number }` |
+| `BarcodeMatrix` | `{ width: number; height: number; modules: boolean[][] }` |
 | `BarcodeType` | Union of supported barcode format strings |
-| `DrawBarcodeOptions` | Options for `generateBarcode()` |
-| `ImageAnchor` | `{ from: { col, row }, to: { col, row } }` |
-| `RenderOptions` | `{ scale?: number; margin?: number }` |
+| `DrawBarcodeOptions` | Options for `generateBarcode()` / `wb.addBarcode()` |
+| `ImageAnchor` | `{ fromCol, fromRow, toCol, toRow }` (0-based cell indices) |
+| `RenderOptions` | `{ moduleSize?, quietZone?, foreground?, background?, showText?, textValue? }` |
 
 ## Excel Tables (ListObjects)
 
@@ -370,16 +372,25 @@ Add a native Excel table to a worksheet.
 
 ```typescript
 ws.addTable({
-  name: 'SalesTable',
+  id: 1,
+  displayName: 'SalesTable',
   ref: 'A1:D10',
-  columns: [
-    { name: 'Product' },
-    { name: 'Region' },
-    { name: 'Revenue', totalsRowFunction: 'sum' },
-    { name: 'Count', totalsRowFunction: 'count' },
-  ],
-  style: { name: 'TableStyleMedium9', showRowStripes: true },
+  headerRowCount: 1,
   totalsRowCount: 1,
+  totalsRowShown: true,
+  columns: [
+    { id: 1, name: 'Product' },
+    { id: 2, name: 'Region' },
+    { id: 3, name: 'Revenue', totalsRowFunction: 'sum' },
+    { id: 4, name: 'Count', totalsRowFunction: 'count' },
+  ],
+  styleInfo: {
+    name: 'TableStyleMedium9',
+    showFirstColumn: false,
+    showLastColumn: false,
+    showRowStripes: true,
+    showColumnStripes: false,
+  },
 });
 ```
 
@@ -465,24 +476,21 @@ ws.outlineProperties = { summaryBelow: true, summaryRight: true };
 ## Print Titles & Areas
 
 ```typescript
-// Repeat row 1 on every printed page
-wb.setPrintTitles('Sheet1', { rows: { start: 1, end: 1 } });
+// Repeat row 1 on every printed page (0-based sheet index + range reference)
+wb.setPrintTitles(0, 'Sheet1!$1:$1');
 
 // Repeat columns A-B
-wb.setPrintTitles('Sheet1', { cols: { start: 1, end: 2 } });
+wb.setPrintTitles(0, 'Sheet1!$A:$B');
 
-// Both rows and columns
-wb.setPrintTitles('Sheet1', {
-  rows: { start: 1, end: 2 },
-  cols: { start: 1, end: 1 },
-});
+// Rows and columns combined
+wb.setPrintTitles(0, 'Sheet1!$A:$A,Sheet1!$1:$2');
 
-// Set print area
-wb.setPrintArea('Sheet1', 'A1:G50');
+// Set print area (null clears)
+wb.setPrintArea(0, 'Sheet1!$A$1:$G$50');
 
 // Get current config
-const titles = wb.getPrintTitles('Sheet1');
-const area = wb.getPrintArea('Sheet1');
+const titles = wb.getPrintTitles(0); // string | null
+const area = wb.getPrintArea(0);     // string | null
 ```
 
 ## Pivot Tables

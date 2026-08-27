@@ -14,11 +14,13 @@
 
 ## Scorecard
 
-| | modern-xlsx | SheetJS |
+Counted from the [exhaustive 363-row matrix](https://github.com/ABCrimson/modern-xlsx/blob/master/docs/FEATURE-COMPARISON.md) in the main repository (this page is the condensed version):
+
+| | modern-xlsx | SheetJS CE |
 |---|:-:|:-:|
-| **Categories won** | **25** | 5 |
-| **Ties** | 2 | |
-| **Total features** | **274** | 174 |
+| **Features supported** | **307** of 363 | 205 of 363 |
+| **Of which partial** | 5 | 42 |
+| **Additional paid (Pro) features** | — everything is free | 55 |
 
 **modern-xlsx wins:** Workbook ops, worksheet ops, cell ops, formulas, merge cells, styling (free), frozen panes, data validation, conditional formatting, hyperlinks, comments, named ranges, page setup, sheet protection, document properties, date utilities, number formatting, rich text, images, barcodes, charts, table layout, tables, print layout, validation/repair, web workers, performance, API design, pivot tables, threaded comments, slicers, timelines, CLI tool, feature-gated WASM
 
@@ -87,7 +89,7 @@
 | Feature | modern-xlsx | SheetJS |
 |---------|:-----------:|:-------:|
 | Create / get / add / remove sheets | :white_check_mark: | :white_check_mark: (no remove) |
-| Sheet visibility | :x: | :white_check_mark: |
+| Sheet visibility (`ws.state`) | :white_check_mark: | :white_check_mark: |
 | Date system | :white_check_mark: | :white_check_mark: |
 | Workbook views | :star: | :construction: |
 | Document properties (15 fields) | :star: | :construction: |
@@ -101,7 +103,7 @@
 |---------|:-----------:|:-------:|-------|
 | Strings, numbers, booleans | :white_check_mark: | :white_check_mark: | |
 | Error values | :white_check_mark: | :white_check_mark: | |
-| Date values (native type) | :white_check_mark: | :white_check_mark: | `cell.dateValue` getter |
+| Date values (native type) | :construction: | :white_check_mark: | Read via `cell.dateValue` getter; write via `dateToSerial()` |
 | Stub/empty cells | :white_check_mark: | :white_check_mark: | Type `"stub"` / `"z"` |
 | Inline strings | :white_check_mark: | :x: | |
 | Formula strings (type) | :white_check_mark: | :x: | |
@@ -144,7 +146,7 @@
 |---------|:-----------:|:-------:|-------|
 | Orientation, paper size, fit-to, scale | :white_check_mark: | :x: | |
 | Page margins | :white_check_mark: | :white_check_mark: | |
-| Sheet protection (14 granular fields) | :star: | :construction: | |
+| Sheet protection (12 granular flags + password) | :star: | :construction: | |
 | Frozen panes | :white_check_mark: | :white_check_mark: | |
 | Auto filter + filter columns | :star: | :white_check_mark: | |
 | Headers & footers (odd/even/first) | :star: | :x: | HeaderFooterBuilder API |
@@ -229,7 +231,7 @@
 | aoaToSheet 50K rows | **faster** | baseline | ~1.7x |
 | sheetToJson 10K rows | tied | tied | ~1.0x |
 | sheetToCsv 10K rows | tied | tied | ~1.0x |
-| Bundle size | ~300KB (WASM) | ~200KB (JS) | 1.5x larger |
+| Bundle size (gzipped) | ~24 KB JS + ~650 KB WASM | ~200 KB JS | larger, fixed WASM overhead |
 | Zero runtime deps | :white_check_mark: | :x: | |
 | TypeScript types | 120+ types | basic | |
 | Multi-threading | rayon flag | :x: | |
@@ -248,4 +250,4 @@
 
 ---
 
-*See the full comparison with 274 features in [`__tests__/feature-comparison.test.ts`](https://github.com/ABCrimson/modern-xlsx/blob/master/packages/modern-xlsx/__tests__/feature-comparison.test.ts)*
+*See also the executable comparison suite — 117 tests covering 307 features side-by-side against SheetJS — in [`__tests__/feature-comparison.test.ts`](https://github.com/ABCrimson/modern-xlsx/blob/master/packages/modern-xlsx/__tests__/feature-comparison.test.ts), and the [exhaustive 363-row matrix](https://github.com/ABCrimson/modern-xlsx/blob/master/docs/FEATURE-COMPARISON.md) in the main repository.*

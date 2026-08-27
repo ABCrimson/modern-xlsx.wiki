@@ -114,10 +114,10 @@ Data crosses the WASM boundary as JSON strings, not via `serde_wasm_bindgen`. Be
 
 | Component | Size | Gzipped |
 |---|---|---|
-| WASM binary | ~1.9 MB | ~630 KB |
+| WASM binary | ~1.9 MB | ~650 KB |
 | ESM JS (entry + shared chunks) | ~274 KB | ~67 KB |
 | IIFE browser bundle (minified) | ~78 KB | ~24 KB |
-| **Total (browser: IIFE + WASM)** | **~2 MB** | **~655 KB** |
+| **Total (browser: IIFE + WASM)** | **~2 MB** | **~675 KB** |
 
 ## Browser Build Pipeline
 

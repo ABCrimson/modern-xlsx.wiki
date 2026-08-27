@@ -94,7 +94,14 @@ ws.frozenPane = { rows: 1, cols: 1 };
 // Dropdown list
 ws.addValidation('B2', {
   validationType: 'list',
+  operator: null,
   formula1: '"Yes,No,Maybe"',
+  formula2: null,
+  allowBlank: true,
+  showErrorMessage: null,
+  errorTitle: null,
+  errorMessage: null,
+  showInputMessage: true,
   prompt: 'Select an option',
   promptTitle: 'Choice',
 });
@@ -105,6 +112,8 @@ ws.addValidation('C2', {
   operator: 'between',
   formula1: '1',
   formula2: '100',
+  allowBlank: true,
+  showErrorMessage: true,
   errorTitle: 'Invalid',
   errorMessage: 'Enter a number between 1 and 100',
 });

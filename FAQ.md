@@ -174,7 +174,9 @@ The IIFE bundle is ~78 KB (24 KB gzipped) plus the ~1.9 MB WASM binary. The WASM
 
 ## Error Codes
 
-Every `ModernXlsxError` carries a stable, machine-readable `code` (Rust: `error.code()`; TypeScript: `error.code`), actionable `help()` text, and a `docs_url()` deep link to the matching entry below. Codes are guaranteed stable across minor versions.
+Every `ModernXlsxError` carries a stable, machine-readable code (Rust: `error.code()`; TypeScript: `error.code`). The Rust error type additionally exposes actionable `help()` text and a `docs_url()` deep link to the matching entry below. Codes are guaranteed stable across minor versions.
+
+The TypeScript layer also raises five codes of its own that never originate in the Rust core: `COMMENT_NOT_FOUND`, `SHEET_NOT_FOUND`, `INVALID_ARGUMENT`, `WASM_ERROR` (unrecognized error from the WASM boundary), and `WASM_INIT_FAILED`.
 
 ### ZIP_READ
 The bytes are not a valid ZIP/XLSX archive or are truncated. Verify you passed a complete `.xlsx` file.

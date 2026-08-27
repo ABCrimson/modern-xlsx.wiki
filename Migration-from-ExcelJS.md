@@ -125,7 +125,13 @@ ws.getCell('A1').dataValidation = {
 // modern-xlsx
 ws.addValidation('A1', {
   validationType: 'list',
+  operator: null,
   formula1: '"Yes,No,Maybe"',
+  formula2: null,
+  allowBlank: true,
+  showErrorMessage: null,
+  errorTitle: null,
+  errorMessage: null,
 });
 ```
 
