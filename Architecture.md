@@ -112,18 +112,19 @@ Data crosses the WASM boundary as JSON strings, not via `serde_wasm_bindgen`. Be
 
 ## Bundle Size
 
-| Component | Size |
-|---|---|
-| WASM binary | ~1.9 MB |
-| JS wrapper | ~55 KB |
-| **Total** | **~2 MB** |
+| Component | Size | Gzipped |
+|---|---|---|
+| WASM binary | ~1.9 MB | ~630 KB |
+| ESM JS (entry + shared chunks) | ~274 KB | ~67 KB |
+| IIFE browser bundle (minified) | ~78 KB | ~24 KB |
+| **Total (browser: IIFE + WASM)** | **~2 MB** | **~655 KB** |
 
 ## Browser Build Pipeline
 
 The TypeScript package produces three build outputs via tsdown (rolldown):
 
 ```
-src/index.ts        → dist/index.mjs           (ESM, 55 KB)
+src/index.ts        → dist/index.mjs + shared chunks (ESM, ~274 KB)
 src/browser-entry.ts → dist/modern-xlsx.min.js  (IIFE, 78 KB, minified)
 src/worker.ts       → dist/modern-xlsx.worker.js (ESM, 8 KB, minified)
 ```

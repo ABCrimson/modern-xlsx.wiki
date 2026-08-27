@@ -188,6 +188,7 @@
 | Feature | modern-xlsx | SheetJS |
 |---------|:-----------:|:-------:|
 | Stream to JSON/CSV/HTML/XLML | :x: | :white_check_mark: |
+| Streaming XLSX writer (`StreamingXlsxWriter`) | :star: | :x: |
 | WASM streaming reader (SAX) | :star: | :x: |
 | Parallel sheet parsing (rayon) | :star: | :x: |
 

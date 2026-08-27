@@ -1,5 +1,12 @@
 # modern-xlsx Wiki
 
+<p>
+  <a href="https://www.npmjs.com/package/modern-xlsx"><img alt="npm" src="https://img.shields.io/npm/v/modern-xlsx?style=flat-square&color=cb0000&label=npm&logo=npm"></a>
+  <a href="https://github.com/ABCrimson/modern-xlsx/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/ABCrimson/modern-xlsx/ci.yml?style=flat-square&branch=master&label=CI&logo=githubactions&logoColor=white"></a>
+  <img alt="License" src="https://img.shields.io/badge/license-MIT-blue?style=flat-square">
+  <img alt="Zero deps" src="https://img.shields.io/badge/dependencies-0-brightgreen?style=flat-square">
+</p>
+
 Welcome to the modern-xlsx wiki — comprehensive knowledge base for the library.
 
 **Current version:** v1.2.0
@@ -11,7 +18,7 @@ Welcome to the modern-xlsx wiki — comprehensive knowledge base for the library
 - [API Reference](API-Reference) — Complete API documentation
 - [Styling Guide](Styling-Guide) — Fonts, fills, borders, alignment, number formats
 - [Examples](Examples) — Common patterns and recipes
-- [Feature Comparison](Feature-Comparison) — modern-xlsx vs SheetJS (250 features compared)
+- [Feature Comparison](Feature-Comparison) — modern-xlsx vs SheetJS (274 features compared)
 - [Performance](Performance) — Benchmarks, optimization tips, and architecture
 - [Encryption Guide](Getting-Started#encryption--password-protected-files) — Read and write encrypted XLSX files
 - [FAQ](FAQ) — Common questions and troubleshooting
