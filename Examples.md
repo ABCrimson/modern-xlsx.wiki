@@ -1,8 +1,10 @@
 # Examples
 
-Common patterns and recipes for modern-xlsx.
+The maintained reference is [docs/examples.md](https://github.com/ABCrimson/modern-xlsx/blob/v1.3.0/docs/examples.md) in the repository (the READMEs link it as Recipes), where the examples are reviewed with the code they call; this wiki page overlaps with it but is not a copy, and the repository page also covers encryption and image embedding.
 
-## Quick Start
+Common patterns and recipes for modern-xlsx. The snippets after the first two assume `wb` is a `Workbook` and `ws` one of its worksheets.
+
+## Quick start
 
 ```typescript
 import { initWasm, Workbook } from 'modern-xlsx';
@@ -14,10 +16,12 @@ const ws = wb.addSheet('Hello');
 ws.cell('A1').value = 'Hello, World!';
 ws.cell('A2').value = 42;
 
-await wb.toFile('hello.xlsx');
+await wb.toFile('hello.xlsx'); // Node.js, Bun and Deno
 ```
 
-## Reading and Modifying
+`toFile` and `readFile` use the file system, so they run in Node.js, Bun and Deno; in browsers and workers they reject with `IO_ERROR`. In a browser, produce bytes with `toBuffer()` (or a `Blob` with `writeBlob`, see [Browser download](#browser-download)) and read with `readBuffer`.
+
+## Reading and modifying
 
 ```typescript
 import { readFile } from 'modern-xlsx';
@@ -32,7 +36,7 @@ if (ws) {
 }
 ```
 
-## Styling Cells
+## Styling cells
 
 ```typescript
 const headerStyle = wb.createStyle()
@@ -50,6 +54,8 @@ headers.forEach((h, i) => {
 });
 ```
 
+See the [Styling guide](Styling-Guide) for every style option.
+
 ## Formulas
 
 ```typescript
@@ -60,35 +66,37 @@ ws.cell('A4').formula = 'SUM(A1:A3)';
 ws.cell('B1').formula = 'AVERAGE(A1:A3)';
 ```
 
-## Merged Cells
+To compute a formula in JavaScript, see the [Formula engine](Formula-Engine).
+
+## Merged cells
 
 ```typescript
 ws.cell('A1').value = 'Spans three columns';
 ws.addMergeCell('A1:C1');
 ```
 
-## Column Widths and Row Heights
+## Column widths and row heights
 
 ```typescript
-ws.setColumnWidth(1, 30); // Column A
-ws.setRowHeight(1, 40);   // Row 1
-ws.setRowHidden(5, true); // Hide row 5
+ws.setColumnWidth(1, 30); // column A (1-based)
+ws.setRowHeight(1, 40);   // row 1
+ws.setRowHidden(5, true); // hide row 5
 ```
 
-## Frozen Panes
+## Frozen panes
 
 ```typescript
-// Freeze top row
+// Freeze the top row
 ws.frozenPane = { rows: 1, cols: 0 };
 
-// Freeze first column
+// Freeze the first column
 ws.frozenPane = { rows: 0, cols: 1 };
 
 // Freeze both
 ws.frozenPane = { rows: 1, cols: 1 };
 ```
 
-## Data Validation
+## Data validation
 
 ```typescript
 // Dropdown list
@@ -127,7 +135,13 @@ ws.addHyperlink('A1', 'https://example.com', {
   display: 'Visit Example',
   tooltip: 'Opens example.com',
 });
+
+// A link to another place in the workbook: no '#' prefix
+ws.cell('A2').value = 'Go to Sheet2';
+ws.addHyperlink('A2', 'Sheet2!A1', { display: 'Go to Sheet2' });
 ```
+
+A value that starts with a URI scheme (`https:`, `mailto:`, `file:`, ...) is stored as the external `target`; anything else is stored as an in-workbook `location` such as `Sheet2!A1` or a defined name.
 
 ## Comments
 
@@ -136,14 +150,30 @@ ws.cell('A1').value = 'Hover for comment';
 ws.addComment('A1', 'Author Name', 'This is a comment on A1');
 ```
 
-## Named Ranges
+Threaded comments create the author's person entry on first use, and a reply points at its parent:
+
+```typescript
+ws.cell('B1').value = 'Please review';
+const id = ws.addThreadedComment('B1', 'Looks good?', 'Alice');
+ws.replyToComment(id, 'Yes, thanks!', 'Bob');
+
+for (const c of ws.threadedComments) {
+  console.log(c.refCell, c.text, c.parentId ?? '(root)');
+}
+// B1 Looks good? (root)
+// B1 Yes, thanks! {<GUID of the first comment>}
+```
+
+Each threaded comment has a `refCell` (the cell it is on) and a `personId` that names its author's entry in the workbook's list of persons; a reply has the same `refCell` as its parent and the parent's id in `parentId`. Ids are upper-case GUIDs in braces. A cell holds one thread: `addThreadedComment` on a cell that already has one throws `INVALID_ARGUMENT`, so add to it with `replyToComment`.
+
+## Named ranges
 
 ```typescript
 wb.addNamedRange('SalesTotal', 'Data!$A$1:$A$2');
 const range = wb.getNamedRange('SalesTotal');
 ```
 
-## Document Properties
+## Document properties
 
 ```typescript
 wb.docProperties = {
@@ -154,7 +184,7 @@ wb.docProperties = {
 };
 ```
 
-## Rich Text
+## Rich text
 
 ```typescript
 import { RichTextBuilder } from 'modern-xlsx';
@@ -167,31 +197,35 @@ const richText = new RichTextBuilder()
   .build();
 ```
 
-## Sheet Conversions
+`build()` returns a frozen array of runs.
+
+## Sheet conversions
 
 ```typescript
 import { aoaToSheet, jsonToSheet, sheetToJson, sheetToCsv } from 'modern-xlsx';
 
-// Array of arrays → Worksheet
+// Array of arrays to worksheet
 const ws1 = aoaToSheet([['Name', 'Age'], ['Alice', 30]]);
 
-// JSON → Worksheet
+// JSON to worksheet
 const ws2 = jsonToSheet([{ name: 'Alice', age: 30 }]);
 
-// Worksheet → JSON
+// Worksheet to JSON
 const data = sheetToJson(ws);
 
-// Worksheet → CSV
+// Worksheet to CSV
 const csv = sheetToCsv(ws);
 ```
 
-## Auto Filter
+`sheetToCsv`, `sheetToTxt` and `sheetToHtml` write a boolean cell as `TRUE` or `FALSE`.
+
+## Auto filter
 
 ```typescript
 ws.autoFilter = 'A1:B3';
 ```
 
-## Page Setup
+## Page setup
 
 ```typescript
 ws.pageSetup = {
@@ -202,47 +236,51 @@ ws.pageSetup = {
 };
 ```
 
-## Sheet Protection
+## Sheet protection
 
 ```typescript
+// true locks an action in Excel, false allows it
 ws.sheetProtection = {
-  sheet: true,
-  objects: false,
-  scenarios: false,
-  formatCells: false,
-  formatColumns: false,
-  formatRows: false,
-  insertColumns: false,
-  insertRows: false,
-  deleteColumns: false,
-  deleteRows: false,
-  sort: false,
-  autoFilter: false,
+  sheet: true,           // protect the sheet
+  objects: true,         // lock shapes and charts
+  scenarios: true,       // lock scenarios
+  formatCells: true,     // locked: formatting cells
+  formatColumns: false,  // allowed: formatting columns
+  formatRows: false,     // allowed: formatting rows
+  insertColumns: true,
+  insertRows: true,
+  deleteColumns: true,
+  deleteRows: true,
+  sort: false,           // allowed: sorting
+  autoFilter: false,     // allowed: using the filter
+  plainPassword: 's3cret', // optional: require a password to unprotect
 };
 ```
 
-## Date Handling
+With `sheet: true`, a flag set to `false` allows that action and `true` locks it; `insertHyperlinks` and `pivotTables` lock when omitted, and `selectLockedCells` and `selectUnlockedCells` allow selection when omitted. With `sheet: false` the sheet is not protected. `plainPassword` is write-only: the writer stores a salted SHA-512 hash (`modern-xlsx/lite` writes the legacy 16-bit hash and accepts ASCII passwords only), and a workbook read back carries the hash, never the password.
+
+## Date handling
 
 ```typescript
 import { dateToSerial, serialToDate, isDateFormatCode } from 'modern-xlsx';
 
 dateToSerial({ year: 2026, month: 3, day: 1 }); // 46082
-serialToDate(46082); // Date — 2026-03-01T00:00:00.000Z
+serialToDate(46082); // a Date: 2026-03-01T00:00:00.000Z
 isDateFormatCode('yyyy-mm-dd'); // true
 ```
 
-## Cell Reference Utilities
+## Cell reference utilities
 
 ```typescript
 import { columnToLetter, letterToColumn, decodeCellRef, encodeCellRef } from 'modern-xlsx';
 
 columnToLetter(0);   // 'A'
 letterToColumn('A');  // 0
-decodeCellRef('B3');  // { row: 2, col: 1 }
+decodeCellRef('B3');  // { col: 1, row: 2 }
 encodeCellRef(2, 1); // 'B3'
 ```
 
-## Browser Download
+## Browser download
 
 ```typescript
 import { writeBlob } from 'modern-xlsx';
@@ -256,7 +294,7 @@ a.click();
 URL.revokeObjectURL(url);
 ```
 
-## Barcode & QR Generation
+## Barcodes and QR codes
 
 ```typescript
 import { Workbook, generateBarcode, encodeQR, renderBarcodePNG, initWasm } from 'modern-xlsx';
@@ -265,7 +303,7 @@ await initWasm();
 const wb = new Workbook();
 const ws = wb.addSheet('Barcodes');
 
-// Generate a QR code as PNG bytes, then embed it into the worksheet
+// Generate a QR code as PNG bytes, then embed it in the worksheet
 ws.cell('A1').value = 'Product QR';
 const qrPng = generateBarcode('https://example.com/product/123', { type: 'qr' });
 wb.addImage('Barcodes', { fromCol: 1, fromRow: 1, toCol: 4, toRow: 8 }, qrPng);
@@ -275,13 +313,13 @@ const matrix = encodeQR('Hello World');
 const pngBytes = renderBarcodePNG(matrix, { moduleSize: 4, quietZone: 2 });
 ```
 
-Supported formats: Code 39, Code 128, EAN-13, UPC-A, ITF-14, GS1-128, QR Code, Data Matrix, PDF417.
+Supported formats: QR Code, Code 128, EAN-13, UPC-A, Code 39, ITF-14, GS1-128, and, as experimental formats whose symbols may not scan, PDF417 and Data Matrix. The barcode guide is [docs/guide/barcodes.md](https://github.com/ABCrimson/modern-xlsx/blob/v1.3.0/docs/guide/barcodes.md).
 
-## Table Layout Engine
+## Table layout engine
 
-Generate styled tables without manual cell coordinate math.
+Generate styled tables without computing cell references by hand.
 
-### Basic Table
+### Basic table
 
 ```typescript
 import { initWasm, Workbook, drawTable } from 'modern-xlsx';
@@ -315,7 +353,7 @@ drawTable(wb, ws, {
 await wb.toFile('sales-report.xlsx');
 ```
 
-### JSON Data to Table
+### JSON data to table
 
 ```typescript
 import { drawTableFromData } from 'modern-xlsx';
@@ -333,7 +371,7 @@ drawTableFromData(wb, ws, employees, {
 });
 ```
 
-### Stacked Tables
+### Stacked tables
 
 ```typescript
 const q1 = drawTable(wb, ws, {
@@ -350,14 +388,14 @@ drawTable(wb, ws, {
 });
 ```
 
-See the full **[Table Layout Engine](Table-Layout-Engine)** guide for merge cells, per-cell overrides, side-by-side composition, and more.
+See the [Table layout engine](Table-Layout-Engine) page for merged cells, per-cell overrides, side-by-side tables and more.
 
-## Excel Tables (ListObjects)
+## Excel tables (ListObjects)
 
-### Create a Table
+### Create a table
 
 ```typescript
-import { initWasm, Workbook, TABLE_STYLES } from 'modern-xlsx';
+import { initWasm, Workbook } from 'modern-xlsx';
 
 await initWasm();
 const wb = new Workbook();
@@ -400,19 +438,34 @@ ws.addTable({
 await wb.toFile('table.xlsx');
 ```
 
-### Table with Totals Row
+`ws.tables` is a read-only list of the sheet's tables; add, look up and remove tables with `addTable`, `getTable` and `removeTable`.
+
+### Table with a totals row
+
+A table must not overlap another table, so this one goes on its own sheet. With a totals row, `addTable` writes into each empty totals cell what Excel writes there: the `totalsRowLabel` text, or the `SUBTOTAL` formula of the column's `totalsRowFunction`:
 
 ```typescript
-ws.addTable({
+const totals = wb.addSheet('Totals');
+totals.cell('A1').value = 'Product';
+totals.cell('B1').value = 'Revenue';
+totals.cell('C1').value = 'Units';
+totals.cell('A2').value = 'Widget';
+totals.cell('B2').value = 45000;
+totals.cell('C2').value = 120;
+totals.cell('A3').value = 'Gadget';
+totals.cell('B3').value = 62000;
+totals.cell('C3').value = 85;
+
+totals.addTable({
   id: 2,
   name: 'RevenueTable',
   displayName: 'RevenueTable',
-  ref: 'A1:C4',  // includes totals row
+  ref: 'A1:C4',  // includes the totals row
   headerRowCount: 1,
   totalsRowCount: 1,
   totalsRowShown: true,
   columns: [
-    { id: 1, name: 'Product' },
+    { id: 1, name: 'Product', totalsRowLabel: 'Total' },
     { id: 2, name: 'Revenue', totalsRowFunction: 'sum' },
     { id: 3, name: 'Units', totalsRowFunction: 'count' },
   ],
@@ -424,9 +477,12 @@ ws.addTable({
     showColumnStripes: false,
   },
 });
+
+console.log(totals.cell('B4').formula); // 'SUBTOTAL(109,RevenueTable[Revenue])'
+console.log(totals.cell('C4').formula); // 'SUBTOTAL(103,RevenueTable[Units])'
 ```
 
-## Headers & Footers
+## Headers and footers
 
 ```typescript
 import { HeaderFooterBuilder } from 'modern-xlsx';
@@ -443,50 +499,56 @@ ws.headerFooter = {
 };
 ```
 
-## Row & Column Grouping
+## Row and column grouping
 
 ```typescript
-// Group rows (outline levels 0-7)
-ws.groupRows(2, 10);       // Level 1 (default)
-ws.groupRows(3, 5, 2);     // Nested level 2
+// Group rows (1-based rows; outline levels 1-7, 0 clears)
+ws.groupRows(2, 10);       // level 1 (default)
+ws.groupRows(3, 5, 2);     // nested level 2
 
 // Collapse and expand
 ws.collapseRows(2, 10);
 ws.expandRows(2, 10);
 
-// Group columns
-ws.groupColumns(1, 3);     // Columns A-C
+// Group columns (1-based columns)
+ws.groupColumns(1, 3);     // columns A-C
 ws.ungroupColumns(1, 3);
 
 // Summary position
 ws.outlineProperties = { summaryBelow: true, summaryRight: true };
 ```
 
-## Print Titles & Areas
+## Print titles and areas
 
 ```typescript
-// Repeat header row 1 on every printed page (0-based sheet index)
-wb.setPrintTitles(0, 'Sheet1!$1:$1');
+import { Workbook } from 'modern-xlsx';
 
-// Repeat columns A-B on every printed page
-wb.setPrintTitles(0, 'Sheet1!$A:$B');
+const wb = new Workbook();
+wb.addSheet('Sheet1');
+
+// Repeat row 1 and columns A-B on every printed page (0-based sheet index).
+// A second call replaces the titles, so pass rows and columns together.
+wb.setPrintTitles(0, '$1:$1,$A:$B');
 
 // Set the area to print
 wb.setPrintArea(0, 'Sheet1!$A$1:$G$50');
 
-// Read back
-const titles = wb.getPrintTitles(0);
-const area = wb.getPrintArea(0);
+// Read back: areas without a sheet name are stored qualified with it
+console.log(wb.getPrintTitles(0)); // 'Sheet1!$1:$1,Sheet1!$A:$B'
+console.log(wb.getPrintArea(0)); // 'Sheet1!$A$1:$G$50'
 ```
 
-## Browser & CDN
+A sheet index that names no sheet throws `INVALID_ARGUMENT`.
 
-### Script Tag (IIFE)
+## Browser and CDN
+
+### Script tag (IIFE)
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/modern-xlsx@1.2.0/dist/modern-xlsx.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/modern-xlsx@1.3.0/dist/modern-xlsx.min.js"></script>
 <script>
   (async () => {
+    // With no argument, initWasm() fetches modern-xlsx.wasm from beside modern-xlsx.min.js
     await ModernXlsx.initWasm();
     const wb = new ModernXlsx.Workbook();
     const ws = wb.addSheet('Sheet1');
@@ -501,39 +563,44 @@ const area = wb.getPrintArea(0);
 </script>
 ```
 
-### Web Worker
+Pin the exact version. For Subresource Integrity, add `integrity="sha384-..."` and `crossorigin="anonymous"` to the script tag: from 1.3.0 on, each [GitHub release](https://github.com/ABCrimson/modern-xlsx/releases) lists the SHA-384 value of its `dist/modern-xlsx.min.js` under "CDN integrity" (see the README's [Browsers with a script tag](https://github.com/ABCrimson/modern-xlsx/blob/v1.3.0/packages/modern-xlsx/README.md#browsers-with-a-script-tag) section).
+
+### Web worker
 
 ```typescript
 import { createXlsxWorker } from 'modern-xlsx';
 
 const worker = createXlsxWorker({
-  workerUrl: '/modern-xlsx.worker.js',
+  workerUrl: '/modern-xlsx.worker.js', // dist/modern-xlsx.worker.js, served by you
 });
 
 // Read a file in the worker
-const data = await worker.readBuffer(xlsxBytes);
-console.log(data.sheets[0].name);
+const xlsxBytes = new Uint8Array(await (await fetch('/input.xlsx')).arrayBuffer());
+const data = await worker.readBuffer(xlsxBytes); // WorkbookData (plain JSON); xlsxBytes is transferred
+console.log(data.sheets[0]?.name);
 
 // Write in the worker
 const output = await worker.writeBuffer(data);
 worker.terminate();
 ```
 
-## Framework Integration
+The package README's [Web workers](https://github.com/ABCrimson/modern-xlsx/blob/v1.3.0/packages/modern-xlsx/README.md#web-workers) section covers `wasmUrl`, buffer transfer and `using`.
 
-Framework-specific examples are available in the [`examples/`](https://github.com/ABCrimson/modern-xlsx/tree/master/examples) directory:
+## Framework integration
 
-| Framework | Files | Pattern |
-|-----------|-------|---------|
-| **React** | `useXlsx.ts`, `ExcelExport.tsx` | Hook + Component |
-| **Vue 3** | `useXlsx.ts`, `ExcelExport.vue` | Composable + SFC |
-| **Svelte 5** | `xlsx.svelte.ts`, `ExcelExport.svelte` | Rune + Component |
-| **Angular** | `xlsx.service.ts`, `excel-export.component.ts` | Service + Component |
+Framework examples are in [`examples/frameworks/`](https://github.com/ABCrimson/modern-xlsx/tree/v1.3.0/examples/frameworks):
 
-## Edge Runtimes
+| Framework | Directory | Files | Pattern |
+|-----------|-----------|-------|---------|
+| React | `examples/frameworks/react/` | `useXlsx.ts`, `ExcelExport.tsx` | Hook and component |
+| Vue 3 | `examples/frameworks/vue/` | `useXlsx.ts`, `ExcelExport.vue` | Composable and SFC |
+| Svelte 5 | `examples/frameworks/svelte/` | `xlsx.svelte.ts`, `ExcelExport.svelte` | Rune and component |
+| Angular | `examples/frameworks/angular/` | `xlsx.service.ts`, `excel-export.component.ts` | Service and component |
+
+## Edge runtimes
 
 | Runtime | Example | Directory |
 |---------|---------|-----------|
-| **Cloudflare Workers** | WASM import, JSON→XLSX API | `examples/cloudflare-worker/` |
-| **Deno Deploy** | npm specifier, Deno.serve | `examples/deno-deploy/` |
-| **Service Worker** | Intercept fetch, generate XLSX | `examples/service-worker/` |
+| Cloudflare Workers | WASM import, JSON to XLSX API | [`examples/edge/cloudflare-worker/`](https://github.com/ABCrimson/modern-xlsx/tree/v1.3.0/examples/edge/cloudflare-worker) |
+| Deno Deploy | npm specifier, `Deno.serve` | [`examples/edge/deno-deploy/`](https://github.com/ABCrimson/modern-xlsx/tree/v1.3.0/examples/edge/deno-deploy) |
+| Service Worker | Intercept fetch, generate XLSX | [`examples/edge/service-worker/`](https://github.com/ABCrimson/modern-xlsx/tree/v1.3.0/examples/edge/service-worker) |
